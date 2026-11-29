@@ -303,12 +303,11 @@ def _fig_sizes_by_section(lengths_per_class: dict[str, list[float]]) -> str:
 # ANY batch is which folder each photo came from, so the contrast is
 # generalized to that: by folder, and by photo within each folder.
 #
-# The test (Kruskal-Wallis) is implemented here by hand, without scipy: scipy is not
-# a declared project dependency -- it arrives indirectly with ultralytics, and
-# relying on it would break the installation the day ultralytics stops
-# shipping it (the same reason morfologia.py avoids scipy). The H statistic
-# and the p value were verified against scipy.stats.kruskal on a hundred
-# random cases, with and without ties, and they match to machine precision.
+# The plot is descriptive: the batch records neither the independent sampling
+# unit nor the repeat-capture structure, so a test over individual particles
+# would count repeated photographs as independent observations
+# (pseudoreplication). The caller owns the sentence that says so; this helper
+# only draws the boxes and annotates each group's size.
 
 
 def _fig_boxplot_groups(
@@ -316,7 +315,7 @@ def _fig_boxplot_groups(
 ) -> str:
     """Boxplot of size by group (folder, or photo inside a folder).
 
-    Truncated to the ``max_grupos`` with the most particles: a boxplot
+    Truncated to the ``max_groups`` with the most particles: a boxplot
     with more than a dozen boxes becomes illegible before it contributes
     anything, and the groups with few particles say the least anyway.
     """

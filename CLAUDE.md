@@ -178,6 +178,13 @@ data/                     # Labelled YOLO dataset (gitignored); split tools in t
 > `methods`, …) and the id doubles as the HTML anchor; they are not
 > user-facing strings (spec #182, ADR-0005 superseded).
 
+The optional **Size by folder and by photo** section groups measured particles
+by the full source folder path and uses unique labels built from trailing
+folder names. It reports box plots, photograph and particle counts, medians
+and interquartile ranges by folder, plus box plots by photo within folders
+with multiple measured photographs. The comparisons are descriptive because
+the run does not record the independent sampling unit or repeat captures.
+
 ---
 
 ## 🔧 Technology
