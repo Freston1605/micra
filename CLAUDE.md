@@ -199,6 +199,11 @@ data/                     # Labelled YOLO dataset (gitignored); split tools in t
   uses the `+cu126` builds.
 - Hatchling (build backend), uv (lockfile + dev workflow)
 
+The HPC wheelhouse builder checks resolved default and optional lock
+dependencies before replacing the framework and its CUDA runtime. A retained
+package that requires a removed runtime pin stops the build before any
+wheelhouse writes. See [HPC environment](docs/hpc-environment.md#offline-wheelhouse).
+
 - 8 GB RAM minimum
 - Acceleration: picked automatically in `src/polyx/core/platform.py` → **CUDA** (NVIDIA) →
   **ROCm** (AMD) → **MPS** (integrated GPU of Apple Silicon Macs) → **CPU**

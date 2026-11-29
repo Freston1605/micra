@@ -108,6 +108,16 @@ exported lockfile as constraints, and lets their own metadata select the
 runtime. Those wheels land in the same directory and are covered by the same
 `SHA256SUMS`; the offline install resolves them from there.
 
+Before exporting, the builder checks the resolved default and optional
+dependency edges in every lock record. If a package outside the replacement
+set depends on a removed CUDA runtime pin, the builder names the runtime and
+its consumer and stops before writing to the wheelhouse. A framework edge may
+use the cu126 build of the same public version, or name that exact local build,
+provided the edge requests no extras. The check includes marker branches and
+optional groups conservatively, even when inactive for the build. It checks
+the existing lock graph by package name and framework version. The download
+resolver handles wheel metadata and compatibility.
+
 Before the manifest is written, `verify_cuda_runtime` reads the downloaded
 file names and fails the build if the framework is not the `+cu126` build or
 if any CUDA 13 wheel survived the resolution. That check is what turns an
