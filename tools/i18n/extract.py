@@ -16,9 +16,15 @@ from __future__ import annotations
 import ast
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 Keywords = dict[str, Any]
+
+DATA_TOOL_MESSAGES = (
+    Path("tools/data/dataset_transport.py"),
+    Path("tools/data/export_renamed_dataset.py"),
+)
 
 #: Singular message ids, resolved immediately or deferred.
 _SINGULAR = {"_", "N_", "lazy", "gettext", "ugettext"}

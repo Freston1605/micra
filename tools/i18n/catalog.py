@@ -12,10 +12,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from babel.messages.catalog import Catalog
-from babel.messages.extract import DEFAULT_KEYWORDS, extract_from_dir
+from babel.messages.extract import DEFAULT_KEYWORDS, extract_from_dir, extract_from_file
 from babel.messages.mofile import write_mo
 from babel.messages.pofile import read_po, write_po
 from tools.i18n import po
+from tools.i18n.extract import DATA_TOOL_MESSAGES
 
 SOURCE = Path("src/polyx")
 LOCALES = Path("src/polyx/locales")
@@ -43,6 +44,18 @@ def extract_catalog(root: Path) -> Catalog:
     ):
         location = (SOURCE / filename).as_posix()
         catalog.add(message, None, [(location, lineno)], auto_comments=comments, context=context)
+    for path in DATA_TOOL_MESSAGES:
+        if (root / path).is_file():
+            for lineno, message, comments, context in extract_from_file(
+                EXTRACTOR, str(root / path), keywords=KEYWORDS
+            ):
+                catalog.add(
+                    message,
+                    None,
+                    [(path.as_posix(), lineno)],
+                    auto_comments=comments,
+                    context=context,
+                )
     return catalog
 
 

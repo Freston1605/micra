@@ -7519,3 +7519,129 @@ msgstr ""
 #~ "coinciden; coloque sus etiquetas de caja en "
 #~ "%(expected)s usando el diseño convencional"
 
+#: tools/data/dataset_transport.py:54
+msgid "The manifest declares no images."
+msgstr "El manifiesto no declara imágenes."
+
+#: tools/data/dataset_transport.py:99
+msgid "The dataset declaration names no classes."
+msgstr "La declaración del conjunto de datos no indica clases."
+
+#: tools/data/dataset_transport.py:130
+msgid "Every declared split must contain images."
+msgstr "Cada partición declarada debe contener imágenes."
+
+#: tools/data/dataset_transport.py:173
+msgid "Pack or check a YOLO dataset for transport."
+msgstr "Empaqueta o comprueba un conjunto de datos YOLO para transferirlo."
+
+#: tools/data/dataset_transport.py:36
+#, python-format
+msgid "%(count)s paths contain a literal backslash. Sample: %(sample)s"
+msgstr "%(count)s rutas contienen una barra invertida literal. Muestra: %(sample)s"
+
+#: tools/data/dataset_transport.py:74
+#, python-format
+msgid "Study manifest required image missing: %(split)s/%(stem)s (%(count)s missing)"
+msgstr "Falta una imagen requerida por el manifiesto del estudio: %(split)s/%(stem)s (faltan %(count)s)"
+
+#: tools/data/dataset_transport.py:80
+#, python-format
+msgid "Image absent from study manifest: %(stem)s (%(count)s unexpected)"
+msgstr "Imagen ausente del manifiesto del estudio: %(stem)s (%(count)s inesperadas)"
+
+#: tools/data/dataset_transport.py:87
+#, python-format
+msgid "Dataset folder missing: %(path)s"
+msgstr "Falta la carpeta del conjunto de datos: %(path)s"
+
+#: tools/data/dataset_transport.py:96
+#, python-format
+msgid "No dataset.yaml or data.yaml inside %(path)s"
+msgstr "No hay dataset.yaml ni data.yaml en %(path)s"
+
+#: tools/data/dataset_transport.py:151
+msgid "The plate_groups file must be separate from the declaration."
+msgstr "El archivo plate_groups debe ser independiente de la declaración."
+
+#: tools/data/dataset_transport.py:180
+msgid "Independently obtained study split manifest."
+msgstr "Manifiesto de particiones del estudio obtenido de forma independiente."
+
+#: tools/data/dataset_transport.py:183
+msgid "Check the layout without study verification."
+msgstr "Comprueba la estructura sin verificar las particiones del estudio."
+
+#: tools/data/dataset_transport.py:195
+msgid "ZIP member names contain no literal backslashes."
+msgstr "Los nombres del ZIP no contienen barras invertidas literales."
+
+#: tools/data/dataset_transport.py:199
+msgid "The output ZIP must be outside the source dataset."
+msgstr "El ZIP de salida debe estar fuera del conjunto de datos de origen."
+
+#: tools/data/dataset_transport.py:205
+msgid "Dataset layout checked (study folds unverified)."
+msgstr "Estructura del conjunto de datos comprobada (particiones del estudio sin verificar)."
+
+#: tools/data/dataset_transport.py:207
+msgid "Dataset layout and study manifest folds verified."
+msgstr "Se verificaron la estructura del conjunto de datos y las particiones del manifiesto del estudio."
+
+#: tools/data/dataset_transport.py:47
+#, python-format
+msgid "Invalid fold in manifest: %(split)s"
+msgstr "Partición no válida en el manifiesto: %(split)s"
+
+#: tools/data/dataset_transport.py:65
+#, python-format
+msgid "Study manifest fold conflict for %(stem)s: expected %(expected)s, found %(found)s"
+msgstr ""
+"Conflicto de particiones con el manifiesto del estudio para %(stem)s: se esperaba %(expected)s y"
+" se encontró %(found)s"
+
+#: tools/data/dataset_transport.py:114
+#, python-format
+msgid "Split %(split)s must be an existing directory directly under %(path)s."
+msgstr "La partición %(split)s debe ser una carpeta que exista directamente dentro de %(path)s."
+
+#: tools/data/dataset_transport.py:121
+#, python-format
+msgid "Nested image paths are unsupported in split %(split)s."
+msgstr "La partición %(split)s no admite imágenes en subcarpetas."
+
+#: tools/data/dataset_transport.py:146
+#, python-format
+msgid "The plate_groups file must exist inside the source dataset: %(path)s"
+msgstr "El archivo plate_groups debe existir dentro del conjunto de datos de origen: %(path)s"
+
+#: tools/data/dataset_transport.py:203
+#, python-format
+msgid "Archive written: %(path)s"
+msgstr "Archivo ZIP escrito: %(path)s"
+
+#: tools/data/dataset_transport.py:51
+#, python-format
+msgid "Repeated image in manifest: %(stem)s"
+msgstr "Imagen repetida en el manifiesto: %(stem)s"
+
+#: tools/data/dataset_transport.py:138
+#, python-format
+msgid "Dataset file points outside the source: %(path)s"
+msgstr "El archivo del conjunto de datos apunta fuera del origen: %(path)s"
+
+#: tools/data/export_renamed_dataset.py:118
+#, python-format
+msgid "Invalid manifest tables in %(path)s: %(error)s"
+msgstr "Tablas del manifiesto no válidas en %(path)s: %(error)s"
+
+#: tools/data/export_renamed_dataset.py:132
+#, python-format
+msgid "missing label for %(split)s/%(image)s"
+msgstr "falta la etiqueta de %(split)s/%(image)s"
+
+#: tools/data/export_renamed_dataset.py:142
+#, python-format
+msgid "unpaired label %(split)s/%(label)s"
+msgstr "etiqueta sin imagen asociada %(split)s/%(label)s"
+

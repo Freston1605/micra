@@ -23,12 +23,16 @@ error such as a missing declaration or an occupied output folder.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import hashlib
-import importlib.util
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+
+from polyx.core.errors import CodedFailure
+from polyx.core.i18n import N_, _
 
 try:
     import yaml
@@ -60,6 +64,10 @@ class DatasetProblem(RuntimeError):
     """The dataset is not in a state that can be exported; nothing was written."""
 
 
+class PairingProblem(CodedFailure):
+    """A declared image or label has no partner."""
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -72,17 +80,69 @@ def _load_manifest(path: Path | None) -> dict[str, str]:
     """Map a stem to its plate group from an optional split manifest."""
     if path is None:
         return {}
-    if not path.is_file():
-        raise ExportError(f"manifest not found: {path}")
-    spec = importlib.util.spec_from_file_location("_export_manifest", path)
-    if spec is None or spec.loader is None:
-        raise ExportError(f"cannot load manifest: {path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    groups = getattr(module, "PLATE_GROUPS", None)
-    if not isinstance(groups, dict):
-        raise ExportError(f"manifest declares no PLATE_GROUPS: {path}")
-    return {str(stem): str(group) for group, stems in groups.items() for stem in list(stems)}
+    groups = manifest_tables(path, "PLATE_GROUPS")["PLATE_GROUPS"]
+    return {stem: group for group, stems in groups.items() for stem in stems}
+
+
+def manifest_tables(path: Path, *names: str) -> dict[str, dict[str, list[str]]]:
+    """Read literal tables in the tracked manifest format without executing Python."""
+    tables: dict[str, dict[str, list[str]]] = {}
+    try:
+        for statement in ast.parse(path.read_text(encoding="utf-8")).body:
+            if isinstance(statement, ast.Assign):
+                targets = statement.targets
+            elif isinstance(statement, ast.AnnAssign):
+                targets = [statement.target]
+            else:
+                continue
+            for target in targets:
+                if not isinstance(target, ast.Name) or target.id not in names:
+                    continue
+                table = ast.literal_eval(statement.value)
+                if (
+                    target.id in tables
+                    or not isinstance(table, dict)
+                    or not all(
+                        isinstance(key, str)
+                        and isinstance(value, (list, tuple))
+                        and all(isinstance(item, str) for item in value)
+                        for key, value in table.items()
+                    )
+                ):
+                    raise ValueError(target.id)
+                tables[target.id] = table
+        if tables.keys() != set(names):
+            raise ValueError(", ".join(sorted(set(names) - tables.keys())))
+    except (OSError, SyntaxError, ValueError, TypeError) as exc:
+        raise ExportError(
+            _("Invalid manifest tables in %(path)s: %(error)s") % {"path": path, "error": exc}
+        ) from exc
+    return tables
+
+
+def paired_files(images: Iterator[Path], labels: Path, split: str) -> Iterator[tuple[Path, Path]]:
+    """Check the one-directory YOLO layout used by the exporter and archive."""
+    stems = set()
+    for image in images:
+        stems.add(image.stem)
+        label = labels / f"{image.stem}.txt"
+        if not label.is_file():
+            raise PairingProblem(
+                "dataset.transport_missing_label",
+                N_("missing label for %(split)s/%(image)s"),
+                split=split,
+                image=image.name,
+            )
+        yield image, label
+    if labels.is_dir():
+        for label in sorted(labels.glob("*.txt")):
+            if label.name != "classes.txt" and label.stem not in stems:
+                raise PairingProblem(
+                    "dataset.transport_unpaired_label",
+                    N_("unpaired label %(split)s/%(label)s"),
+                    split=split,
+                    label=label.name,
+                )
 
 
 def _declaration(root: Path, declared: Path | None) -> tuple[Path, dict[str, Any]]:
@@ -121,14 +181,12 @@ def _plan(
         labels = root / "labels" / split
         if not labels.is_dir():
             labels = directory.parent.parent / "labels" / split
-        stems = set()
-        for image in sorted(directory.iterdir()):
-            if not image.is_file() or image.suffix.lower() not in IMAGE_EXTS:
-                continue
-            stems.add(image.stem)
-            label = labels / f"{image.stem}.txt"
-            if not label.is_file():
-                raise DatasetProblem(f"missing label for {split}/{image.name}")
+        images = (
+            image
+            for image in sorted(directory.iterdir())
+            if image.is_file() and image.suffix.lower() in IMAGE_EXTS
+        )
+        for image, label in paired_files(images, labels, split):
             digest = _sha256(image)
             plan.append(
                 {
@@ -145,11 +203,6 @@ def _plan(
                     ),
                 }
             )
-        if labels.is_dir():
-            for label in sorted(labels.glob("*.txt")):
-                if label.name == "classes.txt" or label.stem in stems:
-                    continue
-                raise DatasetProblem(f"unpaired label {split}/{label.name}")
 
     if not plan:
         raise DatasetProblem("no images found in the declared splits")
@@ -256,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         plan = _plan(root, declared, parsed, _load_manifest(args.manifest))
         classes = {int(key): str(value) for key, value in dict(parsed["names"]).items()}
         expected = _counts(plan, classes)
-    except DatasetProblem as exc:
+    except (DatasetProblem, PairingProblem) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     except ExportError as exc:
@@ -284,8 +337,8 @@ def main(argv: list[str] | None = None) -> int:
                 "split": entry["split"],
                 "original_image": entry["image"].name,
                 "original_label": entry["label"].name,
-                "new_image": str(image_target.relative_to(out)),
-                "new_label": str(label_target.relative_to(out)),
+                "new_image": image_target.relative_to(out).as_posix(),
+                "new_label": label_target.relative_to(out).as_posix(),
                 "plate_group": entry["group"],
                 "group_source": entry["group_source"],
                 "image_sha256": entry["digest"],

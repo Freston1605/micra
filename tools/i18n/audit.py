@@ -34,8 +34,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.i18n import po
+from tools.i18n.extract import DATA_TOOL_MESSAGES, iter_source_messages
 from tools.i18n.extract import KEYWORDS as TRANSLATION_CALLS
-from tools.i18n.extract import iter_source_messages
 
 TEMPLATE = Path("src/polyx/locales/messages.pot")
 LOCALES = Path("src/polyx/locales")
@@ -359,7 +359,8 @@ def _source_entries(root: Path) -> dict[tuple[str | None, object], list[tuple[st
     source_root = root / SOURCE
     if not source_root.is_dir():
         return entries
-    for path in sorted(source_root.rglob("*.py")):
+    paths = [*source_root.rglob("*.py"), *(root / path for path in DATA_TOOL_MESSAGES)]
+    for path in sorted(paths):
         try:
             text = path.read_text(encoding="utf-8")
         except OSError:

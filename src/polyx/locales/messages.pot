@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 12:44-0300\n"
+"POT-Creation-Date: 2026-11-29 18:35-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6687,5 +6687,129 @@ msgstr ""
 msgid ""
 "protocol.split is fixed to '%(split)s' and cannot be searched: the held-out test cohort must "
 "never decide which trial is kept"
+msgstr ""
+
+#: tools/data/dataset_transport.py:54
+msgid "The manifest declares no images."
+msgstr ""
+
+#: tools/data/dataset_transport.py:99
+msgid "The dataset declaration names no classes."
+msgstr ""
+
+#: tools/data/dataset_transport.py:130
+msgid "Every declared split must contain images."
+msgstr ""
+
+#: tools/data/dataset_transport.py:173
+msgid "Pack or check a YOLO dataset for transport."
+msgstr ""
+
+#: tools/data/dataset_transport.py:36
+#, python-format
+msgid "%(count)s paths contain a literal backslash. Sample: %(sample)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:74
+#, python-format
+msgid "Study manifest required image missing: %(split)s/%(stem)s (%(count)s missing)"
+msgstr ""
+
+#: tools/data/dataset_transport.py:80
+#, python-format
+msgid "Image absent from study manifest: %(stem)s (%(count)s unexpected)"
+msgstr ""
+
+#: tools/data/dataset_transport.py:87
+#, python-format
+msgid "Dataset folder missing: %(path)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:96
+#, python-format
+msgid "No dataset.yaml or data.yaml inside %(path)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:151
+msgid "The plate_groups file must be separate from the declaration."
+msgstr ""
+
+#: tools/data/dataset_transport.py:180
+msgid "Independently obtained study split manifest."
+msgstr ""
+
+#: tools/data/dataset_transport.py:183
+msgid "Check the layout without study verification."
+msgstr ""
+
+#: tools/data/dataset_transport.py:195
+msgid "ZIP member names contain no literal backslashes."
+msgstr ""
+
+#: tools/data/dataset_transport.py:199
+msgid "The output ZIP must be outside the source dataset."
+msgstr ""
+
+#: tools/data/dataset_transport.py:205
+msgid "Dataset layout checked (study folds unverified)."
+msgstr ""
+
+#: tools/data/dataset_transport.py:207
+msgid "Dataset layout and study manifest folds verified."
+msgstr ""
+
+#: tools/data/dataset_transport.py:47
+#, python-format
+msgid "Invalid fold in manifest: %(split)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:65
+#, python-format
+msgid "Study manifest fold conflict for %(stem)s: expected %(expected)s, found %(found)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:114
+#, python-format
+msgid "Split %(split)s must be an existing directory directly under %(path)s."
+msgstr ""
+
+#: tools/data/dataset_transport.py:121
+#, python-format
+msgid "Nested image paths are unsupported in split %(split)s."
+msgstr ""
+
+#: tools/data/dataset_transport.py:146
+#, python-format
+msgid "The plate_groups file must exist inside the source dataset: %(path)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:203
+#, python-format
+msgid "Archive written: %(path)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:51
+#, python-format
+msgid "Repeated image in manifest: %(stem)s"
+msgstr ""
+
+#: tools/data/dataset_transport.py:138
+#, python-format
+msgid "Dataset file points outside the source: %(path)s"
+msgstr ""
+
+#: tools/data/export_renamed_dataset.py:132
+#, python-format
+msgid "missing label for %(split)s/%(image)s"
+msgstr ""
+
+#: tools/data/export_renamed_dataset.py:118
+#, python-format
+msgid "Invalid manifest tables in %(path)s: %(error)s"
+msgstr ""
+
+#: tools/data/export_renamed_dataset.py:142
+#, python-format
+msgid "unpaired label %(split)s/%(label)s"
 msgstr ""
 

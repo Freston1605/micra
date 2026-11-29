@@ -83,6 +83,15 @@ in `tools/data/split_manifest.py` (the single source of truth);
 assignment was also chosen to keep per-class box counts roughly proportional
 across train/val/test (see `tools/data/README.md`).
 
+## Transport and benchmark preflight
+
+Before using a transferred copy of the original-named study dataset in a
+benchmark, run the [read-only transport check](../tools/data/README.md#dataset-transport)
+against the tracked split manifest from the source revision used for the study.
+This checks declared membership and paired files. The renamed export needs
+separate provenance verification because its hash-derived names differ from
+the manifest stems.
+
 ## Reproduction
 
 ```bash
