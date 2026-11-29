@@ -253,6 +253,11 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         declared, parsed = _declaration(root, args.data_yaml)
+        if "plate_groups" in parsed:
+            raise ExportError(
+                f"{declared} declares plate_groups; renamed export requires remapping "
+                "the membership CSV to the new image paths"
+            )
         plan = _plan(root, declared, parsed, _load_manifest(args.manifest))
         classes = {int(key): str(value) for key, value in dict(parsed["names"]).items()}
         expected = _counts(plan, classes)

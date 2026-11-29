@@ -46,7 +46,12 @@ def _build_export(root: Path) -> Path:
     ]
     for image in images:
         image["split"] = "train" if image["file_name"].startswith("train") else "val"
-        write_image(root / "images" / image["file_name"], width=64, height=48)
+        write_image(
+            root / "images" / image["file_name"],
+            width=64,
+            height=48,
+            value=int(image["split"] == "val"),
+        )
 
     # (image_id, category_id, x-offset): the validation geometry below is what
     # the fake segmenter predicts, so a perfect run scores exactly 1.0.

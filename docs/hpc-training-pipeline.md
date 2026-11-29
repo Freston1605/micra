@@ -165,10 +165,38 @@ being dropped from the run. An image that cannot be read or is smaller than ten
 pixels on a side is refused, and so is a label that is not five-column boxes
 with a known class and normalised coordinates.
 
-The folds must stay disjoint: the same image resolved into two splits is
-refused, because training on it and scoring it would leak the validation ground
-truth into the fit. A `val:` that points at the train folder is the common way
-this happens.
+The headless YOLO resolver refuses an image path or image SHA-256 shared
+across `train`, `val` or `test`, including renamed byte-identical copies.
+Repeated bytes within one fold are allowed. Preparation, holdout and campaign
+preflight apply these checks to the folds declared by the YAML they resolve.
+
+To check that distinct crops of the same plate stay in one fold, add
+`plate_groups: plates.csv` to `data.yaml`. The CSV path and its `image_path`
+values are relative to the dataset root (the YAML's `path:` or its directory).
+Use UTF-8 and forward slashes. For a dataset with one image per fold:
+
+```csv
+image_path,plate_group
+images/train/plate-a-01.png,plate-a
+images/val/plate-b-01.png,plate-b
+images/test/plate-c-01.png,plate-c
+```
+
+Supply exactly one explicit group row per resolved image. Use the same group ID
+for all images from the same plate. Inventory `images.csv` can be used directly
+when it covers those images and has explicit membership throughout.
+A `group_source` of `filename` is unknown membership. Nonempty inventory
+`split` and `image_sha256` values must agree with the resolved image. A declared
+map with incomplete, invalid or conflicting membership refuses execution.
+The CSV bytes are included in the headless execution dataset fingerprint.
+When copying a dataset, include the CSV at the same root-relative path. The
+renamed dataset exporter refuses declarations with `plate_groups` because
+renaming changes the image paths in the membership CSV.
+Without a map, image checks still run, the execution fingerprint uses its
+legacy inputs, and the dataset audit records `plate_disjointness_unknown`.
+
+Plate disjointness depends on the accuracy of the supplied group assignments.
+For an external holdout YAML, the checks cover the folds declared by that YAML.
 
 The YOLO-label codec is the label-location authority for the resolved box
 path: the resolved dataset hands the adapter each image's boxes, and the
