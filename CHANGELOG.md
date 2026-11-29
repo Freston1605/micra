@@ -66,6 +66,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and `gh attestation verify` — with the pre-release rule stated once.
 
 ### Changed
+- **Detector review survives preflight failures (#258).** If model loading or
+  run folder creation fails, the previous results, run record, model snapshot,
+  folder and review verdicts stay available. Starting execution replaces the
+  previous review and clears its verdicts. A failed or aborted execution
+  keeps its own partial results and model labels. The Errors model filter
+  returns to All when its list is rebuilt.
 - **Detector GUI results follow the run's dense model order (#253).** Result
   pages, review verdicts and live previews now use the engine's dense active
   model index instead of a translation to Models-tab slots. Models in

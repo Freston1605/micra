@@ -1080,6 +1080,15 @@ slots stay distinct and a later Models-tab change does not relabel a finished
 run. The snapshot is a value copy taken when the run starts, so a partial run
 that streamed results and never published a record still labels them.
 
+The runner keeps the current results, run record, model snapshot, folder and
+review verdicts while it loads the next batch's models and prepares its
+configuration and folder. A preflight failure leaves that review available.
+At execution start, the runner adopts the new folder and model snapshot and
+clears the previous results and verdicts. If execution fails or aborts, the
+results already produced belong to the new run and keep its model labels.
+The Errors page rebuilds its model choices on run completion, abort, failure
+and Models-tab changes, selecting All each time.
+
 ### `ImageResult` (src/polyx/core/detection_run/result.py)
 Result of one image, Qt-free. The GUI re-exports it unchanged. The review
 verdict is not part of this shape: it lives in `DetectorState.verdicts`, keyed

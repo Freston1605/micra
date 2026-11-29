@@ -59,17 +59,16 @@ class DetectorRunner(QThread):
                 obs.event_error(_log, "model.error", exc, alias=s.alias, file=str(s.path))
                 raise
 
-    def _create_run_dir(self, state: DetectorState) -> str:
-        """Create this run's folder under the runs root and return its stamp.
+    def _create_run_dir(self) -> tuple[Path, str]:
+        """Create this run's folder and return its path and stamp.
 
         The stamp is what ``obs.set_run_id`` correlates every event of the
         batch with.
         """
-        self._runs_root.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        state.run_dir = self._runs_root / f"detect_{stamp}"
-        state.run_dir.mkdir(parents=True, exist_ok=True)
-        return stamp
+        run_dir = self._runs_root / f"detect_{stamp}"
+        run_dir.mkdir(parents=True)
+        return run_dir, stamp
 
     def _build_config(self, state: DetectorState, slots, output_dir: Path) -> RunConfig:
         """Translate the GUI state into the engine's run configuration.
@@ -192,20 +191,17 @@ class DetectorRunner(QThread):
                 self.failed.emit(_("No images selected."))
                 return
 
-            # A started attempt owns the result pages from here: a request
-            # refused above never began, so it leaves the previous run's
-            # results, verdicts, record and folder intact. The snapshot labels
-            # what this attempt streams even when it ends without a run record.
-            state.reset_results()
-            state.record_run_models(slots)
-
-            stamp = self._create_run_dir(state)
+            self._load_models(slots, _log)
+            run_dir, stamp = self._create_run_dir()
+            config = self._build_config(state, slots, run_dir)
             obs.set_run_id(stamp)
 
-            self._load_models(slots, _log)
-
+            # Preflight leaves the previous review intact until execution starts.
+            # The snapshot labels streamed results if no run record is published.
+            state.reset_results()
+            state.record_run_models(slots)
+            state.run_dir = run_dir
             state.results = {i: [] for i in range(len(slots))}
-            config = self._build_config(state, slots, state.run_dir)
             result = run_detection(
                 config,
                 on_progress=self._on_progress,

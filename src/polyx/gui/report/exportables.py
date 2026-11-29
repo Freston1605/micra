@@ -23,10 +23,8 @@ which is where they already sit with their headings and section numbers
 resolved. A new table in the report therefore becomes exportable without
 touching this file.
 
-No new dependencies: the XLSX is written by hand (a zip of XML) instead of
-pulling in openpyxl, which the project does not depend on. The cost is that
-only the four parts every reader (Excel, LibreOffice, Numbers, pandas) opens are
-written.
+The XLSX writer uses the standard library to zip the four XML parts needed by
+spreadsheet readers. The export test uses openpyxl to verify the workbook.
 
 Ported from the upstream project's ``polyx/core/exportables.py`` (MIT, Cristofher
 Ferrada): the behaviour is upstream's, the identifiers and strings are English

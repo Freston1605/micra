@@ -557,21 +557,54 @@ def test_an_attempt_with_no_images_keeps_the_previous_run(qapp, tmp_path):
     assert not (tmp_path / "runs_second").exists()
 
 
-def test_a_model_load_failure_clears_the_previous_run_and_keeps_the_snapshot(qapp, tmp_path):
-    """The load happens after the attempt took ownership of the result pages."""
+def test_a_model_load_failure_keeps_the_previous_run(qapp, tmp_path):
     path = _plate(tmp_path / "photos" / "plate.png")
     state = _state(tmp_path, [path])
     _execute(_runner_with_folder(state, tmp_path))
     state.set_verdict(0, path, "buena")
+    previous_result = state.run_result
+    previous_results = state.results
+    previous_snapshot = state.model_snapshot
+    previous_run_dir = state.run_dir
+    assert previous_result is not None
 
+    state.model_slots[0].alias = "replacement"
     state.model_slots[0].loaded = _UnloadableModel()
-    events = _execute(DetectorRunner(state, runs_root=tmp_path / "runs_second"))
+    runs_root = tmp_path / "runs_second"
+    events = _execute(DetectorRunner(state, runs_root=runs_root))
 
     assert events["failed"] == ["RuntimeError: cannot load weights"]
-    assert state.results == {}
-    assert state.run_result is None
-    assert state.verdicts == {}
-    assert [model.alias for model in state.model_snapshot] == ["model_a"]
+    assert not runs_root.exists()
+    assert state.results is previous_results
+    assert state.run_result is previous_result
+    assert state.model_snapshot is previous_snapshot
+    assert state.model_at(0).alias == "model_a"
+    assert state.verdicts == {(0, path): "buena"}
+    assert state.run_dir == previous_run_dir
+
+
+def test_a_run_directory_creation_failure_keeps_the_previous_run(qapp, tmp_path):
+    path = _plate(tmp_path / "photos" / "plate.png")
+    state = _state(tmp_path, [path])
+    _execute(_runner_with_folder(state, tmp_path))
+    state.set_verdict(0, path, "buena")
+    previous_result = state.run_result
+    previous_results = state.results
+    previous_snapshot = state.model_snapshot
+    previous_run_dir = state.run_dir
+    assert previous_result is not None
+
+    blocked_root = tmp_path / "blocked"
+    blocked_root.touch()
+    events = _execute(DetectorRunner(state, runs_root=blocked_root))
+
+    assert len(events["failed"]) == 1
+    assert str(blocked_root) in events["failed"][0]
+    assert state.results is previous_results
+    assert state.run_result is previous_result
+    assert state.model_snapshot is previous_snapshot
+    assert state.verdicts == {(0, path): "buena"}
+    assert state.run_dir == previous_run_dir
 
 
 def test_a_completed_run_labels_from_the_record_before_the_snapshot(qapp, tmp_path):
@@ -602,16 +635,21 @@ def test_an_aborted_partial_run_keeps_its_labels_after_the_models_tab_changes(qa
         _plate(tmp_path / "photos" / "a.png"),
         _plate(tmp_path / "photos" / "b.png"),
     ]
-    state = _state(tmp_path, paths)
-    runner = _runner_with_folder(state, tmp_path)
+    state = _state(tmp_path, [paths[1]])
+    _execute(_runner_with_folder(state, tmp_path))
+    state.set_verdict(0, paths[1], "buena")
+    state.images = paths
+    state.model_slots[0].alias = "second_model"
+    runner = DetectorRunner(state, runs_root=tmp_path / "runs_second")
     runner.image_done.connect(lambda _index, _result: state.request_abort())
 
     events = _execute(runner)
 
     assert events["aborted"] == [True]
     assert [result.image_path.name for result in state.results[0]] == ["a.png"]
+    assert state.verdicts == {}
     state.model_slots[0].alias = "renamed"
-    assert state.model_at(0).alias == "model_a"
+    assert state.model_at(0).alias == "second_model"
 
 
 def test_a_failed_partial_run_keeps_its_labels_after_the_models_tab_changes(qapp, tmp_path):
@@ -620,15 +658,20 @@ def test_a_failed_partial_run_keeps_its_labels_after_the_models_tab_changes(qapp
         _plate(tmp_path / "photos" / "a.png"),
         _plate(tmp_path / "photos" / "b.png"),
     ]
-    state = _state(tmp_path, paths)
+    state = _state(tmp_path, [paths[1]])
+    _execute(_runner_with_folder(state, tmp_path))
+    state.set_verdict(0, paths[1], "buena")
+    state.images = paths
+    state.model_slots[0].alias = "second_model"
     state.model_slots[0].loaded = _FailingModel("b.png")
 
-    events = _execute(_runner_with_folder(state, tmp_path))
+    events = _execute(DetectorRunner(state, runs_root=tmp_path / "runs_second"))
 
     assert events["failed"] == ["RuntimeError: simulated failure"]
     assert [result.image_path.name for result in state.results[0]] == ["a.png"]
+    assert state.verdicts == {}
     state.model_slots[0].alias = "renamed"
-    assert state.model_at(0).alias == "model_a"
+    assert state.model_at(0).alias == "second_model"
 
 
 def test_a_streamed_result_with_no_published_record_labels_from_the_snapshot(
@@ -716,16 +759,25 @@ def test_verdicts_live_in_state_and_not_in_result(qapp, tmp_path):
     assert state.verdict_for(0, path) is None
 
 
-def test_a_new_run_clears_previous_verdicts(qapp, tmp_path):
+def test_a_successful_second_run_replaces_previous_results_and_verdicts(qapp, tmp_path):
     path = _plate(tmp_path / "photos" / "plate.png")
     state = _state(tmp_path, [path])
     _execute(_runner_with_folder(state, tmp_path))
     state.set_verdict(0, path, "buena")
+    previous_result = state.run_result
+    assert previous_result is not None
+    second_path = _plate(tmp_path / "photos" / "second.png")
+    state.images = [second_path]
+    state.model_slots[0].alias = "second_model"
 
     second = DetectorRunner(state, runs_root=tmp_path / "runs_second")
     events = _execute(second)
 
     assert events["failed"] == []
+    assert state.run_result is not previous_result
+    assert state.run_dir != previous_result.run_dir
+    assert [result.image_path for result in state.results[0]] == [second_path]
+    assert [model.alias for model in state.model_snapshot] == ["second_model"]
     assert state.verdicts == {}, "a new run starts unreviewed"
 
 

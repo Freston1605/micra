@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 00:49-0300\n"
+"POT-Creation-Date: 2026-11-29 12:35-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1334,11 +1334,11 @@ msgstr ""
 msgid "✗ Bad"
 msgstr ""
 
-#: src/polyx/gui/detector/runner.py:189
+#: src/polyx/gui/detector/runner.py:188
 msgid "No models loaded."
 msgstr ""
 
-#: src/polyx/gui/detector/runner.py:192
+#: src/polyx/gui/detector/runner.py:191
 msgid "No images selected."
 msgstr ""
 
@@ -2966,32 +2966,32 @@ msgstr[1] ""
 msgid "Pre-annotation error"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:548 src/polyx/gui/report/exportables.py:674
+#: src/polyx/gui/report/exportables.py:546 src/polyx/gui/report/exportables.py:672
 msgid "Table"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:548 src/polyx/gui/report/exportables.py:674
+#: src/polyx/gui/report/exportables.py:546 src/polyx/gui/report/exportables.py:672
 #: src/polyx/pipeline/heldout.py:490 src/polyx/pipeline/heldout.py:501
 msgid "Figure"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Kind"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Number"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Files"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Caption"
 msgstr ""
 
-#: src/polyx/gui/report/exportables.py:591 src/polyx/gui/report/exportables.py:635
+#: src/polyx/gui/report/exportables.py:589 src/polyx/gui/report/exportables.py:633
 #: src/polyx/gui/trainer/pages/export.py:119 src/polyx/gui/trainer/window.py:34
 msgid "Export"
 msgstr ""

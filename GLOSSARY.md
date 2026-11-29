@@ -253,7 +253,9 @@ The engine's zero-based key for the models that actually ran (`0..N-1`), and
 the same key used by `RunResult.results`, `DetectorState.results`, review
 verdicts and the Run-page previews. The real `model_slots` index is a pre-run
 loading detail and never appears in result keys. The run-start model snapshot
-is a value copy of the active models in dense order taken when a run starts;
+is a value copy of the active models in dense order taken at execution start,
+after the runner prepares the models, configuration and folder. The previous
+snapshot and review remain available if that preparation fails.
 `DetectorState.model_at()` resolves a label from the published
 `RunResult.models`, else that snapshot, else the current slot at the index.
 _Avoid_: slot index as a result key
