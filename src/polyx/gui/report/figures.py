@@ -348,11 +348,17 @@ def _fig_boxplot_groups(
     title_complete = title + (
         _(" (the %(n)s with the most particles)") % {"n": max_groups} if truncated else ""
     )
-    ax.set_title(title_complete, fontsize=10)
+    # Folder and photo names can contain Matplotlib math delimiters.
+    ax.set_title(title_complete, fontsize=10, parse_math=False)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", which="both", alpha=0.2)
     rota = len(items) > 5
-    plt.setp(ax.get_xticklabels(), rotation=30 if rota else 0, ha="right" if rota else "center")
+    plt.setp(
+        ax.get_xticklabels(),
+        rotation=30 if rota else 0,
+        ha="right" if rota else "center",
+        parse_math=False,
+    )
     fig.tight_layout()
     return _fig_to_b64(fig)
 

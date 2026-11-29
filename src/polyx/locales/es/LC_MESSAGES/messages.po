@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 14:23-0300\n"
+"POT-Creation-Date: 2026-11-29 18:26-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -3301,27 +3301,27 @@ msgstr "partículas"
 msgid "size (µm, log scale)"
 msgstr "talla (µm, escala log)"
 
-#: src/polyx/gui/report/figures.py:397
+#: src/polyx/gui/report/figures.py:403
 msgid "particles per interval"
 msgstr "partículas por tramo"
 
-#: src/polyx/gui/report/figures.py:398
+#: src/polyx/gui/report/figures.py:404
 msgid "median size (µm)  ·  band = interquartile range"
 msgstr "talla mediana (µm)  ·  banda = rango intercuartílico"
 
-#: src/polyx/gui/report/figures.py:399
+#: src/polyx/gui/report/figures.py:405
 msgid "interval (higher = deeper)"
 msgstr "tramo (mayor = más profundo)"
 
-#: src/polyx/gui/report/figures.py:527
+#: src/polyx/gui/report/figures.py:533
 msgid "Prediction"
 msgstr "Predicción"
 
-#: src/polyx/gui/report/figures.py:528
+#: src/polyx/gui/report/figures.py:534
 msgid "Ground Truth"
 msgstr "Ground Truth"
 
-#: src/polyx/gui/report/figures.py:529 src/polyx/gui/report/sections.py:428
+#: src/polyx/gui/report/figures.py:535 src/polyx/gui/report/sections.py:428
 #: src/polyx/gui/trainer/pages/summary.py:126
 msgid "Confusion matrix"
 msgstr "Matriz de confusión"
@@ -3335,11 +3335,11 @@ msgstr "acuerdo exacto"
 msgid "Detections · %(model)s"
 msgstr "Detecciones · %(model)s"
 
-#: src/polyx/gui/report/figures.py:508
+#: src/polyx/gui/report/figures.py:514
 msgid "How the scale is obtained, on a real dish"
 msgstr "Cómo se obtiene la escala, sobre una placa real"
 
-#: src/polyx/gui/report/figures.py:509
+#: src/polyx/gui/report/figures.py:515
 msgid ""
 "In green, the circle the fit found for the outer edge of the rim; in yellow, its diameter. That "
 "diameter is the known quantity"
@@ -3347,11 +3347,11 @@ msgstr ""
 "En verde, la circunferencia que el ajuste encontró para el borde externo del anillo; en "
 "amarillo, su diámetro. Ese diámetro es la magnitud conocida"
 
-#: src/polyx/gui/report/figures.py:510
+#: src/polyx/gui/report/figures.py:516
 msgid " and everything else follows from it."
 msgstr " y de ahí sale todo lo demás."
 
-#: src/polyx/gui/report/figures.py:516
+#: src/polyx/gui/report/figures.py:522
 msgid ""
 "It is worth checking that the green circle follows the rim edge and not something else —the "
 "dish's shadow, a reflection, or the inner edge of the filter—. If it landed wrong, "
@@ -3363,7 +3363,7 @@ msgstr ""
 "tallas de esa foto saldrían escaladas por el mismo factor equivocado, y ninguna otra cifra del "
 "informe lo delataría."
 
-#: src/polyx/gui/report/figures.py:520
+#: src/polyx/gui/report/figures.py:526
 msgid "background"
 msgstr "fondo"
 
@@ -3380,7 +3380,7 @@ msgstr "Con clase"
 msgid " (the %(n)s with the most particles)"
 msgstr " (las %(n)s con más partículas)"
 
-#: src/polyx/gui/report/figures.py:515
+#: src/polyx/gui/report/figures.py:521
 #, python-format
 msgid "%(n)s edge points"
 msgstr "%(n)s puntos de borde"

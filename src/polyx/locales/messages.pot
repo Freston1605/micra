@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 14:23-0300\n"
+"POT-Creation-Date: 2026-11-29 18:26-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3060,27 +3060,27 @@ msgstr ""
 msgid "size (µm, log scale)"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:397
+#: src/polyx/gui/report/figures.py:403
 msgid "particles per interval"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:398
+#: src/polyx/gui/report/figures.py:404
 msgid "median size (µm)  ·  band = interquartile range"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:399
+#: src/polyx/gui/report/figures.py:405
 msgid "interval (higher = deeper)"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:527
+#: src/polyx/gui/report/figures.py:533
 msgid "Prediction"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:528
+#: src/polyx/gui/report/figures.py:534
 msgid "Ground Truth"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:529 src/polyx/gui/report/sections.py:428
+#: src/polyx/gui/report/figures.py:535 src/polyx/gui/report/sections.py:428
 #: src/polyx/gui/trainer/pages/summary.py:126
 msgid "Confusion matrix"
 msgstr ""
@@ -3094,21 +3094,21 @@ msgstr ""
 msgid "Detections · %(model)s"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:508
+#: src/polyx/gui/report/figures.py:514
 msgid "How the scale is obtained, on a real dish"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:509
+#: src/polyx/gui/report/figures.py:515
 msgid ""
 "In green, the circle the fit found for the outer edge of the rim; in yellow, its diameter. That "
 "diameter is the known quantity"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:510
+#: src/polyx/gui/report/figures.py:516
 msgid " and everything else follows from it."
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:516
+#: src/polyx/gui/report/figures.py:522
 msgid ""
 "It is worth checking that the green circle follows the rim edge and not something else —the "
 "dish's shadow, a reflection, or the inner edge of the filter—. If it landed wrong, "
@@ -3116,7 +3116,7 @@ msgid ""
 " figure in the report would reveal it."
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:520
+#: src/polyx/gui/report/figures.py:526
 msgid "background"
 msgstr ""
 
@@ -3133,7 +3133,7 @@ msgstr ""
 msgid " (the %(n)s with the most particles)"
 msgstr ""
 
-#: src/polyx/gui/report/figures.py:515
+#: src/polyx/gui/report/figures.py:521
 #, python-format
 msgid "%(n)s edge points"
 msgstr ""

@@ -9,6 +9,7 @@ over individual particles would be pseudoreplication.
 
 from __future__ import annotations
 
+import base64
 import re
 from pathlib import Path
 
@@ -131,6 +132,33 @@ def test_per_photo_pass_does_not_pool_same_named_folders(tmp_path):
     assert "<strong>…/south/site</strong>" in body
     # One boxplot for the folders plus one per folder, never a merged group.
     assert body.count("data:image/png;base64,") == 3
+
+
+@pytest.mark.parametrize(
+    ("parent", "filename"),
+    [("$x_$", "a.png"), ("special", "$x_$.png")],
+    ids=["folder-label", "filename-tick"],
+)
+def test_path_metacharacters_render_in_size_plots(tmp_path, parent, filename):
+    from tests.report_fixtures import ALIAS_BENIGNO, _construir_estado
+
+    state = _construir_estado(
+        tmp_path,
+        [f"{parent}/site/{filename}", f"{parent}/site/c.png", "ordinary/site/b.png"],
+        [ALIAS_BENIGNO],
+    )
+
+    body = _folder_body(tmp_path, state)
+
+    assert f"<td>…/{parent}/site</td>" in body
+    assert "<td>…/ordinary/site</td>" in body
+    assert f"<strong>…/{parent}/site</strong>" in body
+    assert str(tmp_path) not in body
+    plots = PNG_URI_RE.findall(body)
+    assert len(plots) == 2
+    for plot in plots:
+        png = base64.b64decode(plot.split(",", 1)[1], validate=True)
+        assert png.startswith(b"\x89PNG\r\n\x1a\n")
 
 
 def test_folder_labels_are_unique_and_hide_the_absolute_path(tmp_path):

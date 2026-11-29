@@ -182,7 +182,8 @@ The optional **Size by folder and by photo** section groups measured particles
 by the full source folder path and uses unique labels built from trailing
 folder names. It reports box plots, photograph and particle counts, medians
 and interquartile ranges by folder, plus box plots by photo within folders
-with multiple measured photographs. The comparisons are descriptive because
+with multiple measured photographs. Folder and photo names appear as literal
+text in the plots. The comparisons are descriptive because
 the run does not record the independent sampling unit or repeat captures.
 
 ---
