@@ -289,3 +289,133 @@ def test_the_transitional_adapter_and_the_legacy_loader_are_gone():
     assert not hasattr(core, "build_state_from_run")
     assert not hasattr(detection_run, "load_legacy_run")
     assert callable(detection_run.load_run)
+
+
+@pytest.mark.parametrize("entry_point", ["desktop", "cli"])
+def test_report_does_not_deserialize_selected_weights(
+    tmp_path, monkeypatch, qapp, selected_language, entry_point
+):
+    """Exercise both report entry points using only inert weight bytes."""
+    from unittest.mock import Mock
+
+    import torch
+
+    from polyx.cli.report import main
+    from polyx.core.detection_run.writer import RunWriter
+    from polyx.gui.detector.pages.report import ReportPage
+    from polyx.gui.detector.state import DetectorState
+
+    selected_language("en")
+    run = make_run(tmp_path)
+    weight = run.models[0].path
+    assert weight is not None
+    weight.write_bytes(b"inert placeholder")
+    load = Mock(return_value={})
+    monkeypatch.setattr(torch, "load", load)
+    output = tmp_path / "report.html"
+
+    if entry_point == "desktop":
+        state = DetectorState()
+        state.run_result = run
+        page = ReportPage(state)
+        monkeypatch.setattr(page, "_sections_marked", lambda: ["methods"])
+        page._write_html(output)
+    else:
+        RunWriter(run.run_dir, run).finish()
+        assert main(["--run", str(run.run_dir), "--output", str(output), "--full-report"]) == 0
+
+    assert "Training metadata unavailable" in output.read_text(encoding="utf-8")
+    load.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "valid",
+        "changed_bytes",
+        "recorded_run_digest_mismatch",
+        "wrong_checkpoint",
+        "legacy",
+        "unfinished",
+        "malformed_json",
+        "duplicate_key",
+        "nonstandard_number",
+        "unpaired_surrogate",
+        "missing_completion",
+        "excessive_nesting",
+        "malformed_protocol",
+        "outside_artifact",
+    ],
+)
+def test_report_training_settings_require_a_matching_completion(
+    tmp_path, monkeypatch, selected_language, case
+):
+    import hashlib
+    import json
+    from unittest.mock import Mock
+
+    import torch
+
+    from polyx.gui.report import machine
+    from polyx.gui.report_html import generate_report
+
+    selected_language("en")
+    monkeypatch.setattr(machine, "_team", lambda: [])
+    load = Mock(return_value={})
+    monkeypatch.setattr(torch, "load", load)
+    run = make_run(tmp_path, alias="Selected model")
+    root = tmp_path / "execution"
+    weight = root / "checkpoints" / "best.pt"
+    weight.parent.mkdir(parents=True)
+    weight.write_bytes(b"inert placeholder")
+    run.models[0].path = weight
+    digest = hashlib.sha256(weight.read_bytes()).hexdigest()
+    run.models[0].sha256 = digest
+    record = {
+        "status": "completed",
+        "checkpoint": str(weight),
+        "checkpoint_sha256": digest,
+        "family": {"name": "yolo_detection"},
+        "protocol": {"image_size": 1280, "batch": 8, "epochs": 150, "optimizer": "SGD"},
+    }
+    if case == "changed_bytes":
+        weight.write_bytes(b"different inert placeholder")
+    elif case == "recorded_run_digest_mismatch":
+        run.models[0].sha256 = "0" * 64
+    elif case == "wrong_checkpoint":
+        record["checkpoint"] = str(tmp_path / "other" / "checkpoints" / "best.pt")
+    elif case == "legacy":
+        del record["checkpoint_sha256"]
+    elif case == "unfinished":
+        record["status"] = "running"
+    elif case == "unpaired_surrogate":
+        record["family"]["name"] = chr(0xD800)
+    elif case == "malformed_protocol":
+        record["protocol"]["batch"] = True
+
+    completion = root / "completion.json"
+    payload = "{" if case == "malformed_json" else json.dumps(record)
+    if case == "duplicate_key":
+        payload = payload.replace('"batch": 8', '"batch": 16, "batch": 8')
+    elif case == "nonstandard_number":
+        payload = payload.replace('"batch": 8', '"batch": 8, "confidence": NaN')
+    elif case == "excessive_nesting":
+        payload = "[" * 2000 + "0" + "]" * 2000
+    if case == "outside_artifact":
+        outside = tmp_path / "completion.json"
+        outside.write_text(payload, encoding="utf-8")
+        completion.symlink_to(outside)
+    elif case != "missing_completion":
+        completion.write_text(payload, encoding="utf-8")
+
+    html = generate_report(run, tmp_path / "report.html", sections=["methods"]).read_text("utf-8")
+    load.assert_not_called()
+    label = "<tr><td>Selected model</td>"
+    if case == "valid":
+        assert label + "<td>yolo_detection</td>" in html
+        assert "<td class='r'>1280</td><td class='r'>8</td>" in html
+        assert "<td class='r'>150</td><td>SGD</td>" in html
+        assert "Training metadata unavailable" not in html
+    else:
+        assert label + "<td colspan='5'>Training metadata unavailable</td>" in html
+        assert "<td>yolo_detection</td>" not in html

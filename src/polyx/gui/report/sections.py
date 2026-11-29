@@ -103,39 +103,34 @@ def _section_team(active) -> str:
         f"{rows_eq}</table>"
     )
 
-    training_runs = []
-    for index, s in enumerate(active):
-        if s.path is None:
-            continue
-        info = machine._training_of(Path(s.path))
-        if info:
-            training_runs.append((_model_label(s, index), info))
-    if not training_runs:
+    if not active:
         return html
 
-    def _n(v):
-        return f"{v:.4f}" if isinstance(v, (int, float)) else "—"
-
-    rows_2 = ""
-    for alias, i in training_runs:
-        rows_2 += (
-            f"<tr><td>{_esc(alias)}</td><td>{_esc(i['base'])}</td>"
-            f"<td class='r'>{_esc(i['imgsz'])}</td><td class='r'>{_esc(i['batch'])}</td>"
-            f"<td class='r'>{_esc(i['epocas'])}</td><td>{_esc(i['optimizador'])}</td>"
-            f"<td class='r'>{_n(i['precision'])}</td><td class='r'>{_n(i['recall'])}</td>"
-            f"<td class='r'>{_n(i['map50'])}</td><td class='r'>{_n(i['map'])}</td></tr>"
+    rows = []
+    for index, model in enumerate(active):
+        alias = _esc(_model_label(model, index))
+        info = (
+            machine._training_of(Path(model.path), model.sha256) if model.path is not None else None
         )
+        if info is None:
+            cells = f"<td colspan='5'>{_('Training metadata unavailable')}</td>"
+        else:
+            cells = (
+                f"<td>{_esc(info['family'])}</td>"
+                f"<td class='r'>{_esc(info['image_size'])}</td>"
+                f"<td class='r'>{_esc(info['batch'])}</td>"
+                f"<td class='r'>{_esc(info['epochs'])}</td><td>{_esc(info['optimizer'])}</td>"
+            )
+        rows.append(f"<tr><td>{alias}</td>{cells}</tr>")
 
     html += (
         f"<h3>@@N@@.2 {_('Training of each model')}</h3>"
+        "<table class='data'>"
         + _(
-            "<p>Validation settings and metrics each weight was trained with, read from the <code>.pt</code> file itself.</p>"
+            "<tr><th>Model</th><th>Family</th><th>imgsz</th><th>Batch size</th><th>Configured epochs</th><th>Optimiser</th></tr>"
         )
-        + "<table class='data'>"
-        + _(
-            "<tr><th>Model</th><th>Base architecture</th><th>imgsz</th><th>batch</th><th>epochs</th><th>optimiser</th><th>Precision</th><th>Recall</th><th>mAP@50</th><th>mAP@50-95</th></tr>"
-        )
-        + f"{rows_2}</table>"
+        + "".join(rows)
+        + "</table>"
     )
     return html
 
