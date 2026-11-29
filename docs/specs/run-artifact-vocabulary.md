@@ -174,7 +174,7 @@ and invalid values, and neither searches for nor rewrites the user's file.
 
 #### Externally owned tokens — catalogue only
 
-Ultralytics writes trainer `results.csv` headers and evaluation `metrics.json` keys such as `mAP50`, `mAP50-95`, `per_class`, `precision`, `recall` and `AP50`. These are outside our control. They stay as they are and get no replacement recommendation.
+Ultralytics owns the trainer `results.csv` headers. MICRA writes its own evaluation JSON from native or shared metrics. See [Scoring](../hpc-training-pipeline.md#scoring) for explicit keys and legacy aliases.
 
 ### Warning codes
 
@@ -311,7 +311,7 @@ No new seam is introduced for a private module. Warning-code rendering is tested
 
 - Implementing the migration in code. This spec hands decisions to a later effort.
 - Keeping legacy readers, deprecation warnings, dual-read, conversion tools or migration on open.
-- Ultralytics' `results.csv` headers and `metrics.json` keys: externally owned, catalogue only.
+- Ultralytics' `results.csv` headers: externally owned, catalogue only.
 - Triptych PNG pixels and any other image content: no machine vocabulary.
 - Purely in-memory state and CLI stdout: neither reaches a file.
 - The sanctioned Spanish gettext catalog under `src/polyx/locales/`: the intended home for translated prose.

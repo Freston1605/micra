@@ -542,6 +542,9 @@ def test_the_frozen_checkpoint_is_scored_on_the_test_cohort_only(
     assert "Held-out test evaluation" in report
     assert str(checkpoint) in report
     assert artifact["test_cohort"]["fingerprint"] in report
+    assert "| box_mAP50-95 | 1.000000 |" in report
+    assert "| mask_mAP50-95 | Unavailable |" in report
+    assert "| mAP50-95 |" not in report
 
 
 def test_a_fixed_threshold_is_applied_recorded_and_never_tuned(

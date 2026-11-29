@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 00:58-0300\n"
+"POT-Creation-Date: 2026-11-29 18:36-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -252,6 +252,10 @@ msgstr "SHA-256 no coincide: se obtuvo %(got)s, se esperaba %(expected)s"
 msgid "Download failed: %(error)s"
 msgstr "Falló la descarga: %(error)s"
 
+#: src/polyx/cli/eval.py:54 src/polyx/gui/trainer/pages/evaluate.py:120
+msgid "Ultralytics validation"
+msgstr "Validación de Ultralytics"
+
 #: src/polyx/cli/eval.py:18
 msgid "Evaluate a MICRA YOLO model (headless)"
 msgstr "Evalúa un modelo YOLO de MICRA (sin interfaz)"
@@ -261,10 +265,30 @@ msgstr "Evalúa un modelo YOLO de MICRA (sin interfaz)"
 msgid "WROTE: %(path)s"
 msgstr "ESCRITO: %(path)s"
 
-#: src/polyx/cli/eval.py:54
+#: src/polyx/cli/eval.py:56 src/polyx/gui/trainer/pages/evaluate.py:123
+msgid "Box mAP50"
+msgstr "mAP50 de cajas"
+
+#: src/polyx/cli/eval.py:57 src/polyx/gui/trainer/pages/evaluate.py:124
+msgid "Box mAP50–95"
+msgstr "mAP50–95 de cajas"
+
+#: src/polyx/cli/eval.py:58 src/polyx/gui/trainer/pages/evaluate.py:127
+msgid "Mask mAP50"
+msgstr "mAP50 de máscaras"
+
+#: src/polyx/cli/eval.py:59 src/polyx/gui/trainer/pages/evaluate.py:128
+msgid "Mask mAP50–95"
+msgstr "mAP50–95 de máscaras"
+
+#: src/polyx/cli/eval.py:63
 #, python-format
-msgid "mAP50: %(value)s"
-msgstr "mAP50: %(value)s"
+msgid "%(metric)s: %(value)s"
+msgstr "%(metric)s: %(value)s"
+
+#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:178
+msgid "Unavailable"
+msgstr "No disponible"
 
 #: src/polyx/cli/main.py:35
 msgid "MICRA command line."
@@ -1122,7 +1146,7 @@ msgstr "Diseñado y desarrollado por <b>Cristofher Ferrada</b> · Dr (c) en Quí
 msgid "MODULES"
 msgstr "MÓDULOS"
 
-#: src/polyx/gui/detector/window.py:162 src/polyx/gui/labeler/window.py:332
+#: src/polyx/gui/detector/window.py:164 src/polyx/gui/labeler/window.py:332
 #: src/polyx/gui/labeler/window.py:359 src/polyx/gui/labeler/window.py:671
 #: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:172
 #: src/polyx/gui/viewer/window.py:620
@@ -1348,19 +1372,19 @@ msgstr ""
 msgid "Save corrections (.txt YOLO)"
 msgstr "Guardar correcciones (.txt YOLO)"
 
-#: src/polyx/gui/detector/review_dialog.py:224
+#: src/polyx/gui/detector/review_dialog.py:225
 #, python-format
 msgid "Detection review — %(count)d image"
 msgid_plural "Detection review — %(count)d images"
 msgstr[0] "Revisión de detecciones — %(count)d imagen"
 msgstr[1] "Revisión de detecciones — %(count)d imágenes"
 
-#: src/polyx/gui/detector/review_dialog.py:229
+#: src/polyx/gui/detector/review_dialog.py:230
 #, python-format
 msgid " (✓%(good)d ✗%(bad)d) — MICRA"
 msgstr " (✓%(good)d ✗%(bad)d) — MICRA"
 
-#: src/polyx/gui/detector/review_dialog.py:254
+#: src/polyx/gui/detector/review_dialog.py:255
 msgid "unreviewed"
 msgstr "sin revisar"
 
@@ -1372,42 +1396,42 @@ msgstr "Modelo:"
 msgid "Class (for new boxes):"
 msgstr "Clase (para nuevas cajas):"
 
-#: src/polyx/gui/detector/review_dialog.py:245
+#: src/polyx/gui/detector/review_dialog.py:246
 #, python-format
 msgid "Predictions: %(count)d"
 msgstr "Predicciones: %(count)d"
 
-#: src/polyx/gui/detector/review_dialog.py:255
+#: src/polyx/gui/detector/review_dialog.py:256
 #, python-format
 msgid "·  %(verdict)s"
 msgstr "·  %(verdict)s"
 
-#: src/polyx/gui/detector/pages/results.py:626 src/polyx/gui/detector/review_dialog.py:298
+#: src/polyx/gui/detector/pages/results.py:626 src/polyx/gui/detector/review_dialog.py:299
 #: src/polyx/gui/viewer/window.py:974 src/polyx/gui/viewer/window.py:1034
 msgid "Error"
 msgstr "Error"
 
-#: src/polyx/gui/detector/review_dialog.py:298 src/polyx/gui/viewer/window.py:1034
+#: src/polyx/gui/detector/review_dialog.py:299 src/polyx/gui/viewer/window.py:1034
 msgid "Could not read the image."
 msgstr "No se pudo leer la imagen."
 
-#: src/polyx/gui/detector/review_dialog.py:318
+#: src/polyx/gui/detector/review_dialog.py:319
 #, python-format
 msgid "✓ Saved: %(path)s  (%(count)d box)"
 msgid_plural "✓ Saved: %(path)s  (%(count)d boxes)"
 msgstr[0] "✓ Guardado: %(path)s  (%(count)d caja)"
 msgstr[1] "✓ Guardado: %(path)s  (%(count)d cajas)"
 
-#: src/polyx/gui/detector/review_dialog.py:335 src/polyx/gui/trainer/pages/dataset.py:69
+#: src/polyx/gui/detector/review_dialog.py:336 src/polyx/gui/trainer/pages/dataset.py:69
 #: src/polyx/gui/trainer/window.py:28 src/polyx/pipeline/coco_import.py:353
 msgid "Dataset"
 msgstr "Dataset"
 
-#: src/polyx/gui/detector/review_dialog.py:336
+#: src/polyx/gui/detector/review_dialog.py:337
 msgid "There are no boxes in this image. Correct or draw some before sending it."
 msgstr "No hay cajas en esta imagen. Corrige o dibuja antes de enviarla."
 
-#: src/polyx/gui/detector/review_dialog.py:349
+#: src/polyx/gui/detector/review_dialog.py:350
 #, python-format
 msgid ""
 "Sent to the retraining dataset — %(count)d image accumulated in dataset_correcciones/. Once you "
@@ -1422,24 +1446,24 @@ msgstr[1] ""
 "Enviada al dataset de reentrenamiento — %(count)d imágenes acumuladas en dataset_correcciones/. "
 "Cuando juntes ~50, haz fine-tuning en el Entrenador."
 
-#: src/polyx/gui/detector/review_dialog.py:248
+#: src/polyx/gui/detector/review_dialog.py:249
 #, python-format
 msgid "GT: %(count)d"
 msgstr "GT: %(count)d"
 
-#: src/polyx/gui/detector/review_dialog.py:254
+#: src/polyx/gui/detector/review_dialog.py:255
 msgid "✓ Good"
 msgstr "✓ Buena"
 
-#: src/polyx/gui/detector/review_dialog.py:254
+#: src/polyx/gui/detector/review_dialog.py:255
 msgid "✗ Bad"
 msgstr "✗ Mala"
 
-#: src/polyx/gui/detector/runner.py:190
+#: src/polyx/gui/detector/runner.py:188
 msgid "No models loaded."
 msgstr "No hay modelos cargados."
 
-#: src/polyx/gui/detector/runner.py:193
+#: src/polyx/gui/detector/runner.py:191
 msgid "No images selected."
 msgstr "No hay imágenes seleccionadas."
 
@@ -1463,7 +1487,7 @@ msgid "Run"
 msgstr "Ejecutar"
 
 #: src/polyx/gui/detector/pages/results.py:57 src/polyx/gui/detector/window.py:33
-#: src/polyx/gui/trainer/pages/evaluate.py:121 src/polyx/gui/viewer/window.py:511
+#: src/polyx/gui/viewer/window.py:511
 msgid "Results"
 msgstr "Resultados"
 
@@ -1480,7 +1504,7 @@ msgstr "Comparar"
 msgid "Report"
 msgstr "Reporte"
 
-#: src/polyx/gui/detector/window.py:169
+#: src/polyx/gui/detector/window.py:171
 msgid ""
 "Original design by Cristofher Ferrada\n"
 "Maintained by Franco Ignacio Valdés Navarro\n"
@@ -1490,7 +1514,7 @@ msgstr ""
 "Mantenido por Franco Ignacio Valdés Navarro\n"
 "Laboratorio de Química Ambiental · PUCV"
 
-#: src/polyx/gui/detector/window.py:142
+#: src/polyx/gui/detector/window.py:144
 msgid "Detector v2"
 msgstr "Detector v2"
 
@@ -1505,6 +1529,10 @@ msgstr "● Finalizado"
 #: src/polyx/gui/detector/window.py:98 src/polyx/gui/trainer/window.py:108
 msgid "● Stopped"
 msgstr "● Detenido"
+
+#: src/polyx/gui/detector/window.py:99 src/polyx/gui/trainer/window.py:112
+msgid "● Error"
+msgstr "● Error"
 
 #: src/polyx/gui/detector/pages/compare.py:27
 msgid ""
@@ -1522,6 +1550,12 @@ msgstr "Resumen por modelo"
 msgid "Detections per image"
 msgstr "Detecciones por imagen"
 
+#: src/polyx/gui/detector/pages/compare.py:112 src/polyx/gui/detector/pages/errors.py:79
+#: src/polyx/gui/detector/pages/images.py:93 src/polyx/gui/detector/pages/results.py:171
+#: src/polyx/gui/viewer/window.py:270 src/polyx/gui/viewer/window.py:278
+msgid "Image"
+msgstr "Imagen"
+
 #: src/polyx/gui/detector/pages/compare.py:39 src/polyx/gui/detector/pages/errors.py:78
 #: src/polyx/gui/detector/pages/results.py:170 src/polyx/gui/trainer/window.py:27
 #: src/polyx/gui/viewer/window.py:344
@@ -1532,12 +1566,6 @@ msgstr "Modelo"
 #: src/polyx/gui/report/sections.py:348
 msgid "Mean conf."
 msgstr "Conf. media"
-
-#: src/polyx/gui/detector/pages/compare.py:110 src/polyx/gui/detector/pages/errors.py:79
-#: src/polyx/gui/detector/pages/images.py:93 src/polyx/gui/detector/pages/results.py:171
-#: src/polyx/gui/viewer/window.py:270 src/polyx/gui/viewer/window.py:278
-msgid "Image"
-msgstr "Imagen"
 
 #: src/polyx/gui/detector/pages/compare.py:46 src/polyx/gui/detector/pages/results.py:83
 #, python-format
@@ -1557,7 +1585,7 @@ msgid "Filters"
 msgstr "Filtros"
 
 #: src/polyx/gui/detector/pages/errors.py:47 src/polyx/gui/detector/pages/errors.py:56
-#: src/polyx/gui/detector/pages/errors.py:103
+#: src/polyx/gui/detector/pages/errors.py:129
 msgid "All"
 msgstr "Todos"
 
@@ -1589,14 +1617,14 @@ msgstr "Clase Pred"
 msgid "Conf"
 msgstr "Conf"
 
-#: src/polyx/gui/detector/pages/errors.py:166
+#: src/polyx/gui/detector/pages/errors.py:193
 #, python-format
 msgid "%(count)d error"
 msgid_plural "%(count)d errors"
 msgstr[0] "%(count)d error"
 msgstr[1] "%(count)d errores"
 
-#: src/polyx/gui/detector/pages/errors.py:169
+#: src/polyx/gui/detector/pages/errors.py:196
 #, python-format
 msgid ""
 "%(count)d image has ground truth and error counts, but the folder does not record which box was "
@@ -1663,15 +1691,15 @@ msgstr "Última imagen procesada por cada modelo:"
 msgid "Stopping…"
 msgstr "Deteniendo…"
 
-#: src/polyx/gui/detector/pages/execute.py:310
+#: src/polyx/gui/detector/pages/execute.py:307
 msgid "Ready. Press “Review full screen” to inspect and correct."
 msgstr "Listo. Pulsa «Revisar en pantalla grande» para inspeccionar y corregir."
 
-#: src/polyx/gui/detector/pages/execute.py:320
+#: src/polyx/gui/detector/pages/execute.py:317
 msgid "Stopped by the user."
 msgstr "Detenido por el usuario."
 
-#: src/polyx/gui/detector/pages/execute.py:328
+#: src/polyx/gui/detector/pages/execute.py:325
 msgid "The run failed"
 msgstr "Falló la ejecución"
 
@@ -1693,7 +1721,7 @@ msgid "Select images in the Images tab."
 msgstr "Selecciona imágenes en la pestaña Imágenes."
 
 #: src/polyx/gui/detector/pages/execute.py:270 src/polyx/gui/detector/pages/execute.py:274
-#: src/polyx/gui/detector/pages/report.py:394 src/polyx/gui/trainer/pages/train.py:426
+#: src/polyx/gui/detector/pages/report.py:395 src/polyx/gui/trainer/pages/train.py:426
 msgid "No results"
 msgstr "Sin resultados"
 
@@ -1710,7 +1738,7 @@ msgstr "Ejecuta una detección primero."
 msgid "Processing %(name)s  (%(done)d/%(total)d)"
 msgstr "Procesando %(name)s  (%(done)d/%(total)d)"
 
-#: src/polyx/gui/detector/pages/execute.py:327
+#: src/polyx/gui/detector/pages/execute.py:324
 #, python-format
 msgid "Error: %(message)s"
 msgstr "Error: %(message)s"
@@ -2511,15 +2539,15 @@ msgstr "Las dos superpuestas en la misma foto"
 msgid "Save labelled photos"
 msgstr "Guardar fotos etiquetadas"
 
-#: src/polyx/gui/detector/pages/report.py:235
+#: src/polyx/gui/detector/pages/report.py:236
 msgid "Folder to save the labelled photos in"
 msgstr "Carpeta donde guardar las fotos etiquetadas"
 
-#: src/polyx/gui/detector/pages/report.py:282
+#: src/polyx/gui/detector/pages/report.py:283
 msgid "Report scope"
 msgstr "Alcance del informe"
 
-#: src/polyx/gui/detector/pages/report.py:285
+#: src/polyx/gui/detector/pages/report.py:286
 msgid ""
 "You can generate the report for the <b>whole job</b>, for <b>only the photos you choose</b>, or "
 "both at once. Figures, charts and the confusion matrix are recomputed over your choice, so the "
@@ -2529,31 +2557,31 @@ msgstr ""
 "ambos de una vez. Las cifras, los gráficos y la matriz de confusión se recalculan sobre lo que "
 "elijas, así que el informe siempre describe exactamente las fotos que muestra."
 
-#: src/polyx/gui/detector/pages/report.py:293
+#: src/polyx/gui/detector/pages/report.py:294
 msgid "Whole job (every analysed photo)"
 msgstr "Trabajo completo (todas las fotos analizadas)"
 
-#: src/polyx/gui/detector/pages/report.py:294
+#: src/polyx/gui/detector/pages/report.py:295
 msgid "Only the photos I tick below"
 msgstr "Solo las fotos que marque abajo"
 
-#: src/polyx/gui/detector/pages/report.py:295
+#: src/polyx/gui/detector/pages/report.py:296
 msgid "Both: one complete report and one with the ticked photos"
 msgstr "Ambos: un informe completo y otro con las marcadas"
 
-#: src/polyx/gui/detector/pages/report.py:305
+#: src/polyx/gui/detector/pages/report.py:306
 msgid "Tick all"
 msgstr "Marcar todas"
 
-#: src/polyx/gui/detector/pages/report.py:306
+#: src/polyx/gui/detector/pages/report.py:307
 msgid "Untick all"
 msgstr "Desmarcar todas"
 
-#: src/polyx/gui/detector/pages/report.py:388
+#: src/polyx/gui/detector/pages/report.py:389
 msgid "Detection is still running; wait for it to finish before generating the report."
 msgstr "La detección aún está en curso; espera a que termine antes de generar el informe."
 
-#: src/polyx/gui/detector/pages/report.py:390
+#: src/polyx/gui/detector/pages/report.py:391
 msgid ""
 "You have not run any detection yet.\n"
 "Go to the Run tab and start the analysis first."
@@ -2561,11 +2589,11 @@ msgstr ""
 "Aún no has ejecutado ninguna detección.\n"
 "Ve a la pestaña Ejecutar e inicia el análisis primero."
 
-#: src/polyx/gui/detector/pages/report.py:405
+#: src/polyx/gui/detector/pages/report.py:406
 msgid "What to include in the report"
 msgstr "Qué incluir en el informe"
 
-#: src/polyx/gui/detector/pages/report.py:407
+#: src/polyx/gui/detector/pages/report.py:408
 msgid ""
 "The full report is long. Untick whatever you do not need: sections renumber themselves and the "
 "table of contents adjusts. A ticked section with no data — error analysis without ground truth, "
@@ -2575,45 +2603,45 @@ msgstr ""
 "el índice se ajusta. Una sección marcada que no tenga datos —errores sin ground truth, por "
 "ejemplo— se omite igualmente."
 
-#: src/polyx/gui/detector/pages/report.py:446
+#: src/polyx/gui/detector/pages/report.py:447
 msgid "Per-image gallery  (this is what makes the file big)"
 msgstr "Galería por imagen  (es lo que más pesa)"
 
-#: src/polyx/gui/detector/pages/report.py:531
+#: src/polyx/gui/detector/pages/report.py:532
 msgid "Generating report… (this may take a few seconds)"
 msgstr "Generando reporte… (puede tardar unos segundos)"
 
-#: src/polyx/gui/detector/pages/report.py:584
+#: src/polyx/gui/detector/pages/report.py:585
 msgid "Save report as PDF"
 msgstr "Guardar informe como PDF"
 
-#: src/polyx/gui/detector/pages/report.py:584
+#: src/polyx/gui/detector/pages/report.py:585
 msgid "PDF (*.pdf)"
 msgstr "PDF (*.pdf)"
 
-#: src/polyx/gui/detector/pages/report.py:598
+#: src/polyx/gui/detector/pages/report.py:599
 msgid "Generating PDF… (rendering with the browser engine, a few seconds)"
 msgstr "Generando PDF… (renderizando con el motor del navegador, unos segundos)"
 
-#: src/polyx/gui/detector/pages/report.py:204 src/polyx/gui/detector/pages/report.py:222
+#: src/polyx/gui/detector/pages/report.py:205 src/polyx/gui/detector/pages/report.py:223
 msgid "Nothing to save"
 msgstr "Nada que guardar"
 
-#: src/polyx/gui/detector/pages/report.py:205
+#: src/polyx/gui/detector/pages/report.py:206
 msgid "Tick at least one of the three options: manual labels, model detections, or both overlaid."
 msgstr ""
 "Marca al menos una de las tres opciones: etiquetas manuales, detecciones del modelo, o las dos "
 "superpuestas."
 
-#: src/polyx/gui/detector/pages/report.py:213 src/polyx/gui/detector/pages/report.py:493
+#: src/polyx/gui/detector/pages/report.py:214 src/polyx/gui/detector/pages/report.py:494
 msgid "No photos ticked"
 msgstr "Sin fotos marcadas"
 
-#: src/polyx/gui/detector/pages/report.py:214
+#: src/polyx/gui/detector/pages/report.py:215
 msgid "The scope is set to 'only the photos I tick' and none are ticked."
 msgstr "El alcance está en 'solo las fotos que marque' y no hay ninguna marcada."
 
-#: src/polyx/gui/detector/pages/report.py:223
+#: src/polyx/gui/detector/pages/report.py:224
 msgid ""
 "No annotated image was found on disk for what you asked for.\n"
 "\n"
@@ -2624,26 +2652,26 @@ msgstr ""
 "Si marcaste 'etiquetas manuales', recuerda que solo existen para las fotos que tienen Ground "
 "Truth."
 
-#: src/polyx/gui/detector/pages/report.py:243
+#: src/polyx/gui/detector/pages/report.py:244
 #, python-format
 msgid "Saving %(count)d image…"
 msgid_plural "Saving %(count)d images…"
 msgstr[0] "Guardando %(count)d imagen…"
 msgstr[1] "Guardando %(count)d imágenes…"
 
-#: src/polyx/gui/detector/pages/report.py:418
+#: src/polyx/gui/detector/pages/report.py:419
 msgid "Full"
 msgstr "Completo"
 
-#: src/polyx/gui/detector/pages/report.py:419
+#: src/polyx/gui/detector/pages/report.py:420
 msgid "Short summary"
 msgstr "Resumen breve"
 
-#: src/polyx/gui/detector/pages/report.py:420
+#: src/polyx/gui/detector/pages/report.py:421
 msgid "Methodological"
 msgstr "Metodológico"
 
-#: src/polyx/gui/detector/pages/report.py:494
+#: src/polyx/gui/detector/pages/report.py:495
 msgid ""
 "You chose a report of specific photos, but none are ticked.\n"
 "\n"
@@ -2653,15 +2681,15 @@ msgstr ""
 "\n"
 "Marca al menos una en la lista, o cambia el alcance a 'Trabajo completo'."
 
-#: src/polyx/gui/detector/pages/report.py:521
+#: src/polyx/gui/detector/pages/report.py:522
 msgid "Report destination folder"
 msgstr "Carpeta destino del reporte"
 
-#: src/polyx/gui/detector/pages/report.py:565
+#: src/polyx/gui/detector/pages/report.py:566
 msgid "PDF not available"
 msgstr "PDF no disponible"
 
-#: src/polyx/gui/detector/pages/report.py:566
+#: src/polyx/gui/detector/pages/report.py:567
 msgid ""
 "Exporting to PDF needs QtWebEngine (bundled with PySide6-Addons).\n"
 "\n"
@@ -2673,83 +2701,83 @@ msgstr ""
 "Alternativa: pulsa 'Generar reporte HTML' y, en el navegador, usa\n"
 "Ctrl+P → 'Guardar como PDF'."
 
-#: src/polyx/gui/detector/pages/report.py:259
+#: src/polyx/gui/detector/pages/report.py:260
 #, python-format
 msgid "%(count)d image in %(folders)d folder inside %(destination)s"
 msgid_plural "%(count)d images in %(folders)d folders inside %(destination)s"
 msgstr[0] "%(count)d imagen en %(folders)d carpeta dentro de %(destination)s"
 msgstr[1] "%(count)d imágenes en %(folders)d carpetas dentro de %(destination)s"
 
-#: src/polyx/gui/detector/pages/report.py:275
+#: src/polyx/gui/detector/pages/report.py:276
 msgid "Some could not be saved"
 msgstr "Algunas no se pudieron guardar"
 
-#: src/polyx/gui/detector/pages/report.py:370
+#: src/polyx/gui/detector/pages/report.py:371
 #, python-format
 msgid "%(count)d photo in the job"
 msgid_plural "%(count)d photos in the job"
 msgstr[0] "%(count)d foto en el trabajo"
 msgstr[1] "%(count)d fotos en el trabajo"
 
-#: src/polyx/gui/detector/pages/report.py:374
+#: src/polyx/gui/detector/pages/report.py:375
 msgid "⚠ none ticked"
 msgstr "⚠ ninguna marcada"
 
-#: src/polyx/gui/detector/pages/report.py:502
+#: src/polyx/gui/detector/pages/report.py:503
 msgid "whole job"
 msgstr "trabajo completo"
 
-#: src/polyx/gui/detector/pages/report.py:553
+#: src/polyx/gui/detector/pages/report.py:554
 msgid "Error generating report"
 msgstr "Error generando reporte"
 
-#: src/polyx/gui/detector/pages/report.py:554
+#: src/polyx/gui/detector/pages/report.py:555
 msgid "✗ Generation failed."
 msgstr "✗ Falló la generación."
 
-#: src/polyx/gui/detector/pages/report.py:635
+#: src/polyx/gui/detector/pages/report.py:636
 msgid "✗ Could not generate the whole PDF."
 msgstr "✗ No se pudo generar todo el PDF."
 
-#: src/polyx/gui/detector/pages/report.py:638
+#: src/polyx/gui/detector/pages/report.py:639
 msgid "The PDF could not be generated"
 msgstr "No se pudo generar el PDF"
 
-#: src/polyx/gui/detector/pages/report.py:646
+#: src/polyx/gui/detector/pages/report.py:647
 msgid "Error generating PDF"
 msgstr "Error generando PDF"
 
-#: src/polyx/gui/detector/pages/report.py:647
+#: src/polyx/gui/detector/pages/report.py:648
 msgid "✗ PDF generation failed."
 msgstr "✗ Falló la generación de PDF."
 
-#: src/polyx/gui/detector/pages/report.py:265
+#: src/polyx/gui/detector/pages/report.py:266
 #, python-format
 msgid "%(count)d failed"
 msgid_plural "%(count)d failed"
 msgstr[0] "%(count)d fallaron"
 msgstr[1] "%(count)d fallaron"
 
-#: src/polyx/gui/detector/pages/report.py:376
+#: src/polyx/gui/detector/pages/report.py:377
 #, python-format
 msgid "%(count)d of %(total)d ticked"
 msgstr "%(count)d de %(total)d marcadas"
 
-#: src/polyx/gui/detector/pages/report.py:508
+#: src/polyx/gui/detector/pages/report.py:509
 #, python-format
 msgid "%(count)d ticked photo"
 msgid_plural "%(count)d ticked photos"
 msgstr[0] "%(count)d foto marcada"
 msgstr[1] "%(count)d fotos marcadas"
 
-#: src/polyx/gui/detector/pages/report.py:540
+#: src/polyx/gui/detector/pages/report.py:541
 #, python-format
 msgid "%(count)d report generated in %(folder)s"
 msgid_plural "%(count)d reports generated in %(folder)s"
 msgstr[0] "%(count)d informe generado en %(folder)s"
 msgstr[1] "%(count)d informes generados en %(folder)s"
 
-#: src/polyx/gui/detector/pages/report.py:639
+#: src/polyx/gui/detector/pages/report.py:640
 #, python-format
 msgid ""
 "Failed to render: %(files)s.\n"
@@ -2762,7 +2790,7 @@ msgstr ""
 "Como alternativa, genera el HTML y usa\n"
 "Ctrl+P → 'Guardar como PDF' en tu navegador."
 
-#: src/polyx/gui/detector/pages/report.py:622
+#: src/polyx/gui/detector/pages/report.py:623
 #, python-format
 msgid "%(count)d PDF generated in %(folder)s"
 msgid_plural "%(count)d PDFs generated in %(folder)s"
@@ -2846,15 +2874,15 @@ msgstr ""
 "Abre la imagen seleccionada en el Visor con estas mismas detecciones, numeradas. Allí cada "
 "partícula muestra sobre qué se midió y si es fibra o fragmento — sin volver a pasar el modelo."
 
-#: src/polyx/gui/detector/pages/results.py:310
+#: src/polyx/gui/detector/pages/results.py:311
 msgid "Re-reading ground truth…"
 msgstr "Releyendo ground truth…"
 
-#: src/polyx/gui/detector/pages/results.py:310 src/polyx/gui/labeler/window.py:478
+#: src/polyx/gui/detector/pages/results.py:311 src/polyx/gui/labeler/window.py:478
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/polyx/gui/detector/pages/results.py:311 src/polyx/gui/detector/pages/results.py:332
+#: src/polyx/gui/detector/pages/results.py:312 src/polyx/gui/detector/pages/results.py:333
 msgid "Reload GT"
 msgstr "Recargar GT"
 
@@ -2866,12 +2894,12 @@ msgstr "Exportar CSV"
 msgid "CSV (*.csv)"
 msgstr "CSV (*.csv)"
 
-#: src/polyx/gui/detector/pages/results.py:99 src/polyx/gui/detector/pages/results.py:239
+#: src/polyx/gui/detector/pages/results.py:99 src/polyx/gui/detector/pages/results.py:240
 #, python-format
 msgid "Precision (%(criterion)s):  —"
 msgstr "Precisión (%(criterion)s):  —"
 
-#: src/polyx/gui/detector/pages/results.py:100 src/polyx/gui/detector/pages/results.py:245
+#: src/polyx/gui/detector/pages/results.py:100 src/polyx/gui/detector/pages/results.py:246
 #, python-format
 msgid "Recall (%(criterion)s):  —"
 msgstr "Recall (%(criterion)s):  —"
@@ -2880,11 +2908,11 @@ msgstr "Recall (%(criterion)s):  —"
 msgid "Pred"
 msgstr "Pred"
 
-#: src/polyx/gui/detector/pages/results.py:306
+#: src/polyx/gui/detector/pages/results.py:307
 msgid "There are no results to recompute: run the detection first."
 msgstr "No hay resultados que recalcular: ejecuta primero la detección."
 
-#: src/polyx/gui/detector/pages/results.py:343
+#: src/polyx/gui/detector/pages/results.py:344
 #, python-format
 msgid ""
 "✓ %(count)s image with different ground truth: %(items)s. Metrics and control images updated; "
@@ -2899,14 +2927,14 @@ msgstr[1] ""
 "✓ %(count)s imágenes con ground truth distinto: %(items)s. Métricas e imágenes de control "
 "actualizadas; ya puedes generar el informe."
 
-#: src/polyx/gui/detector/pages/results.py:349
+#: src/polyx/gui/detector/pages/results.py:350
 #, python-format
 msgid "✓ Reviewed %(count)s images: no .txt changed since the run. There was nothing to recompute."
 msgstr ""
 "✓ Revisadas %(count)s imágenes: ningún .txt cambió respecto a la corrida. No había nada que "
 "recalcular."
 
-#: src/polyx/gui/detector/pages/results.py:357
+#: src/polyx/gui/detector/pages/results.py:358
 msgid "Cancelled halfway: press again to finish."
 msgstr "Se canceló a mitad: vuelve a pulsar para terminar."
 
@@ -2941,22 +2969,22 @@ msgstr "Selecciona primero una fila de la tabla de abajo."
 msgid "That image has no detections to review."
 msgstr "Esa imagen no tiene detecciones que revisar."
 
-#: src/polyx/gui/detector/pages/results.py:236
+#: src/polyx/gui/detector/pages/results.py:237
 #, python-format
 msgid "Precision (%(criterion)s):  %(value).3f"
 msgstr "Precisión (%(criterion)s):  %(value).3f"
 
-#: src/polyx/gui/detector/pages/results.py:242
+#: src/polyx/gui/detector/pages/results.py:243
 #, python-format
 msgid "Recall (%(criterion)s):  %(value).3f"
 msgstr "Recall (%(criterion)s):  %(value).3f"
 
-#: src/polyx/gui/detector/pages/results.py:342
+#: src/polyx/gui/detector/pages/results.py:343
 #, python-format
 msgid " and %(count)s more"
 msgstr " y %(count)s más"
 
-#: src/polyx/gui/detector/pages/results.py:353
+#: src/polyx/gui/detector/pages/results.py:354
 #, python-format
 msgid "(%(count)s with no control .txt.)"
 msgstr "(%(count)s sin .txt de control.)"
@@ -3161,7 +3189,7 @@ msgstr "Preset de clases:"
 msgid "Active classes:"
 msgstr "Clases activas:"
 
-#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:74
+#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:73
 msgid "Model .pt:"
 msgstr "Modelo .pt:"
 
@@ -3169,7 +3197,7 @@ msgstr "Modelo .pt:"
 msgid "conf:"
 msgstr "conf:"
 
-#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:98
+#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:97
 #: src/polyx/gui/trainer/pages/export.py:105
 msgid "imgsz:"
 msgstr "imgsz:"
@@ -3227,32 +3255,32 @@ msgstr[1] "● Pre-anotadas %(count)d cajas"
 msgid "Pre-annotation error"
 msgstr "Error en pre-anotación"
 
-#: src/polyx/gui/report/exportables.py:548 src/polyx/gui/report/exportables.py:674
+#: src/polyx/gui/report/exportables.py:546 src/polyx/gui/report/exportables.py:672
 msgid "Table"
 msgstr "Tabla"
 
-#: src/polyx/gui/report/exportables.py:548 src/polyx/gui/report/exportables.py:674
-#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:533
+#: src/polyx/gui/report/exportables.py:546 src/polyx/gui/report/exportables.py:672
+#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:535
 msgid "Figure"
 msgstr "Figura"
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Kind"
 msgstr "Tipo"
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Number"
 msgstr "Número"
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Files"
 msgstr "Archivos"
 
-#: src/polyx/gui/report/exportables.py:713
+#: src/polyx/gui/report/exportables.py:711
 msgid "Caption"
 msgstr "Leyenda"
 
-#: src/polyx/gui/report/exportables.py:591 src/polyx/gui/report/exportables.py:635
+#: src/polyx/gui/report/exportables.py:589 src/polyx/gui/report/exportables.py:633
 #: src/polyx/gui/trainer/pages/export.py:119 src/polyx/gui/trainer/window.py:34
 msgid "Export"
 msgstr "Exportar"
@@ -3274,7 +3302,7 @@ msgid "Recall"
 msgstr "Recall"
 
 #: src/polyx/gui/report/figures.py:105 src/polyx/pipeline/heldout.py:522
-#: src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/heldout.py:535
 msgid "Value"
 msgstr "Valor"
 
@@ -4933,17 +4961,13 @@ msgstr "Augmentación"
 msgid "Train"
 msgstr "Entrenar"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:62 src/polyx/gui/trainer/window.py:32
+#: src/polyx/gui/trainer/pages/evaluate.py:61 src/polyx/gui/trainer/window.py:32
 msgid "Evaluate"
 msgstr "Evaluar"
 
 #: src/polyx/gui/trainer/window.py:101
 msgid "● Training…"
 msgstr "● Entrenando…"
-
-#: src/polyx/gui/trainer/window.py:112
-msgid "● Error"
-msgstr "● Error"
 
 #: src/polyx/gui/trainer/window.py:177
 msgid ""
@@ -5183,11 +5207,11 @@ msgstr "Validar ahora"
 msgid "In-depth analysis"
 msgstr "Análisis profundo"
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:153
+#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
 msgid "Select data.yaml"
 msgstr "Seleccionar data.yaml"
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:153
+#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
 msgid "YAML (*.yaml *.yml)"
 msgstr "YAML (*.yaml *.yml)"
 
@@ -5353,7 +5377,7 @@ msgstr "%(pct).0f %% de imágenes tienen label (%(with_label)s/%(reviewed)s revi
 msgid "Could not analyse: %(error)s"
 msgstr "No se pudo analizar: %(error)s"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:63
+#: src/polyx/gui/trainer/pages/evaluate.py:62
 msgid ""
 "Validates any .pt model against a YOLO dataset (data.yaml). Useful for checking the quality of a"
 " best.pt on a test set other than the training one."
@@ -5361,55 +5385,77 @@ msgstr ""
 "Valida cualquier modelo .pt sobre un dataset YOLO (data.yaml). Útil para comprobar la calidad de"
 " un best.pt sobre un test set distinto al de entrenamiento."
 
-#: src/polyx/gui/trainer/pages/evaluate.py:71
+#: src/polyx/gui/trainer/pages/evaluate.py:70
 msgid "Configuration"
 msgstr "Configuración"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:109
+#: src/polyx/gui/trainer/pages/evaluate.py:108
 msgid "Start validation"
 msgstr "Iniciar validación"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:135 src/polyx/gui/trainer/pages/export.py:130
+#: src/polyx/gui/trainer/pages/evaluate.py:125
+msgid "Box precision"
+msgstr "Precisión de cajas"
+
+#: src/polyx/gui/trainer/pages/evaluate.py:126
+msgid "Box recall"
+msgstr "Exhaustividad de cajas"
+
+#: src/polyx/gui/trainer/pages/evaluate.py:138 src/polyx/gui/trainer/pages/export.py:130
 #: src/polyx/gui/trainer/pages/train.py:284
 msgid "Log"
 msgstr "Registro"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
 msgid "Select .pt"
 msgstr "Seleccionar .pt"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
 msgid "Weights (*.pt)"
 msgstr "Pesos (*.pt)"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:179 src/polyx/gui/trainer/pages/export.py:181
+#: src/polyx/gui/trainer/pages/evaluate.py:182 src/polyx/gui/trainer/pages/export.py:181
 #: src/polyx/gui/trainer/pages/summary.py:315
 msgid "Failed"
 msgstr "Falló"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:85
+#: src/polyx/gui/trainer/pages/evaluate.py:195
+msgid "[OK] Validation completed."
+msgstr "[OK] Validación completada."
+
+#: src/polyx/gui/trainer/pages/evaluate.py:84
 msgid "data.yaml:"
 msgstr "data.yaml:"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:102
+#: src/polyx/gui/trainer/pages/evaluate.py:101
 msgid "device:"
 msgstr "device:"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:162 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
 msgid "Model missing"
 msgstr "Falta modelo"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:162 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
 msgid "Select a valid .pt file."
 msgstr "Selecciona un .pt válido."
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165
+#: src/polyx/gui/trainer/pages/evaluate.py:168
 msgid "Dataset missing"
 msgstr "Falta dataset"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165
+#: src/polyx/gui/trainer/pages/evaluate.py:168
 msgid "Select a valid data.yaml."
 msgstr "Selecciona un data.yaml válido."
+
+#: src/polyx/gui/trainer/pages/evaluate.py:44
+#, python-format
+msgid "Loading %(weights)s"
+msgstr "Cargando %(weights)s"
+
+#: src/polyx/gui/trainer/pages/evaluate.py:47
+#, python-format
+msgid "Validating %(dataset)s (imgsz=%(size)s)"
+msgstr "Validando %(dataset)s (imgsz=%(size)s)"
 
 #: src/polyx/gui/trainer/pages/export.py:68
 msgid "Export model"
@@ -6347,7 +6393,7 @@ msgstr "Resolución de inferencia (px):"
 msgid "Filter by class:"
 msgstr "Filtrar por clase:"
 
-#: src/polyx/gui/viewer/window.py:546 src/polyx/pipeline/heldout.py:533
+#: src/polyx/gui/viewer/window.py:546 src/polyx/pipeline/heldout.py:535
 msgid "Class"
 msgstr "Clase"
 
@@ -6722,31 +6768,36 @@ msgstr "faltan los pesos fijados o no se pudieron verificar; prepáralos con --u
 msgid "the dataset declaration has no usable '%(split)s' split: %(path)s"
 msgstr "la declaración del dataset no tiene un split '%(split)s' utilizable: %(path)s"
 
-#: src/polyx/pipeline/artifacts.py:166
+#: src/polyx/pipeline/artifacts.py:189
 msgid "Training execution report"
 msgstr "Informe de ejecución del entrenamiento"
 
-#: src/polyx/pipeline/artifacts.py:168
+#: src/polyx/pipeline/artifacts.py:191
 msgid "Family"
 msgstr "Familia"
 
-#: src/polyx/pipeline/artifacts.py:169
+#: src/polyx/pipeline/artifacts.py:192
 msgid "Backend"
 msgstr "Backend"
 
-#: src/polyx/pipeline/artifacts.py:170
+#: src/polyx/pipeline/artifacts.py:193
 msgid "Selection metric"
 msgstr "Métrica de selección"
 
-#: src/polyx/pipeline/artifacts.py:172 src/polyx/pipeline/heldout.py:520
+#: src/polyx/pipeline/artifacts.py:195 src/polyx/pipeline/heldout.py:520
 msgid "Figures"
 msgstr "Figuras"
 
-#: src/polyx/pipeline/artifacts.py:184
+#: src/polyx/pipeline/artifacts.py:172
+#, python-format
+msgid "%(metric)s (legacy/unknown)"
+msgstr "%(metric)s (legado/desconocido)"
+
+#: src/polyx/pipeline/artifacts.py:206
 msgid "Early stopping"
 msgstr "Parada anticipada"
 
-#: src/polyx/pipeline/artifacts.py:178 src/polyx/pipeline/heldout.py:531
+#: src/polyx/pipeline/artifacts.py:202 src/polyx/pipeline/heldout.py:533
 msgid "Per class"
 msgstr "Por clase"
 
@@ -6970,9 +7021,9 @@ msgid ""
 "write an empty label file for a verified negative or remove the image"
 msgstr ""
 "el split de prueba de %(path)s no está totalmente anotado: faltan archivos de etiquetas: "
-"%(count)s (primero: %(first)s). Una imagen cuyo archivo de etiquetas está ausente se rechaza en"
-" lugar de puntuarse como fondo; escribe un archivo de etiquetas vacío para un negativo "
-"verificado o elimina la imagen"
+"%(count)s (primero: %(first)s). Una imagen cuyo archivo de etiquetas está ausente se rechaza en "
+"lugar de puntuarse como fondo; escribe un archivo de etiquetas vacío para un negativo verificado"
+" o elimina la imagen"
 
 #: src/polyx/pipeline/heldout.py:219 src/polyx/pipeline/heldout.py:262
 #, python-format
@@ -7145,7 +7196,7 @@ msgstr "no se pueden leer las clases del dataset %(path)s de la ejecución: %(re
 msgid "Held-out test evaluation"
 msgstr "Evaluación de la cohorte de prueba retenida"
 
-#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:535
 msgid "Criterion"
 msgstr "Criterio"
 

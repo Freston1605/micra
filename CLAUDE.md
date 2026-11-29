@@ -911,6 +911,17 @@ training wrapper are untouched by this path.
   a changed dataset or changed family weights is refused instead of reprinting
   the old score.
 
+### Evaluation AP
+
+The shared evaluator reports box and mask AP independently in `figures` and
+`per_class`, with evaluator identity and AP revision in JSON. For paired
+cross-family comparisons, the common endpoint is shared box mAP50–95 on the
+same eligible cohort and scoring definition. Checkpoint selection and Optuna
+use the recorded with-class operating-point F1. The headless `polyx-eval`
+command and Trainer Evaluate page report native Ultralytics results.
+See [Scoring](docs/hpc-training-pipeline.md#scoring) for keys, compatibility
+aliases and unavailable values.
+
 ### Held-out test evaluation (`polyx.pipeline.heldout`)
 
 `python -m polyx.pipeline.heldout` is the separate step after selection closes:

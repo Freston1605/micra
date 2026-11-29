@@ -40,7 +40,7 @@ from polyx.core.errors import CodedFailure
 from polyx.core.i18n import N_, _
 from polyx.core.provenance import sha256_file
 from polyx.core.quality.dataset_audit import FINDING_SAMPLE_LIMIT
-from polyx.pipeline.artifacts import write_json
+from polyx.pipeline.artifacts import report_figures, write_json
 from polyx.pipeline.coco import (
     coco_predictions_from_results,
     coco_segmentation_predictions_from_results,
@@ -522,9 +522,11 @@ def _markdown(artifact: dict[str, Any]) -> str:
         f"| {_('Figure')} | {_('Value')} | {_('Criterion')} |",
         "| --- | --- | --- |",
     ]
-    for name, figure in artifact["evaluation"]["figures"].items():
-        lines.append(f"| {name} | {figure['value']:.6f} | {figure['criterion']} |")
-    if artifact["evaluation"].get("per_class"):
+    evaluation = artifact["evaluation"]
+    task = evaluation.get("task") or artifact["task"]
+    for name, value, criterion in report_figures(evaluation["figures"], task):
+        lines.append(f"| {name} | {value} | {criterion} |")
+    if evaluation.get("per_class"):
         lines.extend(
             [
                 "",
@@ -534,11 +536,9 @@ def _markdown(artifact: dict[str, Any]) -> str:
                 "| --- | --- | --- | --- |",
             ]
         )
-        for class_name, figures in artifact["evaluation"]["per_class"].items():
-            for name, figure in figures.items():
-                lines.append(
-                    f"| {class_name} | {name} | {figure['value']:.6f} | {figure['criterion']} |"
-                )
+        for class_name, figures in evaluation["per_class"].items():
+            for name, value, criterion in report_figures(figures, task):
+                lines.append(f"| {class_name} | {name} | {value} | {criterion} |")
     lines.extend(
         [
             "",
