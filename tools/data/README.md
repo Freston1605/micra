@@ -90,6 +90,70 @@ failure — no dataset declaration, unreadable class names, an existing inventor
 without `--force` — where no reliable table can be produced. `--force`
 overwrites an earlier inventory.
 
+## Aggregate coverage report
+
+`dataset_coverage.py` reads the three inventory artifacts offline. It writes
+deterministic JSON to standard output, with no row-level data or paths.
+
+```bash
+.venv/bin/python tools/data/dataset_coverage.py --inventory-dir data/inventory \
+  --fingerprint "$EXPECTED_FINGERPRINT" --version-sha256 "$ORIGINAL_VERSION_SHA256" \
+  > coverage.json
+```
+
+Supply the expected dataset fingerprint from a trusted record and the SHA-256
+of the original `dataset-version.json` recorded when the inventory was
+generated. Keep both values separately from the input bundle. The dataset
+fingerprint identifies the dataset, while the version digest pins the record
+that holds both CSV digests. A replacement version record with updated CSV
+digests fails against the original pin. These checks establish consistency
+with the independently recorded values. A digest supplied alongside an
+edited record provides no evidence of its origin. The report checks
+identities and reconciles the tables and version totals. Exit status 1
+means validation failed, with a diagnostic on standard error and no JSON.
+Exit status 2 means invalid CLI usage.
+
+The report includes train, validation (`val`), and test, with class support
+overall and within each sample type. Paired images with zero boxes contribute
+to image and plate coverage. The inventory records the paired label and box
+count without recording a review decision. A positive image has at least
+one box for the class. `top_plate_share` divides the largest count of class-positive images
+assigned to one identified plate by **all class-positive images** in the
+split or split/sample-type stratum, including images whose plate is unknown.
+The share is null when no identified plate has positive images.
+
+For each class in the same slice, `total_boxes` counts all boxes and
+`top_plate_boxes` counts the boxes on the identified plate with the most
+boxes of that class. `top_plate_box_share` divides that count by
+`total_boxes`, which includes boxes from images with unknown plates. The
+top plate count and share are null when no identified plate has boxes of
+that class. A slice with no boxes of that class has `total_boxes` of zero.
+
+Same-fold byte-identical rows remain image rows and their excess count is reported.
+Cross-fold duplicates and conflicting explicit plate assignments fail validation.
+
+An identified plate comes from an explicit inventory grouping (`manifest`,
+which also covers export mappings). Stem-based fallback groups contribute to
+inventory group counts and unknown plate counts. A filename group must
+match the recorded image path's stem. Sample type provenance
+`filename` means inference from the group name and carries no laboratory
+confirmation.
+
+To count known collection events, add `--events PATH --events-sha256 SHA256`
+using an independently curated UTF-8 CSV with exactly the columns
+`plate_group,collection_event_id`. Pin its SHA-256 independently and record
+the source with the mapping. Each explicit plate group can appear once.
+Several plates can share an event ID within a split, and an event spanning
+splits fails validation. Plates omitted from the mapping have unknown event
+support. Without the mapping, all event support is unknown. The report
+includes the verified `version_sha256` and `events_sha256` digests.
+`events_sha256` is null when the mapping is omitted. Keep the original
+inventory intact, including its empty `sample_id` column.
+
+The report counts provided identities and does not establish the statistical
+independence of collections or establish a minimum sample target. The target
+is recorded as null with status `insufficient_evidence`.
+
 ## Portable export
 
 `export_renamed_dataset.py` writes a **copy** whose images and labels are named

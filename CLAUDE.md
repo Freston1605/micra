@@ -52,6 +52,9 @@ The repository has one supported surface and one frozen artifact:
   suite, ruff and ty) and `tools/update_goldens.py` (characterization
   goldens). `tools/data` holds the dataset tooling: the plate split
   (`make_splits.py` + `split_manifest.py`), the read-only `inventory_dataset.py`,
+  the aggregate `dataset_coverage.py` report from pinned inventory artifacts
+  (including verified input digests, plate concentration by positive images
+  and by boxes, and a check that fallback group names match image stems),
   the `export_renamed_dataset.py` portable export and the Windows packager
   `empaquetar_dataset_para_drive.bat`; they package, copy or describe a
   dataset, not the software.
