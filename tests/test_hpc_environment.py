@@ -10,11 +10,15 @@ smoke check is ticket #199 on OCEANO, not this suite.
 from __future__ import annotations
 
 import contextlib
+import os
 import subprocess
+import sys
 import tomllib
 import zipfile
+from importlib.resources import as_file, files
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import quote
 
 import pytest
 
@@ -514,38 +518,90 @@ def test_verify_cuda_runtime_rejects_a_cuda13_tree_or_a_plain_framework(
     assert any("no CUDA 12 runtime wheel" in problem for problem in problems)
 
 
-def test_the_constrained_resolution_keeps_the_locked_pins(
-    tmp_path: Path,
+@pytest.mark.parametrize("locked", [True, False], ids=["locked", "missing-constraint"])
+def test_cuda_download_resolves_the_framework_and_its_dependencies(
+    tmp_path: Path, locked: bool
 ) -> None:
-    """Resolve the framework's tree offline, the way the build does.
+    from tools.hpc import build_wheelhouse
 
-    A newer runtime and a newer numpy are both on offer. The framework's own
-    pin must select the runtime version it declares, while the exported
-    lockfile, passed as constraints, keeps every shared pin where it was: that
-    is the whole reason the CUDA tree is dropped from the pin list instead of
-    being edited to a 12.6 tree that the lockfile does not describe.
-    """
+    cuda_index = tmp_path / "cu126"
+    default_index = tmp_path / "simple"
+    torch = _index_wheel(
+        cuda_index, "torch", "2.13.0+cu126", ("nvidia-cuda-runtime==12.6.3", "numpy")
+    )
+    vision = _index_wheel(cuda_index, "torchvision", "0.28.0+cu126", ("torch==2.13.0+cu126",))
+    _index_wheel(default_index, "torch", "2.13.0")
+    _index_wheel(default_index, "torchvision", "0.28.0")
+    runtime = _index_wheel(default_index, "nvidia-cuda-runtime", "12.6.3")
+    _index_wheel(default_index, "nvidia-cuda-runtime", "13.0.0")
+    pinned_numpy = _index_wheel(default_index, "numpy", "1.26.4")
+    newer_numpy = _index_wheel(default_index, "numpy", "2.4.0")
+
+    exported = "torch==2.13.0\ntorchvision==0.28.0\nnvidia-cuda-runtime==13.0.0\n"
+    if locked:
+        exported += "numpy==1.26.4\n"
+
     wheelhouse = tmp_path / "wheelhouse"
-    _synthetic_wheel(wheelhouse, "torch", "9.9.9+cu126", ("fakecuda==12.6.3", "numpy"))
-    _synthetic_wheel(wheelhouse, "torchvision", "9.9.9+cu126", ("torch==9.9.9",))
-    _synthetic_wheel(wheelhouse, "fakecuda", "12.6.3")
-    _synthetic_wheel(wheelhouse, "fakecuda", "13.0.0")
-    _synthetic_wheel(wheelhouse, "numpy", "1.26.4")
-    _synthetic_wheel(wheelhouse, "numpy", "2.4.0")
+    plan = build_wheelhouse.make_plan(
+        exported,
+        wheelhouse,
+        cuda_index=cuda_index.as_uri(),
+        pypi_index=default_index.as_uri(),
+        pip_python=Path(sys.executable),
+    )
+    lock_path = wheelhouse / "lock-requirements.txt"
+    write = next(step for step in plan.steps if step[:2] == ("write", str(lock_path)))
+    assert build_wheelhouse._apply_step(plan, write) == 0
+    download = next(step for step in plan.steps if "--extra-index-url" in step)
 
-    constraints = tmp_path / "lock-requirements.txt"
-    constraints.write_text("numpy==1.26.4\n", encoding="utf-8")
-    pinned = ("torch==9.9.9+cu126", "torchvision==9.9.9+cu126")
-
-    assert _resolve(wheelhouse, constraints, pinned) == {
-        "torch==9.9.9+cu126",
-        "torchvision==9.9.9+cu126",
-        "fakecuda==12.6.3",
-        "numpy==1.26.4",
+    # Require the local interpreter and fixture indexes before launching pip.
+    # The cleared environment disables config files, proxies, cache and update checks.
+    assert download[0] == sys.executable
+    assert download[download.index("--index-url") + 1] == cuda_index.as_uri()
+    assert download[download.index("--extra-index-url") + 1] == default_index.as_uri()
+    assert {arg for arg in download if "://" in arg} == {
+        cuda_index.as_uri(),
+        default_index.as_uri(),
     }
-    # Anti-vacuity: without the constraint the resolver picks the newer numpy,
-    # so the assertion above is the constraint doing its job, not a default.
-    assert "numpy==2.4.0" in _resolve(wheelhouse, None, pinned)
+    # Virtualenv already ships the builder's pinned pip in the dev environment.
+    # Import it straight from the wheel so there is no bootstrap or installation.
+    pip_wheel = files("virtualenv.seed.wheels.embed").joinpath(
+        f"pip-{build_wheelhouse.PIP_VERSION}-py3-none-any.whl"
+    )
+    assert pip_wheel.is_file(), f"Missing bundled resolver: {pip_wheel.name}"
+    with as_file(pip_wheel) as pip_path:
+        result = subprocess.run(
+            download,
+            cwd=tmp_path,
+            env={
+                "PYTHONPATH": str(pip_path),
+                "PYTHONNOUSERSITE": "1",
+                "PIP_CONFIG_FILE": os.devnull,
+                "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+                "PIP_NO_CACHE_DIR": "1",
+            },
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    # The negative control must select the newer wheel when the pin is absent.
+    numpy = pinned_numpy if locked else newer_numpy
+    expected = (torch, vision, runtime, numpy)
+    assert {wheel.name for wheel in wheelhouse.glob("*.whl")} == {wheel.name for wheel in expected}
+    for wheel in expected:
+        assert (wheelhouse / wheel.name).read_bytes() == wheel.read_bytes()
+    assert build_wheelhouse.verify_cuda_runtime(wheelhouse) == ()
+
+
+def _index_wheel(index: Path, name: str, version: str, requires: tuple[str, ...] = ()) -> Path:
+    project = index / name
+    wheel = _synthetic_wheel(project, name, version, requires)
+    with (project / "index.html").open("a", encoding="utf-8") as page:
+        page.write(f'<a href="{quote(wheel.name)}">{wheel.name}</a>\n')
+    return wheel
 
 
 def _synthetic_wheel(
@@ -565,36 +621,6 @@ def _synthetic_wheel(
         )
         archive.writestr(f"{distribution}.dist-info/RECORD", "")
     return filename
-
-
-def _resolve(wheelhouse: Path, constraints: Path | None, requirements: tuple[str, ...]) -> set[str]:
-    """What a fresh, environment-free resolution of ``requirements`` selects.
-
-    ``uv pip compile`` resolves without an installed environment, so the answer
-    cannot be polluted by whatever torch happens to be in the venv running the
-    suite.
-    """
-    request = wheelhouse / "requirements.txt"
-    request.write_text("\n".join(requirements) + "\n", encoding="utf-8")
-    command = [
-        "uv",
-        "pip",
-        "compile",
-        str(request),
-        "--no-config",
-        "--no-index",
-        "--find-links",
-        str(wheelhouse),
-    ]
-    if constraints is not None:
-        command += ["-c", str(constraints)]
-    result = subprocess.run(command, cwd=wheelhouse, capture_output=True, text=True, check=False)
-    assert result.returncode == 0, result.stderr
-    return {
-        line.strip()
-        for line in result.stdout.splitlines()
-        if line.strip() and not line.lstrip().startswith("#")
-    }
 
 
 # ── Static evidence for the container definitions ──
