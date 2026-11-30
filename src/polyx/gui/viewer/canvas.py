@@ -142,6 +142,12 @@ class ViewerCanvas(QWidget):
         )
 
     def resizeEvent(self, ev):
+        """Refits the image unless the operator framed it by hand.
+
+        ``_user_view`` turns true on the first zoom or pan of the current
+        image and is reset when another image loads, so a window resize keeps
+        the framing that was chosen instead of centring the picture again.
+        """
         if not self._user_view:
             self._fit_to_window()
         super().resizeEvent(ev)
@@ -169,6 +175,14 @@ class ViewerCanvas(QWidget):
 
     # ── Painting ─────────────────────────────────────────────
     def paintEvent(self, _ev):
+        """Draws the image, the detection overlays and the calibration preview.
+
+        Everything lands in widget pixels: the pixmap is mapped through
+        ``_scale`` and ``_offset``, and each rectangle and point read from the
+        state is in image pixels and converted with ``_i2w`` on the way out.
+        With no decoded image the placeholder text is painted and the method
+        returns.
+        """
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.fillRect(self.rect(), QColor(T.BG_SOFT))
@@ -293,6 +307,14 @@ class ViewerCanvas(QWidget):
         return ev.position() if hasattr(ev, "position") else QPointF(ev.pos())
 
     def mousePressEvent(self, ev: QMouseEvent):
+        """Starts a pan, cancels calibration or records a calibration point.
+
+        The middle button begins a pan from the current offset, the right
+        button cancels an active calibration, and a left click in a
+        calibration mode adds the pointer position, converted to image
+        pixels, to the drawing. A left click in normal mode does nothing: this
+        canvas only inspects, it does not edit.
+        """
         pos = self._pos(ev)
 
         if ev.button() == Qt.MiddleButton:
@@ -313,6 +335,13 @@ class ViewerCanvas(QWidget):
             # In normal mode the canvas is inspection-only (it does not edit)
 
     def mouseMoveEvent(self, ev: QMouseEvent):
+        """Pans while the middle button is held, or tracks the calibration cursor.
+
+        A pan translates the offset by the pointer delta, in widget pixels,
+        since the press, and marks the view as the operator's own. Outside a
+        pan, an active calibration mode stores the pointer in image pixels so
+        the overlay can draw the provisional line to it.
+        """
         pos = self._pos(ev)
         if self._panning and self._pan_start is not None:
             delta = pos - self._pan_start
@@ -324,10 +353,19 @@ class ViewerCanvas(QWidget):
             self.update()
 
     def mouseReleaseEvent(self, ev: QMouseEvent):
+        """Ends the pan when the middle button comes up; other buttons are ignored."""
         if ev.button() == Qt.MiddleButton:
             self._panning = False
 
     def wheelEvent(self, ev: QWheelEvent):
+        """Zooms one 1.15 step per wheel notch, anchored on the pointer.
+
+        The scale stays inside 0.05–50; the offset is recomputed so the image
+        point under the cursor stays under it. The view counts as the
+        operator's own from then on, which stops later resizes from refitting
+        it. With no decoded image there is nothing to zoom and the event is
+        dropped.
+        """
         if self._pixmap is None:
             return
         pos = self._pos(ev)
@@ -343,6 +381,12 @@ class ViewerCanvas(QWidget):
 
     # ── Keyboard ─────────────────────────────────────────────
     def keyPressEvent(self, ev: QKeyEvent):
+        """Handles Escape and the arrow keys; every other key goes to the base class.
+
+        Escape cancels a calibration and the arrows ask the state for the
+        previous or next image. The window installs the same keys as
+        shortcuts, so they also work while the focus sits elsewhere.
+        """
         key = ev.key()
         mod = ev.modifiers()  # noqa: F841
         if key == Qt.Key_Escape:
