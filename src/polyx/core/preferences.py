@@ -45,6 +45,13 @@ def read() -> dict[str, Any]:
 
 
 def get(key: str, default: Any = None) -> Any:
+    """Returns one saved preference, or ``default`` when it was never stored.
+
+    It reads the whole file through :func:`read`, so a missing or corrupt file
+    behaves like an empty one and the caller never has to tell the two apart.
+    Nothing is written here; a caller that changes a value goes through
+    :func:`write`.
+    """
     return read().get(key, default)
 
 

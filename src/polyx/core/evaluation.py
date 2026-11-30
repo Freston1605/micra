@@ -17,6 +17,15 @@ from typing import Any
 
 @dataclass
 class EvalConfig:
+    """The inputs of one Ultralytics validation run.
+
+    ``weights`` and ``data_yaml`` are required; the rest carry the defaults the
+    evaluator applies when nothing is configured. A ``device`` of ``None``
+    leaves the choice to Ultralytics, which picks CUDA when it is available.
+    ``extra`` is merged into the ``val`` keyword arguments after the named
+    fields, so it can override any of them.
+    """
+
     weights: str
     data_yaml: str
     split: str = "val"

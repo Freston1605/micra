@@ -151,14 +151,31 @@ class EditBox:
 
     @property
     def width(self) -> float:
+        """Returns the box width in image pixels.
+
+        The corners are stored as the gesture left them, so a live drag whose
+        ``x2`` sits left of ``x1`` reports a negative width until the commit
+        normalizes the pair; only the committed box is guaranteed ordered.
+        """
         return self.x2 - self.x1
 
     @property
     def height(self) -> float:
+        """Returns the box height in image pixels.
+
+        Like :attr:`width`, this is the plain difference of the stored corners
+        and can be negative for a box still being dragged upwards.
+        """
         return self.y2 - self.y1
 
     @property
     def center(self) -> tuple[float, float]:
+        """Returns the box centre in image pixels, as an ``(x, y)`` pair.
+
+        It is the midpoint of the stored corners, so for a crossed box it is
+        the midpoint of the diagonal the drag currently describes rather than
+        of an ordered rectangle.
+        """
         return (self.x1 + self.x2) / 2, (self.y1 + self.y2) / 2
 
     def to_bbox(self, img_w: int, img_h: int) -> labels.BBox:
@@ -233,36 +250,59 @@ class BoxEditor:
     # ── Read-only state ─────────────────────────────────────
     @property
     def img_w(self) -> int:
+        """Returns the width of the loaded image, in pixels."""
         return self._img_w
 
     @property
     def img_h(self) -> int:
+        """Returns the height of the loaded image, in pixels."""
         return self._img_h
 
     @property
     def boxes(self) -> tuple[EditBox, ...]:
+        """Returns every box as an immutable tuple, oldest first.
+
+        The tuple is a copy, so a caller that keeps it keeps the drawing as it
+        was at that moment. Order is the order the boxes were added, which is
+        also the order the canvases paint them: the newest box is on top, and
+        :meth:`box_at` tests them back to front for the same reason.
+        """
         return tuple(self._boxes)
 
     @property
     def selection(self) -> int:
+        """Returns the index of the selected box, or ``-1`` for no selection."""
         return self._selected
 
     @property
     def selected_box(self) -> EditBox | None:
+        """Returns the selected box, or ``None`` when the index selects nothing.
+
+        The index is checked against the current drawing rather than trusted:
+        a delete, a clear or a :meth:`replace` can leave ``-1`` behind, and a
+        host that asks late must get ``None`` instead of an ``IndexError``.
+        """
         if 0 <= self._selected < len(self._boxes):
             return self._boxes[self._selected]
         return None
 
     @property
     def mode(self) -> EditMode:
+        """Returns the gesture the editor is in the middle of.
+
+        It is :attr:`EditMode.IDLE` whenever no draw, move or resize is in
+        flight, including after a refused commit and after an undo.
+        """
         return self._mode
 
     @property
     def can_undo(self) -> bool:
+        """Checks whether there is a recorded state to go back to."""
         return bool(self._undo)
 
     @property
     def can_redo(self) -> bool:
+        """Checks whether there is an undone state to reapply."""
         return bool(self._redo)
 
     # ── Loading ─────────────────────────────────────────────
@@ -324,6 +364,13 @@ class BoxEditor:
 
     # ── Undo / redo ─────────────────────────────────────────
     def undo(self) -> bool:
+        """Restores the state recorded before the last edit.
+
+        The current drawing and selection are pushed onto the redo stack first,
+        so an undo can itself be undone. Any in-flight gesture is dropped,
+        because the pre-gesture state is exactly what is being restored. An
+        empty history returns ``False`` and changes nothing.
+        """
         if not self._undo:
             return False
         self._redo.append(self._snapshot())
@@ -331,6 +378,12 @@ class BoxEditor:
         return True
 
     def redo(self) -> bool:
+        """Reapplies the last undone state and reports whether it moved.
+
+        The state being left is pushed back onto the undo stack, so repeated
+        undo and redo walk the same history without losing entries. With
+        nothing to redo it returns ``False``.
+        """
         if not self._redo:
             return False
         self._undo.append(self._snapshot())
@@ -373,6 +426,13 @@ class BoxEditor:
         return self._selected
 
     def update_draw(self, x: float, y: float) -> None:
+        """Extends the provisional box to ``(x, y)`` during a draw.
+
+        Only the free corner moves: the anchor stays where the press landed and
+        the class is kept, so the rectangle follows the cursor in every
+        direction and the commit is what orders the corners. A call while no
+        draw is in flight is ignored.
+        """
         if self._mode is not EditMode.DRAW or not self._boxes:
             return
         box = self._boxes[-1]
@@ -399,6 +459,13 @@ class BoxEditor:
         return True
 
     def update_move(self, x: float, y: float) -> None:
+        """Moves the dragged box by the offset from the press point.
+
+        The offset is measured against the geometry captured at
+        :meth:`begin_move`, not against the box's current position, so repeated
+        updates do not accumulate drift and the box stays under the cursor. A
+        call while no move is in flight is ignored.
+        """
         if self._mode is not EditMode.MOVE or self._base_box is None:
             return
         dx = x - self._press[0]
@@ -413,6 +480,13 @@ class BoxEditor:
         )
 
     def finish_move(self) -> CommitResult:
+        """Commits the moved box and reports whether it was accepted.
+
+        A move goes through the same clamp and minimum-side check as any other
+        gesture: a box dragged mostly off the image is clipped and, if what
+        remains is under :data:`MIN_SIDE_PX`, refused with the pre-move state
+        restored and no undo entry recorded.
+        """
         return self._finish_transform(EditMode.MOVE)
 
     # ── Resizing ────────────────────────────────────────────
@@ -460,6 +534,14 @@ class BoxEditor:
         return True
 
     def update_resize(self, x: float, y: float) -> None:
+        """Moves the edges owned by the grabbed handle to ``(x, y)``.
+
+        A corner handle moves the two edges that meet there and a side handle
+        one, leaving the other edges where :meth:`begin_resize` found them. The
+        box may be dragged inside out: the corners are sorted at the commit, so
+        a resize that crosses the opposite edge simply ends up inverted rather
+        than collapsing. A call while no resize is in flight is ignored.
+        """
         if self._mode is not EditMode.RESIZE or self._base_box is None:
             return
         base = self._base_box
@@ -476,6 +558,12 @@ class BoxEditor:
         self._boxes[self._selected] = EditBox(x1, y1, x2, y2, base.class_id)
 
     def finish_resize(self) -> CommitResult:
+        """Commits the resized box and reports whether it was accepted.
+
+        The result is clamped to the image and checked against the minimum
+        side like a draw, so shrinking a box under :data:`MIN_SIDE_PX` restores
+        the pre-gesture geometry and records nothing in the history.
+        """
         return self._finish_transform(EditMode.RESIZE)
 
     # ── Committing a gesture ────────────────────────────────
@@ -512,6 +600,13 @@ class BoxEditor:
 
     # ── Whole-box operations ────────────────────────────────
     def delete_selected(self) -> bool:
+        """Removes the selected box as one undoable step.
+
+        Returns ``False`` when the selection points at nothing. A successful
+        delete records the drawing as it was, clears the selection, and takes
+        the redo branch with it, because the boxes that came after this one no
+        longer describe the current drawing.
+        """
         if not 0 <= self._selected < len(self._boxes):
             return False
         self._record()
@@ -520,6 +615,12 @@ class BoxEditor:
         return True
 
     def clear(self) -> bool:
+        """Removes every box as a single undoable step.
+
+        Returns ``False`` when the drawing is already empty. The whole drawing
+        becomes one history entry, so an undo brings all of it back at once
+        instead of box by box.
+        """
         if not self._boxes:
             return False
         self._record()
