@@ -7,8 +7,11 @@ notices a page that drifted from its source.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -80,7 +83,7 @@ def test_a_page_carries_frontmatter_the_module_docstring_and_coverage(tmp_path: 
 
     page = pages["polyx.fake"]
     assert page.body.startswith("---\ntitle: polyx.fake\n")
-    assert "description: Fixes the scale of a photo from a known length." in page.body
+    assert 'description: "Fixes the scale of a photo from a known length."' in page.body
     assert "# polyx.fake" in page.body
     assert "Fixes the scale of a photo from a known length." in page.body
     assert page.body.rstrip().endswith("```")
@@ -246,3 +249,118 @@ def test_the_gap_list_matches_the_coverage_count(tmp_path: Path) -> None:
     for page in reference.build(root):
         if page.total:
             assert len(page.gaps) == page.total - page.documented
+
+
+def test_frontmatter_is_valid_yaml_even_with_a_colon_in_the_summary(tmp_path: Path) -> None:
+    """A docstring summary with ': ' must not break the page's frontmatter."""
+    import yaml
+
+    root = tmp_path
+    package = root / "src" / "polyx" / "fake"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text(
+        '"""Two-stage detection: a detector proposes boxes, a segmenter refines them."""\n',
+        encoding="utf-8",
+    )
+
+    page = next(p for p in reference.build(root) if p.module == "polyx.fake")
+    frontmatter = page.body.split("---")[1]
+    parsed = yaml.safe_load(frontmatter)
+
+    assert parsed["description"] == (
+        "Two-stage detection: a detector proposes boxes, a segmenter refines them."
+    )
+
+
+def test_a_classmethod_and_a_staticmethod_render_their_decorator(tmp_path: Path) -> None:
+    """The reference must not make a classmethod look like an instance method."""
+    root = tmp_path
+    package = root / "src" / "polyx" / "fake"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text(
+        '"""A module."""\n\n\n'
+        "class Widget:\n"
+        '    """A widget."""\n\n'
+        "    @classmethod\n"
+        "    def build(cls) -> Widget:\n"
+        '        """Builds one."""\n\n'
+        "    @staticmethod\n"
+        "    def helper(value: int) -> int:\n"
+        '        """Doubles it."""\n',
+        encoding="utf-8",
+    )
+
+    page = next(p for p in reference.build(root) if p.module == "polyx.fake")
+    assert "@classmethod\ndef build(cls) -> Widget" in page.body
+    assert "@staticmethod\ndef helper(value: int) -> int" in page.body
+
+
+def test_only_matches_a_module_and_its_children_not_a_sibling_prefix(tmp_path: Path) -> None:
+    """`--only polyx.core` must not render `polyx.corex`."""
+    root = tmp_path
+    for name in ("fake", "fakey"):
+        package = root / "src" / "polyx" / name
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text(f'"""{name}."""\n', encoding="utf-8")
+
+    rendered = {page.module for page in reference.build(root, only="polyx.fake")}
+
+    assert rendered == {"polyx.fake"}
+
+
+def test_an_orphan_page_is_reported(tmp_path: Path) -> None:
+    """A page for a module that no longer exists must not sit there unremarked."""
+    root = _package(tmp_path)
+    pages = reference.build(root)
+    reference.write(pages, root)
+    stale_page = next(p for p in pages if p.module == "polyx.fake.silent")
+    (root / "src" / "polyx" / "fake" / "silent.py").unlink()
+    remaining = reference.build(root)
+
+    assert reference.orphans(remaining, root) == [stale_page.path]
+
+
+def test_a_stale_landing_page_is_reported(tmp_path: Path) -> None:
+    """`check` must notice a landing page that no longer matches the corpus."""
+    root = _package(tmp_path)
+    pages = reference.build(root)
+    reference.write(pages, root)
+
+    assert not reference.index_is_current(pages, root)
+    reference.write_index(pages, root)
+    assert reference.index_is_current(pages, root)
+
+    (root / reference.OUTPUT / "index.md").write_text("hand written\n", encoding="utf-8")
+    assert not reference.index_is_current(pages, root)
+
+
+def test_a_syntax_error_names_the_module(tmp_path: Path) -> None:
+    """One broken module must say which file is broken."""
+    root = tmp_path
+    package = root / "src" / "polyx" / "broken"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("def f(:\n", encoding="utf-8")
+
+    with pytest.raises(SyntaxError) as caught:
+        reference.build(root)
+
+    assert "broken" in str(caught.value.filename)
+
+
+def test_the_cli_runs_as_a_script_without_pythonpath() -> None:
+    """`python tools/docs/cli.py check` is what the README tells people to run."""
+    import subprocess
+
+    repo = Path(__file__).resolve().parents[1]
+    environment = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    result = subprocess.run(
+        [sys.executable, "tools/docs/cli.py", "check"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=environment,
+    )
+
+    assert "ModuleNotFoundError" not in (result.stdout + result.stderr)
+    assert "No module named 'tools'" not in (result.stdout + result.stderr)
