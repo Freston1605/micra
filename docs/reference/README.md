@@ -8,7 +8,9 @@ tags:
 
 # Module reference
 
-Every page under `docs/reference/polyx/` describes one module of the package:
+Every page under `docs/reference/` describes one module of the package — the
+package root is `docs/reference/polyx.md`, a subpackage is
+`docs/reference/polyx/core.md`, and a module is `docs/reference/polyx/core/labels.md`:
 its module docstring, then each public class, method, function and constant
 with the signature and the docstring the code carries.
 
@@ -38,7 +40,9 @@ Rebuild every page and the landing page:
 python tools/docs/cli.py build
 ```
 
-Rebuild one area, which is what a documentation change touches:
+Rebuild one area, which is what a documentation change touches. `--only` takes a
+module name and covers that module and its submodules, but not a sibling whose
+name merely starts the same way:
 
 ```bash
 python tools/docs/cli.py build --only polyx.core.measure
@@ -50,14 +54,17 @@ List every public symbol that carries no docstring:
 python tools/docs/cli.py gaps
 ```
 
-Verify that the committed pages match the source. This is what the gate runs:
+Verify that the committed pages match the source:
 
 ```bash
 python tools/docs/cli.py check
 ```
 
-`check` exits 1 and names the stale pages when a docstring, signature or module
-list changed without a rebuild, and exits 2 on bad usage.
+`check` names what is wrong and exits 1 when a page is missing, a page no longer
+matches its source, a page exists for a module that was renamed or deleted, or
+the landing page `docs/reference/index.md` is out of date; it exits 2 on bad
+usage. The gate runs it once every area has its pages — until then the same
+command reports the areas that have not landed yet.
 
 ## What the reference is not
 

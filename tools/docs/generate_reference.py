@@ -14,6 +14,7 @@ number is the point of the audit: it says which modules still describe nothing.
 from __future__ import annotations
 
 import ast
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -44,6 +45,7 @@ class Page:
     body: str
     documented: int
     total: int
+    summary: str = ""
     gaps: list[str] = field(default_factory=list)
 
     @property
@@ -112,6 +114,14 @@ def _is_public(name: str) -> bool:
     return not name.startswith("_")
 
 
+def dedent_binding(decorators: set[str]) -> str:
+    """The decorator that changes how a method binds: classmethod or staticmethod."""
+    for name in ("classmethod", "staticmethod"):
+        if name in decorators:
+            return name
+    return ""
+
+
 def _members(node: ast.ClassDef) -> list[Symbol]:
     """The public methods and properties of a class, in definition order."""
     found: list[Symbol] = []
@@ -122,11 +132,15 @@ def _members(node: ast.ClassDef) -> list[Symbol]:
             continue
         decorators = {ast.unparse(decorator) for decorator in child.decorator_list}
         kind = "property" if "property" in decorators else "method"
+        signature = _signature(child)
+        binding = dedent_binding(decorators)
+        if binding:
+            signature = f"@{binding}\n{signature}"
         found.append(
             Symbol(
                 kind=kind,
                 name=child.name,
-                signature=_signature(child),
+                signature=signature,
                 docstring=ast.get_docstring(child) or "",
             )
         )
@@ -273,21 +287,24 @@ def _render(symbol: Symbol, level: int) -> list[str]:
 
 def render(module: str, source: str, path: Path) -> Page:
     """Render one module's page from its source text."""
-    tree = ast.parse(source)
+    tree = ast.parse(source, filename=str(path))
     module_doc = (ast.get_docstring(tree) or "").strip()
     symbols = _symbols(tree)
     documented, total = _count(symbols)
     gaps = _collect_gaps(symbols)
 
     summary = module_doc.split("\n", 1)[0].strip() if module_doc else f"Reference for {module}."
-    summary = summary.replace('"', "'")
     if len(summary) > 160:
         summary = summary[:157] + "…"
+    # A plain YAML scalar cannot carry ": " or start with a reserved indicator,
+    # and docstring summaries routinely do ("The YAML box dataset declaration:
+    # one owner ..."). Quote it and escape, so every page parses.
+    quoted = json.dumps(summary, ensure_ascii=False)
 
     lines = [
         "---",
         f"title: {module}",
-        f"description: {summary}",
+        f"description: {quoted}",
         "tags:",
         "  - reference",
         "---",
@@ -328,6 +345,7 @@ def render(module: str, source: str, path: Path) -> Page:
         body="\n".join(lines).rstrip() + "\n",
         documented=documented,
         total=total,
+        summary=summary,
         gaps=gaps,
     )
 
@@ -360,7 +378,7 @@ def build(root: Path = Path("."), only: str | None = None) -> list[Page]:
     pages: list[Page] = []
     for path in source_modules(root):
         module = module_name(path.relative_to(root))
-        if only and not module.startswith(only):
+        if only and module != only and not module.startswith(only + "."):
             continue
         pages.append(render(module, path.read_text(encoding="utf-8"), output_path(module)))
     return pages
@@ -414,18 +432,13 @@ def index(pages: list[Page]) -> str:
         lines += ["", f"## {area}", ""]
         for page in sorted(areas[area], key=lambda item: item.module):
             relative = page.path.relative_to(OUTPUT).with_suffix("").as_posix()
-            summary = (
-                page.body.split("description: ", 1)[1].split("\n", 1)[0]
-                if "description: " in page.body
-                else ""
-            )
-            lines.append(f"- [`{page.module}`]({relative}.md) — {summary}")
+            lines.append(f"- [`{page.module}`]({relative}.md) — {page.summary}")
 
     return "\n".join(lines).rstrip() + "\n"
 
 
 def write(pages: list[Page], root: Path = Path(".")) -> list[Path]:
-    """Write every page and the index; return the paths touched."""
+    """Write every page; return the paths touched."""
     touched: list[Path] = []
     for page in pages:
         target = root / page.path
@@ -443,19 +456,39 @@ def write_index(pages: list[Page], root: Path = Path(".")) -> Path:
     return target
 
 
-def stale(pages: list[Page], root: Path = Path(".")) -> list[Path]:
-    """Pages whose committed text differs from what the source renders."""
-    return [
-        page.path
-        for page in pages
-        if not (root / page.path).is_file()
-        or (root / page.path).read_text(encoding="utf-8") != page.body
-    ]
-
-
 def missing(pages: list[Page], root: Path = Path(".")) -> list[Path]:
     """Pages the reference does not have yet."""
     return [page.path for page in pages if not (root / page.path).is_file()]
+
+
+def drifted(pages: list[Page], root: Path = Path(".")) -> list[Path]:
+    """Pages that exist but no longer match their source."""
+    return [
+        page.path
+        for page in pages
+        if (root / page.path).is_file()
+        and (root / page.path).read_text(encoding="utf-8") != page.body
+    ]
+
+
+def stale(pages: list[Page], root: Path = Path(".")) -> list[Path]:
+    """Every page the reference is missing or has drifted from."""
+    return [*missing(pages, root), *drifted(pages, root)]
+
+
+def orphans(pages: list[Page], root: Path = Path(".")) -> list[Path]:
+    """Markdown files under the reference that no module explains."""
+    expected = {page.path for page in pages}
+    expected.add(OUTPUT / "index.md")
+    expected.add(OUTPUT / "README.md")
+    found = {path.relative_to(root) for path in (root / OUTPUT).rglob("*.md")}
+    return sorted(found - expected)
+
+
+def index_is_current(pages: list[Page], root: Path = Path(".")) -> bool:
+    """Whether the committed landing page matches the rendered one."""
+    target = root / OUTPUT / "index.md"
+    return target.is_file() and target.read_text(encoding="utf-8") == index(pages)
 
 
 def undocumented(pages: list[Page]) -> list[tuple[str, str]]:
