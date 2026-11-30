@@ -52,12 +52,13 @@ class ArtifactLayout:
 
     @property
     def provenance(self) -> Path:
-        """The git commit, dataset hashes, audit and weights the execution used.
+        """The git commit, dataset hashes and dataset audit the execution used.
 
         Published after the metrics, so the published numbers can be tied to
         the bytes they were computed from. The hashes are the ones measured
         when the dataset was prepared, not the ones an import manifest
-        recorded.
+        recorded. The initialization weights are not here: they are recorded in
+        ``training_state.json`` and ``execution_identity.json``.
         """
         return self.root / "provenance.json"
 
