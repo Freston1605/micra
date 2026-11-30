@@ -238,8 +238,9 @@ def _build_detection_cohorts(root: Path) -> Path:
         },
     }
     root = split_dataset(root, labels, names=NAMES, data_yaml=True)
-    for image in root.rglob("*.png"):
-        write_image(image, width=64, height=48)
+    for value, split in enumerate(labels):
+        for image in (root / "images" / split).glob("*.png"):
+            write_image(image, width=64, height=48, value=value)
     return root / "data.yaml"
 
 
