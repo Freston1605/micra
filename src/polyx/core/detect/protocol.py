@@ -326,10 +326,13 @@ class SegmentationSource(Protocol):
         boxes: list[tuple[float, float, float, float]],
         **kwargs,
     ) -> list[Instance]:
-        """Returns the segmentation of each box, in the order given.
+        """Returns the segmentation of the boxes the segmenter could read.
 
         It is the box-only form of ``segment``: the boxes become the prompts
-        and no point prompts are supplied.
+        and no point prompts are supplied. A box whose mask comes back empty is
+        left out, so the result is not guaranteed to be one instance per box
+        and a caller matching instances to boxes must pair them rather than
+        index the list.
         """
         ...
 
