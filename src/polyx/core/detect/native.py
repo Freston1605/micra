@@ -29,6 +29,12 @@ class NativeDetector(SinglePassDetectionSource, DetectionSource):
         self._last_imgsz: int = 0
 
     def load(self) -> NativeDetector:
+        """Returns the detector itself, since there are no weights to load.
+
+        The method exists so the backend satisfies the ``DetectionSource``
+        protocol, whose engine calls ``load`` lazily before the first
+        prediction. Thresholding has no model state to initialize.
+        """
         return self
 
     def predict(
@@ -85,13 +91,30 @@ class NativeDetector(SinglePassDetectionSource, DetectionSource):
         device: str = "0",
         **kwargs,
     ) -> list[Instance]:
+        """Returns the detections of a single full-image pass.
+
+        The tiling parameters are ignored: connected components are computed
+        once over the whole image, which is what makes the classical backend
+        independent of a tile size. The result is identical to ``predict``
+        with the same ``conf`` and ``iou``.
+        """
         # For now, just call the regular predict
         return self.predict(image_path, conf=conf, iou=iou, **kwargs)
 
     @property
     def names(self) -> dict[int, str]:
+        """Returns the single-entry class map, ``{0: "particle"}``.
+
+        The threshold detector has no notion of classes, so every component
+        it emits belongs to class 0.
+        """
         return self._names
 
     @property
     def last_imgsz(self) -> int:
+        """Returns the inference image size, which stays at 0 here.
+
+        The attribute is never written because this backend does not resize
+        or letterbox the image; it is exposed only to complete the protocol.
+        """
         return self._last_imgsz

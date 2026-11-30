@@ -1,3 +1,5 @@
+"""Geodesic distance inside a particle mask, used as its true path length."""
+
 from __future__ import annotations
 
 import numpy as np

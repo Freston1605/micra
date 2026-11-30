@@ -1,3 +1,5 @@
+"""Segments one particle from a detector box, separating glued neighbours."""
+
 from __future__ import annotations
 
 import cv2

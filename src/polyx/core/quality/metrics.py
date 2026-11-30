@@ -36,6 +36,15 @@ LABELS_BY_CODE = {
 
 
 def iou(a: Detection, b: Detection) -> float:
+    """Returns the intersection over union of two boxes, in ``[0, 1]``.
+
+    Both boxes are axis-aligned in absolute pixel coordinates, so the
+    intersection is the overlap rectangle clipped to a non-negative width and
+    height and the union is the sum of the two box areas minus that
+    intersection. Boxes that do not overlap return 0.0, and so does a
+    degenerate union, which keeps the value usable as a threshold test. Masks
+    are ignored; :func:`mask_iou` is the version that uses them.
+    """
     x1 = max(a.x1, b.x1)
     y1 = max(a.y1, b.y1)
     x2 = min(a.x2, b.x2)
@@ -68,7 +77,17 @@ def mask_iou(a: Detection, b: Detection) -> float:
 
 @dataclass
 class MatchResult:
-    """Result of pred vs GT matching for one image."""
+    """Result of pred vs GT matching for one image.
+
+    The four counters are the serialised projection of the decision:
+    ``miscls`` counts a prediction that overlaps a ground-truth box above the
+    threshold but carries a different class, so it is neither a true positive
+    nor a plain false positive. The index lists say which prediction and
+    which ground truth produced each count, and ``has_identity`` records
+    whether they survived: a folder reopened from disk can keep the counters
+    without the pairing, and a reader must then describe the numbers without
+    indexing boxes.
+    """
 
     tp: int = 0
     fp: int = 0
@@ -143,22 +162,46 @@ def match_image(
 
 @dataclass
 class ClassMetrics:
+    """Counters for one class, and the P/R/F1 they define.
+
+    ``tp`` and ``fp`` are counted against the predicted class and ``fn``
+    against the ground-truth class, which is what makes the three ratios
+    below class-local: a misclassified prediction contributes a false
+    positive to the class it claimed and a false negative to the class it
+    missed.
+    """
+
     tp: int = 0
     fp: int = 0
     fn: int = 0
 
     @property
     def precision(self) -> float:
+        """Returns ``tp / (tp + fp)``, or 0.0 when nothing was predicted.
+
+        The denominator is every prediction attributed to the class,
+        including the ones that matched a box of another class.
+        """
         d = self.tp + self.fp
         return self.tp / d if d else 0.0
 
     @property
     def recall(self) -> float:
+        """Returns ``tp / (tp + fn)``, or 0.0 when the class has no particles.
+
+        The denominator is every ground-truth particle of the class, so a
+        missed or misclassified particle lowers it.
+        """
         d = self.tp + self.fn
         return self.tp / d if d else 0.0
 
     @property
     def f1(self) -> float:
+        """Returns the harmonic mean of precision and recall.
+
+        It is ``2pr / (p + r)``, which weights the two equally and collapses
+        to 0.0 when both are zero rather than dividing by zero.
+        """
         p, r = self.precision, self.recall
         return 2 * p * r / (p + r) if (p + r) else 0.0
 
