@@ -33,6 +33,20 @@ from polyx.core.paths import IMAGE_EXTS
 
 
 class LabelerState(QObject):
+    """Owns the image list, the classes, the review marks and the persistence.
+
+    Editing is delegated: every visited image gets one
+    :class:`polyx.core.editing.BoxEditor`, cached here so the undo history
+    survives navigating away and back. Boxes cross this boundary in the
+    normalised YOLO form of :class:`polyx.core.labels.BBox`; the editor works
+    in image pixels and converts on the way in and out, so nothing here
+    re-derives a coordinate system.
+
+    A review mark is a fact separate from the box count. A reviewed image with
+    no boxes is a census datum, an image nobody opened is not, and the
+    empty-file rule in :meth:`save_labels` exists to keep the two apart.
+    """
+
     images_loaded = Signal(list)  # List[Path]
     image_changed = Signal(int)  # current_idx
     annotations_changed = Signal()
@@ -62,12 +76,18 @@ class LabelerState(QObject):
     # ── Properties ───────────────────────────────────────────
     @property
     def current_image(self) -> Path | None:
+        """The image at ``current_idx``, or ``None`` when the list is empty."""
         if 0 <= self.current_idx < len(self.images):
             return self.images[self.current_idx]
         return None
 
     @property
     def current_boxes(self) -> list[BBox]:
+        """The current drawing as normalised YOLO boxes, empty without an editor.
+
+        The conversion happens on every read: the editor stays the authority,
+        so mutating the returned list changes nothing.
+        """
         editor = self.current_editor
         return editor.to_bboxes() if editor is not None else []
 
@@ -79,6 +99,13 @@ class LabelerState(QObject):
 
     # ── Annotation editing ──────────────────────────────────
     def set_current_boxes(self, boxes: list[BBox], push_undo: bool = True):
+        """Replaces the current drawing, by default as one undo step.
+
+        Normalised boxes are converted to the editor's image pixels using the
+        size it was built with. Without a current editor — an image whose size
+        could not be read — nothing is written and nothing is announced.
+        ``push_undo`` false is for a batch that is not an operator gesture.
+        """
         editor = self.current_editor
         if editor is None:
             return
@@ -93,17 +120,34 @@ class LabelerState(QObject):
         self.annotations_changed.emit()
 
     def undo(self):
+        """Steps the current image's history back one entry, when there is one.
+
+        The editor owns the stack; nothing is announced if it had nothing to
+        undo, so the canvas is not repainted for no change.
+        """
         editor = self.current_editor
         if editor is not None and editor.undo():
             self.annotations_changed.emit()
 
     def redo(self):
+        """Re-applies the entry the last undo took back, when there is one.
+
+        Like :meth:`undo`, an empty redo stack is silent.
+        """
         editor = self.current_editor
         if editor is not None and editor.redo():
             self.annotations_changed.emit()
 
     # ── Navigation ───────────────────────────────────────────
     def load_images(self, folder: Path):
+        """Loads the images under the folder and restores the review progress.
+
+        The walk is recursive and matches ``IMAGE_EXTS`` case-insensitively.
+        An image counts as reviewed when the codec finds a label file for it,
+        with or without boxes, which is how a previous session's census
+        survives a restart. The editors and cached drawings are dropped, so
+        the undo history starts empty for the new set.
+        """
         imgs = sorted(p for p in folder.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
         self.images = imgs
         self.root_folder = folder
@@ -122,6 +166,14 @@ class LabelerState(QObject):
             self.current_idx = -1
 
     def goto(self, idx: int):
+        """Saves the current image, then moves to the clamped index and announces it.
+
+        The drawing is written before the switch, so navigating is also a
+        save. The target's editor is created here rather than on the first
+        paint, and :meth:`_editor_for` returns ``None`` quietly when the image
+        size cannot be read. Asking for the index that is already current does
+        nothing, which avoids a redundant write and a repaint.
+        """
         if not self.images:
             return
         idx = max(0, min(idx, len(self.images) - 1))
@@ -134,13 +186,16 @@ class LabelerState(QObject):
         self.annotations_changed.emit()
 
     def next_image(self):
+        """Moves one image forward, saving the current one first."""
         self.goto(self.current_idx + 1)
 
     def prev_image(self):
+        """Moves one image back, saving the current one first."""
         self.goto(self.current_idx - 1)
 
     # ── Review ───────────────────────────────────────────────
     def is_reviewed(self, img: Path) -> bool:
+        """Whether the image carries a review mark in this session."""
         return str(img) in self._reviewed
 
     def mark_reviewed(self, reviewed: bool = True):
@@ -165,6 +220,7 @@ class LabelerState(QObject):
         self.progress_changed.emit()
 
     def n_reviewed(self) -> int:
+        """How many images of the loaded set carry a review mark."""
         return len(self._reviewed)
 
     def next_unreviewed(self) -> int:
@@ -178,6 +234,14 @@ class LabelerState(QObject):
 
     # ── Persistence ──────────────────────────────────────────
     def save_current(self):
+        """Writes the current image's drawing to its label file.
+
+        An image whose size could not be read has no editor, so there is no
+        frame in which to express the boxes and ``current_boxes`` is empty
+        for that reason, not because the plate is empty. Writing that empty
+        drawing would destroy a reviewed label file, so the file is left
+        alone.
+        """
         img = self.current_image
         if img is None:
             return
@@ -328,5 +392,12 @@ class LabelerState(QObject):
         self.active_class_changed.emit(cls_id)
 
     def set_class_names(self, names: list[str]):
+        """Replaces the class list and announces it.
+
+        The names are stored as given. The active index is not revalidated, so
+        a shorter list can leave it pointing past the end until the next
+        :meth:`set_active_class`; the window rebuilds its buttons from the
+        signal.
+        """
         self.class_names = names
         self.classes_changed.emit(names)

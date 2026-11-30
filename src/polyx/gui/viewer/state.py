@@ -29,6 +29,19 @@ CALIB_MODE_CIRCLE = "circle"
 
 
 class ViewerState(QObject):
+    """Owns the image list, the current index, the detections and the scale.
+
+    It is the authority the window and the canvas both read: the folder or
+    single image being inspected, the ``Detection`` objects of that image in
+    image pixels, and the µm/px scale in force. Moving to another image drops
+    the detections of the one left behind instead of keeping them against a
+    picture they do not belong to.
+
+    The signals are the only way the widgets learn about a change, so a
+    mutation that skips one leaves the canvas and the table showing the
+    previous image.
+    """
+
     image_loaded = Signal(Path)
     detections_changed = Signal(list)  # List[Detection]
     calib_changed = Signal(float, str)  # um_per_px, mode_name
@@ -49,17 +62,31 @@ class ViewerState(QObject):
     # ── Image ────────────────────────────────────────────────
     @property
     def current_image(self) -> Path | None:
+        """The image at ``current_idx``, or ``None`` when the list is empty."""
         if 0 <= self.current_idx < len(self.images):
             return self.images[self.current_idx]
         return None
 
     def load_single(self, path: Path):
+        """Shows one image and drops the previous list and its detections.
+
+        The list becomes that single path at index 0. No folder is scanned, so
+        a file outside any collection is still viewable, and no calibration is
+        touched: the scale belongs to the session, not to the picture.
+        """
         self.images = [path]
         self.current_idx = 0
         self.detections = []
         self.image_loaded.emit(path)
 
     def load_folder(self, folder: Path):
+        """Collects the images under the folder, sorted, and shows the first.
+
+        The walk is recursive and matches ``IMAGE_EXTS`` case-insensitively,
+        so an upper-case suffix counts. An empty folder leaves the index at
+        -1 and emits nothing, which keeps the canvas on its placeholder
+        instead of announcing an image that is not there.
+        """
         imgs = sorted(p for p in folder.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
         self.images = imgs
         self.current_idx = 0 if imgs else -1
@@ -68,6 +95,13 @@ class ViewerState(QObject):
             self.image_loaded.emit(imgs[0])
 
     def goto(self, idx: int):
+        """Moves to the clamped index, clearing the detections of the old image.
+
+        An index outside the list is clamped to its ends rather than refused,
+        so paging past the last image is harmless. Asking for the index that
+        is already current does nothing: re-emitting ``image_loaded`` would
+        refit the canvas and throw away the zoom.
+        """
         if not self.images:
             return
         idx = max(0, min(idx, len(self.images) - 1))
@@ -79,9 +113,11 @@ class ViewerState(QObject):
         self.image_loaded.emit(self.images[idx])
 
     def next_image(self):
+        """Steps one image forward, stopping at the last one."""
         self.goto(self.current_idx + 1)
 
     def prev_image(self):
+        """Steps one image back, stopping at the first one."""
         self.goto(self.current_idx - 1)
 
     # ── Calibration ──────────────────────────────────────────
@@ -92,6 +128,11 @@ class ViewerState(QObject):
         self.calib_pts_changed.emit([])
 
     def cancel_calib(self):
+        """Leaves calibration mode and discards the points clicked so far.
+
+        Nothing is applied: the scale the Viewer already had stays in force,
+        and the canvas is repainted without the drawing.
+        """
         self.calib_mode = CALIB_MODE_NONE
         self._calib_pts = []
         self.calib_pts_changed.emit([])
@@ -106,6 +147,11 @@ class ViewerState(QObject):
 
     @property
     def calib_pts(self) -> list[QPointF]:
+        """The calibration points clicked so far, in image pixels.
+
+        A copy, because the canvas paints from the drawing and the window
+        counts it, and neither may mutate the list held here.
+        """
         return list(self._calib_pts)
 
     def finish_calib_line(self, real_um: float) -> str | None:

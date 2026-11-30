@@ -44,6 +44,19 @@ _PRESETS: dict[str, list[str]] = {
 
 
 class LabelerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
+    """Main window of the Labeller: list, canvas and classes side by side.
+
+    It owns one :class:`LabelerState` and keeps the three panels in step with
+    it, adding what is window business rather than annotation business: folder
+    intake, thumbnails generated in the background, the class presets, model
+    pre-annotation and a silent autosave every 60 seconds.
+
+    The state signals are connected once, in ``_connect_signals``. The canvas
+    is a new widget after every rebuild — a language change destroys the tree
+    — so its own signals are wired inside ``_build_ui``, where connecting
+    twice cannot happen.
+    """
+
     def __init__(self):
         super().__init__()
         i18n_qt.activate()
