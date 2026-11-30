@@ -241,7 +241,7 @@ the audit read the new text. Source files are never rewritten or moved.
 ## Scoring
 
 The shared evaluator consumes COCO-format predictions and COCO ground truth.
-Every figure names its criterion, and the criterion names the overlap it used:
+Every figure names its criterion and overlap. The operating point uses:
 
 - detection — box IoU on the YOLO label codec's ground truth;
 - segmentation — mask IoU between rasterized COCO polygons.
@@ -262,31 +262,58 @@ The figures are the same shape for both families:
   greedy and confidence-ordered: predictions are visited from highest to
   lowest confidence and each is paired, at most once, with the best unused
   ground truth above the IoU threshold before the class is checked.
-- `mAP50` and `mAP50-95` — COCO interpolated average precision, class-aware,
-  with the reference per-image/per-category 100-detection cap. The cap is
-  applied per image **and category**, so a plate crowded with one polymer
-  cannot push another class's confident detections out of the ranking.
-  Predictions are collected at a low floor; each family may emit up to 1000 per
-  image, far above the reference per-category cap, so a busy polymer cannot
-  consume another class's share before the evaluator caps each category.
-  Only the operating point applies `protocol.confidence`. Masks use
-  a port of pycocotools' boundary-crossing rasterizer, so a polygon COCO counts
-  as a hit is not emptied by integer rounding; the port is checked against
-  pycocotools on the accepted input formats. A family that returns an instance
-  mask at the original resolution (Mask R-CNN) has that mask scored directly,
-  because recovering a polygon from it loses half a pixel per edge; YOLO-seg's
-  own boundary polygons are scored as polygons, and asking it for full-resolution
-  retina masks instead would upsample every candidate on every plate. AP is
-  reported separately and never selects a checkpoint or drives Optuna.
-- `mask_iou`, `mask_mAP50` and `mask_mAP50-95` — segmentation only: the mean
-  best mask IoU per ground-truth instance and the mask mAP figures.
+- `box_mAP50` and `box_mAP50-95` — class-aware box AP for both tasks.
+- `mask_mAP50` and `mask_mAP50-95` — class-aware mask AP for segmentation.
+  `mask_iou` remains the mean best mask IoU per ground-truth instance.
 
-Per-class figures repeat the same criteria for every category present in the
-validation split, and `report.md` lists them. Overlap is only computed between
-a prediction and a ground-truth instance of the same image, so identical
-geometry in another image is a false positive, not a match. The criterion is
-always on the real-domain validation split. Localisation is never used to
-select a checkpoint.
+Shared AP uses greedy confidence-ordered matching within each image and class
+and COCO-style 101-point interpolation at IoU 0.50 and at the ten thresholds
+from 0.50 to 0.95. Box and mask matching run independently on the same
+eligible cohort, with the same top 100 predictions per image and category.
+AP uses predictions collected at the adapter's low confidence floor. The
+operating point separately uses `protocol.confidence`. Mask AP scores
+original-resolution rasters where supplied and uses the COCO polygon rasterizer
+for polygon inputs. A prediction missing a usable mask cannot match in mask AP.
+
+The shared JSON marks `evaluator: micra_shared` and `ap_revision: 1`.
+`figures` holds aggregate AP and `per_class` holds
+`box_AP50`, `box_AP50-95`, `mask_AP50` and `mask_AP50-95` for classes
+with ground truth. Each figure has `value` and `criterion`. AP is `null`
+when unavailable, including mask AP for detection or segmentation with
+incomplete ground-truth masks, and aggregate AP when no classes have ground
+truth. Zero is a measured result, for example when no predictions match
+annotated instances.
+
+The older shared `mAP50`, `mAP50-95` and per-class `AP50` keys remain
+aliases for the task's original geometry, box for detection and mask for
+segmentation. Training and held-out Markdown reports show the explicit keys
+once. For historical shared artifacts, the task or matching named mask figure
+identifies legacy AP. Unresolved or conflicting values are labeled
+`legacy/unknown`.
+
+The pipeline publishes per-execution figures. A cross-family statistical
+comparison would use shared `box_mAP50-95` on the same eligible cohort, with
+the same shared evaluator revision, box IoU and cap. Native Ultralytics AP and
+shared mask AP are separate quantities. `selection` continues to record
+with-class F1, which drives checkpoint selection, early stopping and Optuna.
+Held-out scoring continues to report that operating-point figure as primary.
+
+### Native validation
+
+`polyx-eval` and Trainer → Evaluate use native Ultralytics validation. The CLI
+JSON marks `evaluator: ultralytics_native` and `ap_revision: 1`. It provides
+the same explicit AP key names as scalar values. The aggregate box and mask AP
+come from `results.box` and `results.seg`. Per-class AP is aligned using
+each result head's own class index. Unindexed partial class arrays are omitted
+because their class identities are ambiguous. Precision and recall are box metrics.
+Native `mAP50`, `mAP50-95` and per-class `AP50` remain box aliases,
+including for segmentation. Older native JSON contained box AP only. Its
+generic keys require known native provenance to identify their geometry.
+
+Missing native fields or heads produce `null`. A zero supplied by Ultralytics
+is preserved. The framework can return zero aggregate AP with no per-class
+rows, so native JSON alone cannot distinguish every reason for that zero.
+The CLI prints “Unavailable” for `null` and the Evaluate page displays an em dash.
 
 ## Importing the segmentation dataset
 
