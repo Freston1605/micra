@@ -162,12 +162,19 @@ def install_post_merge_hook(root: Path) -> int:
         print(f"left alone: {hook} is not ours", file=sys.stderr)
         return 0
     script = root / "tools" / "i18n" / "cli.py"
+    if not script.is_file():
+        print(f"missing catalog CLI: {script}", file=sys.stderr)
+        return 1
     hook.write_text(
         "#!/bin/sh\n"
         f"{HOOK_MARKER}\n"
         "# The gettext template is generated, so a merge leaves it stale.\n"
         "# Rebuilding it here keeps the tree consistent without a manual step.\n"
-        f'"{sys.executable}" "{script}" extract >/dev/null 2>&1 || true\n',
+        "# This must run in the tree that was merged: in a worktree that is not\n"
+        "# the checkout the hook was installed from, and regenerating the wrong\n"
+        "# tree leaves the merged one stale while dirtying somebody else's.\n"
+        'cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0\n'
+        f'"{sys.executable}" tools/i18n/cli.py extract >/dev/null 2>&1 || true\n',
         encoding="utf-8",
         newline="\n",
     )
