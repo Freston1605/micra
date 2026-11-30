@@ -241,6 +241,10 @@ msgstr ""
 msgid "Download failed: %(error)s"
 msgstr ""
 
+#: src/polyx/cli/eval.py:54 src/polyx/gui/trainer/pages/evaluate.py:120
+msgid "Ultralytics validation"
+msgstr ""
+
 #: src/polyx/cli/eval.py:18
 msgid "Evaluate a MICRA YOLO model (headless)"
 msgstr ""
@@ -250,9 +254,29 @@ msgstr ""
 msgid "WROTE: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/eval.py:54
+#: src/polyx/cli/eval.py:56 src/polyx/gui/trainer/pages/evaluate.py:123
+msgid "Box mAP50"
+msgstr ""
+
+#: src/polyx/cli/eval.py:57 src/polyx/gui/trainer/pages/evaluate.py:124
+msgid "Box mAP50–95"
+msgstr ""
+
+#: src/polyx/cli/eval.py:58 src/polyx/gui/trainer/pages/evaluate.py:127
+msgid "Mask mAP50"
+msgstr ""
+
+#: src/polyx/cli/eval.py:59 src/polyx/gui/trainer/pages/evaluate.py:128
+msgid "Mask mAP50–95"
+msgstr ""
+
+#: src/polyx/cli/eval.py:63
 #, python-format
-msgid "mAP50: %(value)s"
+msgid "%(metric)s: %(value)s"
+msgstr ""
+
+#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:178
+msgid "Unavailable"
 msgstr ""
 
 #: src/polyx/cli/main.py:35
@@ -1376,7 +1400,7 @@ msgid "Run"
 msgstr ""
 
 #: src/polyx/gui/detector/pages/results.py:57 src/polyx/gui/detector/window.py:33
-#: src/polyx/gui/trainer/pages/evaluate.py:121 src/polyx/gui/viewer/window.py:511
+#: src/polyx/gui/viewer/window.py:511
 msgid "Results"
 msgstr ""
 
@@ -2916,7 +2940,7 @@ msgstr ""
 msgid "Active classes:"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:74
+#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:73
 msgid "Model .pt:"
 msgstr ""
 
@@ -2924,7 +2948,7 @@ msgstr ""
 msgid "conf:"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:98
+#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:97
 #: src/polyx/gui/trainer/pages/export.py:105
 msgid "imgsz:"
 msgstr ""
@@ -2987,7 +3011,7 @@ msgid "Table"
 msgstr ""
 
 #: src/polyx/gui/report/exportables.py:546 src/polyx/gui/report/exportables.py:672
-#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:535
 msgid "Figure"
 msgstr ""
 
@@ -3029,7 +3053,7 @@ msgid "Recall"
 msgstr ""
 
 #: src/polyx/gui/report/figures.py:105 src/polyx/pipeline/heldout.py:522
-#: src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/heldout.py:535
 msgid "Value"
 msgstr ""
 
@@ -4485,7 +4509,7 @@ msgstr ""
 msgid "Train"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:62 src/polyx/gui/trainer/window.py:32
+#: src/polyx/gui/trainer/pages/evaluate.py:61 src/polyx/gui/trainer/window.py:32
 msgid "Evaluate"
 msgstr ""
 
@@ -4712,11 +4736,11 @@ msgstr ""
 msgid "In-depth analysis"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:153
+#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
 msgid "Select data.yaml"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:153
+#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
 msgid "YAML (*.yaml *.yml)"
 msgstr ""
 
@@ -4872,60 +4896,82 @@ msgstr ""
 msgid "Could not analyse: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:63
+#: src/polyx/gui/trainer/pages/evaluate.py:62
 msgid ""
 "Validates any .pt model against a YOLO dataset (data.yaml). Useful for checking the quality of a"
 " best.pt on a test set other than the training one."
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:71
+#: src/polyx/gui/trainer/pages/evaluate.py:70
 msgid "Configuration"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:109
+#: src/polyx/gui/trainer/pages/evaluate.py:108
 msgid "Start validation"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:135 src/polyx/gui/trainer/pages/export.py:130
+#: src/polyx/gui/trainer/pages/evaluate.py:125
+msgid "Box precision"
+msgstr ""
+
+#: src/polyx/gui/trainer/pages/evaluate.py:126
+msgid "Box recall"
+msgstr ""
+
+#: src/polyx/gui/trainer/pages/evaluate.py:138 src/polyx/gui/trainer/pages/export.py:130
 #: src/polyx/gui/trainer/pages/train.py:284
 msgid "Log"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
 msgid "Select .pt"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
 msgid "Weights (*.pt)"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:179 src/polyx/gui/trainer/pages/export.py:181
+#: src/polyx/gui/trainer/pages/evaluate.py:182 src/polyx/gui/trainer/pages/export.py:181
 #: src/polyx/gui/trainer/pages/summary.py:315
 msgid "Failed"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:85
+#: src/polyx/gui/trainer/pages/evaluate.py:195
+msgid "[OK] Validation completed."
+msgstr ""
+
+#: src/polyx/gui/trainer/pages/evaluate.py:84
 msgid "data.yaml:"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:102
+#: src/polyx/gui/trainer/pages/evaluate.py:101
 msgid "device:"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:162 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
 msgid "Model missing"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:162 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
 msgid "Select a valid .pt file."
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165
+#: src/polyx/gui/trainer/pages/evaluate.py:168
 msgid "Dataset missing"
 msgstr ""
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165
+#: src/polyx/gui/trainer/pages/evaluate.py:168
 msgid "Select a valid data.yaml."
+msgstr ""
+
+#: src/polyx/gui/trainer/pages/evaluate.py:44
+#, python-format
+msgid "Loading %(weights)s"
+msgstr ""
+
+#: src/polyx/gui/trainer/pages/evaluate.py:47
+#, python-format
+msgid "Validating %(dataset)s (imgsz=%(size)s)"
 msgstr ""
 
 #: src/polyx/gui/trainer/pages/export.py:68
@@ -5803,7 +5849,7 @@ msgstr ""
 msgid "Filter by class:"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:546 src/polyx/pipeline/heldout.py:533
+#: src/polyx/gui/viewer/window.py:546 src/polyx/pipeline/heldout.py:535
 msgid "Class"
 msgstr ""
 
@@ -6154,31 +6200,36 @@ msgstr ""
 msgid "the dataset declaration has no usable '%(split)s' split: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:166
+#: src/polyx/pipeline/artifacts.py:189
 msgid "Training execution report"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:168
+#: src/polyx/pipeline/artifacts.py:191
 msgid "Family"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:169
+#: src/polyx/pipeline/artifacts.py:192
 msgid "Backend"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:170
+#: src/polyx/pipeline/artifacts.py:193
 msgid "Selection metric"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:172 src/polyx/pipeline/heldout.py:520
+#: src/polyx/pipeline/artifacts.py:195 src/polyx/pipeline/heldout.py:520
 msgid "Figures"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:184
+#: src/polyx/pipeline/artifacts.py:172
+#, python-format
+msgid "%(metric)s (legacy/unknown)"
+msgstr ""
+
+#: src/polyx/pipeline/artifacts.py:206
 msgid "Early stopping"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:178 src/polyx/pipeline/heldout.py:531
+#: src/polyx/pipeline/artifacts.py:202 src/polyx/pipeline/heldout.py:533
 msgid "Per class"
 msgstr ""
 
@@ -6552,7 +6603,7 @@ msgstr ""
 msgid "Held-out test evaluation"
 msgstr ""
 
-#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/heldout.py:522 src/polyx/pipeline/heldout.py:535
 msgid "Criterion"
 msgstr ""
 

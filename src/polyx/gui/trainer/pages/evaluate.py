@@ -1,4 +1,4 @@
-"""Page 6 — `Evaluar`. Validation of any .pt over a YOLO dataset."""
+"""Validation of a .pt model over a YOLO dataset."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QPushButton,
 )
 
+from polyx.core.evaluation import _metrics_from_results
 from polyx.core.i18n import _, lazy
 from polyx.gui import iconos
 from polyx.gui import theme as T
@@ -40,17 +41,15 @@ class _EvalWorker(QThread):
         try:
             from ultralytics import YOLO
 
-            self.log_line.emit(f"[INFO] Cargando {self.weights}")
+            self.log_line.emit(_("Loading %(weights)s") % {"weights": self.weights})
             m = YOLO(self.weights)
-            self.log_line.emit(f"[INFO] Validando sobre {self.data_yaml} (imgsz={self.imgsz})")
+            self.log_line.emit(
+                _("Validating %(dataset)s (imgsz=%(size)s)")
+                % {"dataset": self.data_yaml, "size": self.imgsz}
+            )
             res = m.val(data=self.data_yaml, imgsz=self.imgsz, device=self.device, verbose=True)
-            d = {
-                "mAP50": float(getattr(res.box, "map50", 0.0)),
-                "mAP50-95": float(getattr(res.box, "map", 0.0)),
-                "precision": float(getattr(res.box, "mp", 0.0)),
-                "recall": float(getattr(res.box, "mr", 0.0)),
-            }
-            self.metrics_ready.emit(d)
+            names = getattr(res, "names", {}) or getattr(m, "names", {}) or {}
+            self.metrics_ready.emit(_metrics_from_results(res, names))
         except Exception as e:  # noqa: BLE001
             import traceback
 
@@ -118,13 +117,17 @@ class EvaluatePage(TrainerPage):
         self.body.addWidget(c1)
 
         # Results
-        c2, l2 = self.card(_("Results"), "resultados")
+        c2, l2 = self.card(_("Ultralytics validation"), "resultados")
         g = QGridLayout()
         g.setSpacing(12)
-        self.kpi_map50 = KPICard("mAP@50", T.ACCENT)
-        self.kpi_map95 = KPICard("mAP@50-95", T.VIO)
-        self.kpi_prec = KPICard("Precision", T.OK)
-        self.kpi_rec = KPICard("Recall", T.WARN)
+        self.kpi_map50 = KPICard(_("Box mAP50"), T.ACCENT)
+        self.kpi_map95 = KPICard(_("Box mAP50–95"), T.VIO)
+        self.kpi_prec = KPICard(_("Box precision"), T.OK)
+        self.kpi_rec = KPICard(_("Box recall"), T.WARN)
+        self.kpi_mask_map50 = KPICard(_("Mask mAP50"), T.ACCENT)
+        self.kpi_mask_map95 = KPICard(_("Mask mAP50–95"), T.VIO)
+        g.addWidget(self.kpi_mask_map50, 1, 0)
+        g.addWidget(self.kpi_mask_map95, 1, 1)
         g.addWidget(self.kpi_map50, 0, 0)
         g.addWidget(self.kpi_map95, 0, 1)
         g.addWidget(self.kpi_prec, 0, 2)
@@ -179,8 +182,14 @@ class EvaluatePage(TrainerPage):
         QMessageBox.critical(self, _("Failed"), message)
 
     def _on_metrics(self, d: dict):
-        self.kpi_map50.set_value(f"{d['mAP50']:.3f}")
-        self.kpi_map95.set_value(f"{d['mAP50-95']:.3f}")
-        self.kpi_prec.set_value(f"{d['precision']:.3f}")
-        self.kpi_rec.set_value(f"{d['recall']:.3f}")
-        self.log.appendPlainText("[OK] Validación completada.")
+        for card, key in (
+            (self.kpi_map50, "box_mAP50"),
+            (self.kpi_map95, "box_mAP50-95"),
+            (self.kpi_mask_map50, "mask_mAP50"),
+            (self.kpi_mask_map95, "mask_mAP50-95"),
+            (self.kpi_prec, "precision"),
+            (self.kpi_rec, "recall"),
+        ):
+            value = d[key]
+            card.set_value(f"{value:.3f}" if value is not None else None)
+        self.log.appendPlainText(_("[OK] Validation completed."))

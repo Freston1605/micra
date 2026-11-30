@@ -269,7 +269,7 @@ def _mask_iou(first: PackedMask | np.ndarray, second: PackedMask | np.ndarray) -
     return int(np.logical_and(first, second).sum()) / union
 
 
-def _prepare(items: list[dict], sizes: dict[int, tuple[int, int]], task: str) -> list[dict]:
+def _prepare_masks(items: list[dict], sizes: dict[int, tuple[int, int]]) -> list[dict]:
     """Copy the items and attach the mask a segmenter compares.
 
     A prediction may carry its own mask (``packed_mask`` at one bit per pixel,
@@ -281,13 +281,7 @@ def _prepare(items: list[dict], sizes: dict[int, tuple[int, int]], task: str) ->
     carries COCO polygons is rasterized with the reference port and packed the
     same way.
     """
-    prepared: list[dict] = []
-    for item in items:
-        copied = dict(item)
-        if task == "segment":
-            copied["_mask"] = _segment_mask(copied, sizes)
-        prepared.append(copied)
-    return prepared
+    return [{**item, "_mask": _segment_mask(item, sizes)} for item in items]
 
 
 def _segment_mask(item: dict, sizes: dict[int, tuple[int, int]]) -> PackedMask | np.ndarray | None:
@@ -380,12 +374,12 @@ def _ap_at_iou(
     precision already achieved at a lower recall. Summing precision only at
     the ranks where a match happened, as an earlier version did, produced a
     number that was neither COCO AP nor thresholded F1. The per-image,
-    per-category 100-detection cap is applied before ranking.
+    per-category 100-detection cap is applied by the caller.
     """
     total = len(ground_truth)
     if not total:
         return 0.0
-    matches = _ranked_matches(_apply_detection_cap(predictions), ground_truth, threshold, task)
+    matches = _ranked_matches(predictions, ground_truth, threshold, task)
     recalls: list[float] = []
     precisions: list[float] = []
     hits = 0
@@ -410,12 +404,34 @@ def _precision_at(recalls: list[float], precisions: list[float], target: float) 
     return best
 
 
-def _map(
-    predictions: list[dict], ground_truth: list[dict], thresholds: list[float], task: str
-) -> float:
-    return sum(
-        _ap_at_iou(predictions, ground_truth, threshold, task) for threshold in thresholds
-    ) / len(thresholds)
+def _by_category(items: list[dict]) -> dict[int, list[dict]]:
+    grouped: dict[int, list[dict]] = defaultdict(list)
+    for item in items:
+        grouped[int(item["category_id"])].append(item)
+    return grouped
+
+
+def _ap_series(
+    predictions: list[dict], truths: list[dict], task: str, *, available: bool
+) -> dict[int, tuple[float | None, float | None]]:
+    """Compute each class/threshold once and reuse it for all projections."""
+    predicted = _by_category(_apply_detection_cap(predictions)) if available else {}
+    series: dict[int, tuple[float | None, float | None]] = {}
+    for category, class_truths in _by_category(truths).items():
+        if not available:
+            series[category] = (None, None)
+            continue
+        ap = [
+            _ap_at_iou(predicted.get(category, []), class_truths, threshold, task)
+            for threshold in _IOU_THRESHOLDS
+        ]
+        series[category] = (ap[0], sum(ap) / len(ap))
+    return series
+
+
+def _mean_ap(values: tuple[float | None, ...]) -> float | None:
+    measured = [value for value in values if value is not None]
+    return sum(measured) / len(measured) if measured else None
 
 
 def _instance(item: dict) -> Instance:
@@ -524,7 +540,6 @@ class SharedEvaluator:
         self.task = task
         self.confidence_threshold = float(confidence_threshold)
         overlap = "mask IoU" if task == "segment" else "box IoU"
-        metric = "mask " if task == "segment" else ""
         operating = (
             f"with-class operating-point F1 (confidence >= {self.confidence_threshold:.2f}, "
             f"{overlap} >= {_OPERATING_IOU:.2f})"
@@ -537,45 +552,17 @@ class SharedEvaluator:
             f"{overlap} >= {_OPERATING_IOU:.2f}), class-agnostic, "
             f"{_split_role(split)} (localisation only)"
         )
-        self.map_criterion = (
-            f"COCO {metric}mAP@[0.50:0.95] ({overlap}), class-aware, {_split_role(split)}"
-        )
         self._sizes = {
             int(image["id"]): (int(image["width"]), int(image["height"]))
             for image in ground_truth.get("images", [])
         }
-        self._truths = self._prepare(ground_truth.get("annotations", []))
-
-    def _prepare(self, items: list[dict]) -> list[dict]:
-        return _prepare(items, self._sizes, self.task)
-
-    def _grouped(self, predictions: list[dict], *, class_aware: bool) -> dict[int, list[dict]]:
-        grouped: dict[int, list[dict]] = {}
-        if class_aware:
-            for prediction in predictions:
-                grouped.setdefault(int(prediction["category_id"]), []).append(prediction)
-        elif predictions:
-            grouped[0] = list(predictions)
-        return grouped
-
-    def _truth_groups(self, *, class_aware: bool) -> dict[int, list[dict]]:
-        grouped: dict[int, list[dict]] = {}
-        for annotation in self._truths:
-            key = int(annotation["category_id"]) if class_aware else 0
-            grouped.setdefault(key, []).append(annotation)
-        return grouped
-
-    def _score(
-        self, predictions: list[dict], *, class_aware: bool, thresholds: list[float]
-    ) -> float:
-        predicted = self._grouped(predictions, class_aware=class_aware)
-        truths = self._truth_groups(class_aware=class_aware)
-        keys = sorted(truths)
-        if not keys:
-            return 0.0
-        return sum(
-            _map(predicted.get(key, []), truths[key], thresholds, self.task) for key in keys
-        ) / len(keys)
+        self._box_truths = [dict(item) for item in ground_truth.get("annotations", [])]
+        self._truths = (
+            _prepare_masks(self._box_truths, self._sizes) if task == "segment" else self._box_truths
+        )
+        self._mask_ap_available = task == "segment" and all(
+            item["_mask"] is not None and item["_mask"].any() for item in self._truths
+        )
 
     def evaluate(
         self,
@@ -584,7 +571,9 @@ class SharedEvaluator:
         adapter_figures: dict | None = None,
     ) -> dict:
         """Return named figures, per-class figures and the selection criterion."""
-        prepared = self._prepare(predictions)
+        prepared = (
+            _prepare_masks(predictions, self._sizes) if self.task == "segment" else predictions
+        )
         with_class = _operating_score(
             prepared,
             self._truths,
@@ -599,9 +588,6 @@ class SharedEvaluator:
             Criterion.LOCALISATION,
             self.confidence_threshold,
         ).f1
-        map50 = self._score(prepared, class_aware=True, thresholds=[0.50])
-        map5095 = self._score(prepared, class_aware=True, thresholds=_IOU_THRESHOLDS)
-        metric = "mask " if self.task == "segment" else ""
         figures: dict[str, dict[str, Any]] = {
             "with_class_score": {"value": with_class, "criterion": self.class_criterion},
             "localisation_score": {
@@ -609,43 +595,21 @@ class SharedEvaluator:
                 "criterion": self.localisation_criterion,
                 "revision": LOCALISATION_DEFINITION,
             },
-            "mAP50": {
-                "value": map50,
-                "criterion": (f"COCO {metric}AP@0.50, class-aware, {_split_role(self.split)}"),
-            },
-            "mAP50-95": {"value": map5095, "criterion": self.map_criterion},
         }
-
-        predicted = self._grouped(prepared, class_aware=True)
-        truths = self._truth_groups(class_aware=True)
-        all_truths = self._truths
+        role = _split_role(self.split)
         if self.task == "segment":
-            mask_criterion = (
-                f"mean best mask IoU per ground-truth instance, class-aware, "
-                f"{_split_role(self.split)}"
-            )
             figures["mask_iou"] = {
-                "value": _mean_best_iou(prepared, all_truths, self.task),
-                "criterion": mask_criterion,
-            }
-            figures["mask_mAP50"] = {
-                "value": map50,
-                "criterion": (
-                    f"COCO mask AP@0.50 (mask IoU), class-aware, {_split_role(self.split)}"
-                ),
-            }
-            figures["mask_mAP50-95"] = {
-                "value": map5095,
-                "criterion": (
-                    f"COCO mask mAP@[0.50:0.95] (mask IoU), class-aware, {_split_role(self.split)}"
-                ),
+                "value": _mean_best_iou(prepared, self._truths, self.task),
+                "criterion": f"mean best mask IoU per ground-truth instance, class-aware, {role}",
             }
 
+        box_ap = _ap_series(predictions, self._box_truths, "detect", available=True)
+        mask_ap = _ap_series(prepared, self._truths, "segment", available=self._mask_ap_available)
         names = {
             int(item["id"]): str(item["name"]) for item in self.ground_truth.get("categories", [])
         }
         per_class: dict[str, dict[str, dict]] = {}
-        for category in sorted(truths):
+        for category, truths in sorted(_by_category(self._truths).items()):
             name = names.get(category, str(category))
             class_score = _operating_score(
                 prepared,
@@ -656,37 +620,44 @@ class SharedEvaluator:
                 category=category,
             )
             class_figures: dict[str, dict[str, Any]] = {
-                "AP50": {
-                    "value": _ap_at_iou(
-                        predicted.get(category, []), truths[category], 0.50, self.task
-                    ),
-                    "criterion": (f"COCO AP@0.50, class '{name}', {_split_role(self.split)}"),
-                },
                 "with_class_score": {
                     "value": class_score.f1,
                     "criterion": f"{self.class_criterion}; class '{name}'",
                 },
             }
             if self.task == "segment":
-                class_truths = [item for item in all_truths if item["category_id"] == category]
                 class_figures["mask_iou"] = {
-                    "value": _mean_best_iou(prepared, class_truths, self.task),
+                    "value": _mean_best_iou(prepared, truths, self.task),
                     "criterion": (
-                        f"mean best mask IoU per ground-truth instance, class '{name}', "
-                        f"{_split_role(self.split)}"
-                    ),
-                }
-                class_figures["mask_AP50"] = {
-                    "value": _ap_at_iou(
-                        predicted.get(category, []), truths[category], 0.50, self.task
-                    ),
-                    "criterion": (
-                        f"COCO mask AP@0.50 (mask IoU), class '{name}', {_split_role(self.split)}"
+                        f"mean best mask IoU per ground-truth instance, class '{name}', {role}"
                     ),
                 }
             per_class[name] = class_figures
 
+        legacy_currency = "mask" if self.task == "segment" else "box"
+        for currency, series in (("box", box_ap), ("mask", mask_ap)):
+            for index, (suffix, thresholds) in enumerate((("50", "0.50"), ("50-95", "0.50:0.95"))):
+                overlap = f"@[{thresholds}] ({currency} IoU)"
+                aggregate = {
+                    "value": _mean_ap(tuple(values[index] for values in series.values())),
+                    "criterion": f"COCO {currency} mAP{overlap}, class-aware, {role}",
+                }
+                figures[f"{currency}_mAP{suffix}"] = aggregate
+                if currency == legacy_currency:
+                    figures[f"mAP{suffix}"] = aggregate
+                for category, values in series.items():
+                    name = names.get(category, str(category))
+                    figure = {
+                        "value": values[index],
+                        "criterion": f"COCO {currency} AP{overlap}, class '{name}', {role}",
+                    }
+                    per_class[name][f"{currency}_AP{suffix}"] = figure
+                    if currency == legacy_currency and suffix == "50":
+                        per_class[name]["AP50"] = figure
+
         result: dict[str, Any] = {
+            "evaluator": "micra_shared",
+            "ap_revision": 1,
             "split": self.split,
             "task": self.task,
             "figures": figures,

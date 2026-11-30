@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -155,6 +156,28 @@ def append_log(path: Path, message: str) -> None:
         stream.write(message.rstrip("\n") + "\n")
 
 
+def report_figures(figures: dict, task: str | None) -> Iterator[tuple[str, str, str]]:
+    """Render shared AP with explicit geometry, including historical figures."""
+    aliases = {"mAP50", "mAP50-95", "AP50"}
+    for key, figure in figures.items():
+        name = key
+        if key in aliases:
+            currency = {"detect": "box", "segment": "mask"}.get(task)
+            if currency is None and f"mask_{key}" in figures:
+                currency = "mask"  # Historical shared segmentation wrote both keys.
+            explicit = f"{currency}_{key}"
+            if currency is None or (
+                explicit in figures and figures[explicit]["value"] != figure["value"]
+            ):
+                name = _("%(metric)s (legacy/unknown)") % {"metric": key}
+            elif explicit in figures:
+                continue
+            else:
+                name = explicit
+        value = figure["value"]
+        yield name, f"{value:.6f}" if value is not None else _("Unavailable"), figure["criterion"]
+
+
 def write_report(
     path: Path,
     metrics: dict,
@@ -172,15 +195,14 @@ def write_report(
         f"## {_('Figures')}",
         "",
     ]
-    for name, figure in metrics["figures"].items():
-        lines.append(f"- {name}: {figure['value']:.6f} — {figure['criterion']}")
+    task = metrics.get("task")
+    for name, value, criterion in report_figures(metrics["figures"], task):
+        lines.append(f"- {name}: {value} — {criterion}")
     if metrics.get("per_class"):
         lines.extend(["", f"## {_('Per class')}", ""])
         for class_name, class_figures in metrics["per_class"].items():
-            for figure_name, figure in class_figures.items():
-                lines.append(
-                    f"- {class_name} / {figure_name}: {figure['value']:.6f} — {figure['criterion']}"
-                )
+            for name, value, criterion in report_figures(class_figures, task):
+                lines.append(f"- {class_name} / {name}: {value} — {criterion}")
     lines.extend(["", f"## {_('Early stopping')}", ""])
     stopping = training_state["early_stopping"]
     lines.extend(

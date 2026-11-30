@@ -51,7 +51,21 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.output)
     write_report(metrics, out)
     print(_("WROTE: %(path)s") % {"path": out})
-    print(_("mAP50: %(value)s") % {"value": metrics.get("mAP50")})
+    print(_("Ultralytics validation"))
+    for key, label in (
+        ("box_mAP50", _("Box mAP50")),
+        ("box_mAP50-95", _("Box mAP50–95")),
+        ("mask_mAP50", _("Mask mAP50")),
+        ("mask_mAP50-95", _("Mask mAP50–95")),
+    ):
+        value = metrics[key]
+        print(
+            _("%(metric)s: %(value)s")
+            % {
+                "metric": label,
+                "value": value if value is not None else _("Unavailable"),
+            }
+        )
     return 0
 
 
