@@ -1,6 +1,6 @@
 ---
 title: polyx.core.paths
-description: Standard project paths.
+description: "Standard project paths."
 tags:
   - reference
 ---

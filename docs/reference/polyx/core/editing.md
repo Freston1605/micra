@@ -1,6 +1,6 @@
 ---
 title: polyx.core.editing
-description: The shared box-editing core — geometry, selection and undo, without Qt.
+description: "The shared box-editing core — geometry, selection and undo, without Qt."
 tags:
   - reference
 ---
@@ -142,6 +142,7 @@ detection shape is cleared.
 Method of the class.
 
 ```python
+@classmethod
 def from_bbox(cls, box: labels.BBox, img_w: int, img_h: int) -> EditBox
 ```
 
@@ -167,6 +168,7 @@ box with no confidence column.
 Method of the class.
 
 ```python
+@classmethod
 def from_detection(cls, det: Instance) -> EditBox
 ```
 

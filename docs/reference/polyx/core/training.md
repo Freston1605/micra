@@ -1,6 +1,6 @@
 ---
 title: polyx.core.training
-description: Headless training engine for Poly-X (no Qt, no GUI).
+description: "Headless training engine for Poly-X (no Qt, no GUI)."
 tags:
   - reference
 ---

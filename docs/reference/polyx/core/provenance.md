@@ -1,6 +1,6 @@
 ---
 title: polyx.core.provenance
-description: Provenance and observability.
+description: "Provenance and observability."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.evaluation
-description: Headless evaluation engine for Poly-X models (no Qt).
+description: "Headless evaluation engine for Poly-X models (no Qt)."
 tags:
   - reference
 ---

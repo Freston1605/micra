@@ -1,6 +1,6 @@
 ---
 title: polyx.core.data.yolo
-description: The YAML box dataset declaration: one owner for ``data.yaml``.
+description: "The YAML box dataset declaration: one owner for ``data.yaml``."
 tags:
   - reference
 ---
@@ -91,6 +91,7 @@ class id. ``declared_nc`` is whatever ``nc`` said, or ``None``.
 Method of the class.
 
 ```python
+@classmethod
 def load(cls, path: str | Path) -> DatasetDeclaration
 ```
 
@@ -101,6 +102,7 @@ Read one ``data.yaml``. A missing or unreadable file is a coded failure.
 Method of the class.
 
 ```python
+@classmethod
 def create(cls, path: str | Path, *, root: str | Path, names: Mapping[int, str] | Sequence[str], splits: Mapping[str, str | Path], is_real_domain: bool = False) -> DatasetDeclaration
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.report_simple
-description: Minimal self-contained HTML report for canonical headless runs (no Qt).
+description: "Minimal self-contained HTML report for canonical headless runs (no Qt)."
 tags:
   - reference
 ---

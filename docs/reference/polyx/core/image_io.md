@@ -1,6 +1,6 @@
 ---
 title: polyx.core.image_io
-description: Small helpers for reading/writing images through OpenCV.
+description: "Small helpers for reading/writing images through OpenCV."
 tags:
   - reference
 ---

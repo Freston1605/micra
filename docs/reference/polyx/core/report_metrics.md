@@ -1,6 +1,6 @@
 ---
 title: polyx.core.report_metrics
-description: Report-specific metric helpers (moved out of the GUI).
+description: "Report-specific metric helpers (moved out of the GUI)."
 tags:
   - reference
 ---

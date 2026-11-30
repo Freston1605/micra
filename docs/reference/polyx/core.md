@@ -1,6 +1,6 @@
 ---
 title: polyx.core
-description: polyx.core — model-agnostic science engine.
+description: "polyx.core — model-agnostic science engine."
 tags:
   - reference
 ---

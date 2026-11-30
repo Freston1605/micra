@@ -1,6 +1,6 @@
 ---
 title: polyx.core.labels
-description: The YOLO-label codec — one owner for the YOLO ``.txt`` format.
+description: "The YOLO-label codec — one owner for the YOLO ``.txt`` format."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.preferences
-description: Per-user preferences: one JSON file for theme, motion and language.
+description: "Per-user preferences: one JSON file for theme, motion and language."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.data
-description: Dataset loading and validation.
+description: "Dataset loading and validation."
 tags:
   - reference
 ---

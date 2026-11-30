@@ -1,6 +1,6 @@
 ---
 title: polyx.core.errors
-description: Coded failures with display-time translation.
+description: "Coded failures with display-time translation."
 tags:
   - reference
 ---

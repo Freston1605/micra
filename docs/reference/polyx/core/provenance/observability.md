@@ -1,6 +1,6 @@
 ---
 title: polyx.core.provenance.observability
-description: Structured logging to diagnose an incident with no console in front.
+description: "Structured logging to diagnose an incident with no console in front."
 tags:
   - reference
 ---

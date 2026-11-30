@@ -1,6 +1,6 @@
 ---
 title: polyx.core.annotate
-description: Plate annotation — how Poly-X draws detections (and ground truth) on a plate.
+description: "Plate annotation — how Poly-X draws detections (and ground truth) on a plate."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.observability
-description: Observability — JSONL logging and run instrumentation (re-export from provenance).
+description: "Observability — JSONL logging and run instrumentation (re-export from provenance)."
 tags:
   - reference
 ---

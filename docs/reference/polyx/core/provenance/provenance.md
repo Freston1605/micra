@@ -1,6 +1,6 @@
 ---
 title: polyx.core.provenance.provenance
-description: Identifies with which code, which versions and which weights a result was
+description: "Identifies with which code, which versions and which weights a result was"
 tags:
   - reference
 ---

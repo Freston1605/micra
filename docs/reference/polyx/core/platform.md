@@ -1,6 +1,6 @@
 ---
 title: polyx.core.platform
-description: What changes between Windows, macOS and Linux, in a single place.
+description: "What changes between Windows, macOS and Linux, in a single place."
 tags:
   - reference
 ---

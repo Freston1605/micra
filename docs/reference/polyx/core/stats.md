@@ -1,6 +1,6 @@
 ---
 title: polyx.core.stats
-description: Statistical helpers for the report (moved out of the GUI).
+description: "Statistical helpers for the report (moved out of the GUI)."
 tags:
   - reference
 ---
