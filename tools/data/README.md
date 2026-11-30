@@ -194,3 +194,44 @@ carry:
 ```
 
 
+## Dataset transport
+
+Run these commands from the checkout root on Linux or Windows with the project
+environment already synced. Select the tracked `split_manifest.py` from the
+revision that defines the study folds. Obtain it independently of the dataset
+ZIP.
+
+```text
+uv run --locked --no-sync python -m tools.data.dataset_transport pack --root data --manifest tools/data/split_manifest.py --out MICRA_dataset.zip
+uv run --locked --no-sync python -m tools.data.dataset_transport check-zip MICRA_dataset.zip
+uv run --locked --no-sync python -m zipfile -e MICRA_dataset.zip received
+uv run --locked --no-sync python -m tools.data.dataset_transport check --root received/data --manifest tools/data/split_manifest.py
+```
+
+On Windows, `tools\data\empaquetar_dataset_para_drive.bat` runs the same packing
+command with the paths shown above. The packer refuses an existing destination
+and writes only the paired images and labels plus `data/dataset.yaml`. It uses
+forward slashes in ZIP names and makes the YAML paths relative to the dataset.
+Inline `plate_groups` metadata is preserved. If `plate_groups` names a file,
+the ZIP also includes that declared file from inside the dataset.
+Source files, including the declaration, are left intact. Raw arrays, caches,
+backups, unassigned files and inventory tables stay outside the ZIP.
+
+On receipt, run `check-zip` before extracting into a fresh folder. It checks
+raw ZIP member names for literal backslashes. The extracted-tree check also
+reports literal backslashes, including those left by a legacy Windows packager
+on Linux. Both report the number affected and at most five examples. Obtain a
+fresh archive if either check fails.
+
+Run the final `check` before using this study copy in a benchmark. It compares
+the YAML-resolved folds to the manifest's exact original stem membership and
+requires a label for every image. The command reads the manifest's literal
+`PLATE_GROUPS` and `SPLIT_GROUPS` assignments as data. This preflight applies to
+the original-name YOLO dataset with direct image folders under `images/` and
+paired label folders under `labels/`. Hash-renamed exports, image lists and
+COCO datasets need their own verification. The fold check compares names and
+membership. Content hashes and runtime leakage checks are separate.
+
+For a non-study dataset with the same directory layout, select `--legacy` in
+place of `--manifest ...`. It checks the layout and pairs and reports study
+folds as unverified.

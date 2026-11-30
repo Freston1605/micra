@@ -55,9 +55,9 @@ The repository has one supported surface and one frozen artifact:
   the aggregate `dataset_coverage.py` report from pinned inventory artifacts
   (including verified input digests, plate concentration by positive images
   and by boxes, and a check that fallback group names match image stems),
-  the `export_renamed_dataset.py` portable export and the Windows packager
-  `empaquetar_dataset_para_drive.bat`; they package, copy or describe a
-  dataset, not the software.
+  the `export_renamed_dataset.py` portable export, and `dataset_transport.py`
+  for ZIP packaging and read-only study preflight. The Windows batch file
+  delegates to the same Python packager. See [dataset tools](tools/data/README.md).
 - **Frozen user manual**: `docs/manual/` is versioned so a checkout opens it
   offline, but it predates the MICRA rewrite and still describes the retired
   installers. It is out of scope until after the paper and is not

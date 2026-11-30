@@ -26,12 +26,16 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import importlib.util
 import json
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+try:  # package context (tests, imports)
+    from tools.data.export_renamed_dataset import ExportError, manifest_tables
+except ImportError:  # run or imported as a script from tools/data
+    from export_renamed_dataset import ExportError, manifest_tables
 
 try:
     import yaml
@@ -161,17 +165,11 @@ def _load_manifest(path: Path | None) -> dict[str, str]:
     """Map a stem to its plate group from an optional split manifest."""
     if path is None:
         return {}
-    if not path.is_file():
-        raise InventoryError(f"manifest not found: {path}")
-    spec = importlib.util.spec_from_file_location("_inventory_manifest", path)
-    if spec is None or spec.loader is None:
-        raise InventoryError(f"cannot load manifest: {path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    groups = getattr(module, "PLATE_GROUPS", None)
-    if not isinstance(groups, dict):
-        raise InventoryError(f"manifest declares no PLATE_GROUPS: {path}")
-    return {str(stem): str(group) for group, stems in groups.items() for stem in list(stems)}
+    try:
+        groups = manifest_tables(path, "PLATE_GROUPS")["PLATE_GROUPS"]
+    except ExportError as exc:
+        raise InventoryError(str(exc)) from exc
+    return {stem: group for group, stems in groups.items() for stem in stems}
 
 
 def _load_groups(path: Path | None) -> dict[str, str]:
