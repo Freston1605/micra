@@ -32,10 +32,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-if __name__ == "__main__" and not __package__:
-    from export_renamed_dataset import ExportError, manifest_tables
-else:
+try:  # package context (tests, imports)
     from tools.data.export_renamed_dataset import ExportError, manifest_tables
+except ImportError:  # run or imported as a script from tools/data
+    from export_renamed_dataset import ExportError, manifest_tables
 
 try:
     import yaml
