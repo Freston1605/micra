@@ -110,6 +110,21 @@ def calib_failure_text(failure: str) -> str:
 
 
 class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
+    """Main window of the Viewer: image, detections, measurements and calibration.
+
+    It owns the single :class:`ViewerState` every panel reads, and lays out a
+    read-only canvas on the left with a control panel on the right: image or
+    folder intake, the YOLO model and its confidence, the table of measured
+    particles, the calibration controls and the export button.
+
+    Detection runs in this process and on demand. Its results enter the state
+    as ``Detection`` objects in image pixels, and both the canvas and the
+    table read them from there, so neither caches a copy that a filter could
+    leave stale. A language change rebuilds the whole widget tree; the state
+    outlives the widgets and the view is captured and restored around the
+    rebuild.
+    """
+
     def __init__(self):
 
         super().__init__()
@@ -1571,6 +1586,13 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
     # ── Drag & Drop ───────────────────────────────────────────
 
     def dragEnterEvent(self, ev):
+        """Accepts a drag carrying at least one image or a ``.pt`` model.
+
+        The local file paths are matched case-insensitively against
+        ``IMAGE_EXTS`` and the model suffix; a drag with nothing usable is
+        ignored, which is what makes the cursor show that the drop will not be
+        taken.
+        """
 
         if ev.mimeData().hasUrls():
             for u in ev.mimeData().urls():
@@ -1584,6 +1606,15 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
         ev.ignore()
 
     def dropEvent(self, ev):
+        """Loads a dropped model or shows a dropped image, then accepts the drop.
+
+        A ``.pt`` path replaces ``state.model`` and its name goes to the model
+        label. The path is stored without loading, so a missing or broken file
+        is only discovered when the first prediction loads it, and the status
+        line reports the model as loaded either way. An image goes through
+        ``load_single`` and hides the navigation frame, because one dropped
+        file is a list of one. Paths of any other kind are ignored.
+        """
 
         for url in ev.mimeData().urls():
             path = Path(url.toLocalFile())
