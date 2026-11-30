@@ -55,6 +55,14 @@ def _reject_old_run(exc: LegacyRunError) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Writes an HTML report for the run folder given by ``--run``.
+
+    Without ``--full-report`` the compact report is generated from the run
+    folder files; with it the folder is loaded as a ``RunResult`` and rendered
+    by the paper-quality report, which pulls in Qt. A pre-canonical folder is
+    refused on both paths by ``_reject_old_run`` with exit code 1, and so is any
+    other generation error.
+    """
     args = _build_parser().parse_args(argv)
     run_dir = Path(args.run)
     output = Path(args.output) if args.output else None

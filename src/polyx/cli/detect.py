@@ -273,6 +273,16 @@ def _build_config(args, specs: list[ModelSpec]) -> RunConfig:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Runs one headless detection from parsed arguments and returns an exit code.
+
+    Model types and aliases are resolved before any model is loaded; a count
+    that matches neither one nor the number of ``--model`` values is a usage
+    error. Loading, run and report failures each map to their own exit code, and
+    a run aborted mid-way is reported as ``EXIT_ABORTED`` rather than as a
+    failure. On success the report chosen by ``--full-report`` is written, then
+    the image and detection totals are printed; images the engine skipped are
+    counted on stderr.
+    """
     args = _build_parser().parse_args(argv)
 
     try:

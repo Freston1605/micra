@@ -34,6 +34,15 @@ from .state import DetectorState
 
 
 class DetectorRunner(QThread):
+    """Runs the canonical detection engine on a background thread for the Execute page.
+
+    The thread owns model loading, the run folder and the signal stream; decode,
+    calibration, ground truth, prediction, measurement and the run folder
+    contents stay in :func:`polyx.core.detection_run.run_detection`. Results are
+    keyed by the engine's dense model index (``0..N-1``), which is also the key
+    the pages use, so no translation to Models-tab slot indices happens here.
+    """
+
     progress = Signal(int, int, str)
     image_done = Signal(int, object)  # dense model index, ImageResult
     finished_ok = Signal()
@@ -165,6 +174,19 @@ class DetectorRunner(QThread):
             )
 
     def run(self):
+        """Loads the active models and runs the engine, emitting what the pages follow.
+
+        No active model or no selected image ends the thread through ``failed``
+        before anything is created on disk. The previous review is cleared only
+        once the models load and the run folder exists, so a preflight failure
+        leaves the earlier results on screen, and the active models are
+        snapshotted in dense order so streamed results can still be labelled if
+        the run never publishes a record. ``consume_abort`` is handed to the
+        engine as ``should_abort``. A :class:`~polyx.core.detection_run.RunFailed`
+        publishes the partial record and reports the error, an aborted status
+        emits ``aborted``, and a completed run logs its closing events and emits
+        ``finished_ok``.
+        """
         _log = obs.logger_for("detector")
         obs.set_run_id(None)
         state = self.state

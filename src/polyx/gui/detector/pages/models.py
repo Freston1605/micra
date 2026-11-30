@@ -154,6 +154,19 @@ class _ModelSlotCard(QFrame):
 
 
 class ModelsPage(DetectorPage):
+    """Step 1 page: three ``.pt`` slots, each with an alias and a weights path.
+
+    Each card reports its alias and path when the field editing finishes or
+    after a browse, drop or clear, and the page copies them into the matching
+    ``ModelSlot``: the alias is sanitised, and an empty value or the generated
+    placeholder keeps ``alias_generated`` set so the display can translate it. A
+    path that does not exist or does not end in ``.pt`` is stored as empty and
+    the card says so; a stored path is not loaded yet, the runner does that on
+    the first run. Every change emits ``models_changed``. The quick-load card
+    fills slot 1 with the bundled ``bestdetectormedium.pt`` when that file is
+    present.
+    """
+
     STEP_N = 1
     STEP_TITLE = lazy("Models")
     STEP_DESCRIPTION = lazy(

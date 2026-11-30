@@ -22,6 +22,16 @@ SCORE_CRITERION = Criterion.LOCALISATION
 
 
 class ComparePage(DetectorPage):
+    """Step 8 page: the models of a run side by side, as a summary and per image.
+
+    The summary card gives one row per dense model index with its image and
+    detection counts, the mean confidence and the TP/FP/FN triplet of the run's
+    own decision criterion, so the F1 column names the rule it applies instead
+    of leaving two rules under one label. The second card is a matrix of image
+    against model holding how many detections each model made on each image.
+    Both tables are read-only and refresh on each of the signals that end a run.
+    """
+
     STEP_N = 8
     STEP_TITLE = lazy("Compare")
     STEP_DESCRIPTION = lazy(
@@ -69,6 +79,15 @@ class ComparePage(DetectorPage):
         self.state.run_failed.connect(self.refresh)
 
     def refresh(self):
+        """Reloads both tables from the results held in the state.
+
+        Rows follow the dense model indices present in ``state.results``, and
+        each model is labelled through ``state.model_at`` so a later Models-tab
+        change cannot rename results already produced. The F1 cell shows a dash
+        when none of that model's results carry ground truth, because a score
+        without references would be a guess. An empty state leaves the summary
+        without rows and the per-image table with its single image column.
+        """
         state = self.state
         dense_indices = sorted(state.results)
 

@@ -147,6 +147,14 @@ class AnnotCanvas(QGraphicsView):
         return self._class_before_load
 
     def set_class_names(self, names: list[str]):
+        """Adopts a dataset's class names and keeps the active class valid.
+
+        The list is copied, so a later change to the caller's list does not
+        reach the canvas. When the active class falls outside the new list it
+        drops to 0, on the editor as well as on the pre-load fallback, because
+        that id is what a saved line carries. The scene is repainted so the
+        labels change with the names.
+        """
         self.class_names = list(names)
         if not 0 <= self.active_class < len(self.class_names):
             self._class_before_load = 0
@@ -155,6 +163,12 @@ class AnnotCanvas(QGraphicsView):
         self._refresh()
 
     def set_active_class(self, idx: int):
+        """Makes ``idx`` the class of new boxes, ignoring an out-of-range index.
+
+        Before an image is loaded the choice is only kept for the editor that
+        the load will build. With an image loaded the editor is asked for the
+        change, and a selected box is assigned that class as an undoable step.
+        """
         if not 0 <= idx < len(self.class_names):
             return
         if self._editor is None:
@@ -167,6 +181,14 @@ class AnnotCanvas(QGraphicsView):
             self.boxes_changed.emit()
 
     def load_image(self, path: Path, existing: list[Detection]):
+        """Shows ``path`` and opens an editor over the ``existing`` boxes.
+
+        The current class choice is carried into the new editor. An image that
+        cannot be decoded clears the scene, drops the editor and says so on
+        ``status_changed``, so no gesture can then be applied to a stale frame.
+        A decoded image becomes the scene rect, the view is fitted to it, and
+        every detection is drawn as an editable box.
+        """
         self._image_path = path
         # The class choice survives the load; it is the one the next editor gets.
         self._class_before_load = self.active_class
@@ -192,17 +214,35 @@ class AnnotCanvas(QGraphicsView):
         self.boxes_changed.emit()
 
     def detections(self) -> list[Detection]:
+        """Returns the boxes as detections, labelled with this canvas's class names.
+
+        The class table handed to the conversion is built from ``class_names``
+        by index, so a box whose id has no name keeps the codec's own fallback
+        instead of borrowing a neighbour's label. Without an editor there is
+        nothing to convert and the list is empty.
+        """
         if self._editor is None:
             return []
         return self._editor.detections(dict(enumerate(self.class_names)))
 
     def clear_boxes(self):
+        """Removes every box of the loaded image as one undoable step.
+
+        Nothing is emitted when there is no editor or the editor had nothing to
+        clear, so the page's box counter is not refreshed for a no-op.
+        """
         if self._editor is None or not self._editor.clear():
             return
         self._refresh()
         self.boxes_changed.emit()
 
     def delete_selected(self):
+        """Deletes the selected box and reports that nothing is selected now.
+
+        The editor records the deletion for undo. ``selection_changed`` fires
+        with ``-1`` after the repaint, so the page drops the handles and the
+        selection it was showing for the box that no longer exists.
+        """
         if self._editor is None or not self._editor.delete_selected():
             return
         self._refresh()
@@ -210,22 +250,39 @@ class AnnotCanvas(QGraphicsView):
         self.selection_changed.emit(-1)
 
     def undo(self):
+        """Steps the editing history back one entry and repaints the boxes.
+
+        The history lives in the editor, so an image without an editor, or one
+        already at the start of its history, leaves the canvas untouched and
+        emits nothing.
+        """
         if self._editor is None or not self._editor.undo():
             return
         self._refresh()
         self.boxes_changed.emit()
 
     def redo(self):
+        """Reapplies the next entry of the editing history and repaints.
+
+        Like :meth:`undo`, it emits nothing when there is no editor or nothing
+        left to redo, so the page never sees a change that did not happen.
+        """
         if self._editor is None or not self._editor.redo():
             return
         self._refresh()
         self.boxes_changed.emit()
 
     def zoom_fit(self):
+        """Scales the view so the whole image fits, keeping its aspect ratio.
+
+        Nothing happens while no image is loaded, since the scene then holds no
+        pixmap to fit.
+        """
         if self._pixmap_item is not None:
             self.fitInView(self.sceneRect(), Qt.KeepAspectRatio)
 
     def zoom_100(self):
+        """Returns the view to one image pixel per screen pixel."""
         self.resetTransform()
 
     # ── internal helpers ───────────────────────────────────────────
@@ -294,6 +351,13 @@ class AnnotCanvas(QGraphicsView):
 
     # ── events ────────────────────────────────────────────────────
     def wheelEvent(self, ev):
+        """Zooms in or out one fixed step around the cursor.
+
+        The transformation anchor is under the mouse, so the image point the
+        user is pointing at stays where it is. The zoom stops at 0.05× and 40×
+        so the pixmap is never drawn at a useless scale, and the wheel is
+        ignored while no image is loaded.
+        """
         if self._pixmap_item is None:
             return
         delta = ev.angleDelta().y()
@@ -305,6 +369,14 @@ class AnnotCanvas(QGraphicsView):
             self._refresh()
 
     def keyPressEvent(self, ev):
+        """Handles the annotation keys the page advertises.
+
+        Space arms the pan gesture and swaps the cursor, Delete and Backspace
+        delete the selection, Escape clears it, ``1`` to ``9`` pick the active
+        class, the platform undo and redo sequences reach the history, and
+        ``F`` fits the image. Any other key goes to the base class, which keeps
+        focus traversal and the page's own shortcuts working.
+        """
         k = ev.key()
         if k == Qt.Key_Space:
             self._space_pressed = True
@@ -331,12 +403,27 @@ class AnnotCanvas(QGraphicsView):
         ev.accept()
 
     def keyReleaseEvent(self, ev):
+        """Leaves pan mode when Space is released.
+
+        The cursor returns to the drawing cross, so the next press draws a box
+        instead of starting a pan.
+        """
         if ev.key() == Qt.Key_Space:
             self._space_pressed = False
             self.setCursor(Qt.CrossCursor)
         super().keyReleaseEvent(ev)
 
     def mousePressEvent(self, ev):
+        """Starts whichever gesture the press implies: pan, resize, move or draw.
+
+        The middle button, or the left button while Space is held, pans. A left
+        press over a handle of the selected box starts a resize and takes that
+        handle's cursor; over a box it starts a move and selects it. Anywhere
+        else it clears the selection and starts a draw, so the empty press does
+        not leave the previous box highlighted while a new one is being
+        dragged. A right press assigns the active class to the box under the
+        cursor and selects it.
+        """
         if self._editor is None:
             super().mousePressEvent(ev)
             return
@@ -394,6 +481,15 @@ class AnnotCanvas(QGraphicsView):
         super().mousePressEvent(ev)
 
     def mouseMoveEvent(self, ev):
+        """Continues the gesture in progress, or updates the cursor for the hover.
+
+        Panning moves the scroll bars by the pointer delta. A draw updates the
+        provisional box and reports its size on ``status_changed``; a move or a
+        resize pushes the new geometry into the editor. With no button pressed
+        the cursor announces what a click would do: a resize cursor over a
+        handle, the open hand over a box or while Space is held, the cross
+        otherwise.
+        """
         if self._editor is None:
             super().mouseMoveEvent(ev)
             return
@@ -447,6 +543,14 @@ class AnnotCanvas(QGraphicsView):
         super().mouseMoveEvent(ev)
 
     def mouseReleaseEvent(self, ev):
+        """Closes the gesture and keeps only what the editor accepted.
+
+        A draw the editor refuses as too small is explained through
+        ``_report_rejection``, which stays silent when the press was merely a
+        click. A finished draw announces the new selection; a move or a resize
+        only repaints. The pan state and the cursor are reset either way, so a
+        released gesture never leaves the canvas in pan mode.
+        """
         if self._editor is not None:
             mode = self._editor.mode
             result = None
@@ -472,6 +576,18 @@ class AnnotCanvas(QGraphicsView):
 
 # ────────────────────────────────────────────────────────────────────
 class GTManualPage(DetectorPage):
+    """Step 3 page: draws the ground truth boxes of one image at a time.
+
+    The image list marks the images that already have a label file, and picking
+    another image autosaves the boxes drawn on the one being left — an image
+    with no boxes is skipped rather than written empty. Class names come from
+    the dataset's own ``classes.txt``, so a second dataset never inherits the
+    first one's labels. Saving writes YOLO ``.txt`` lines and creates
+    ``classes.txt`` only when it is absent, because overwriting it would
+    relabel a dataset that annotates other classes. The image being annotated
+    is kept in the state, so a language change can rebuild the page on it.
+    """
+
     STEP_N = 3
     STEP_TITLE = lazy("Manual GT")
     STEP_DESCRIPTION = lazy(

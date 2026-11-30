@@ -27,6 +27,17 @@ from ._base import DetectorPage
 
 
 class ImagesPage(DetectorPage):
+    """Step 2 page: chooses the images of a run and the folder holding their labels.
+
+    Three buttons pick files, pick a folder searched recursively for the known
+    extensions, or clear the list; the table then shows each image's name,
+    folder and whether a label file was found for it. The optional GT field
+    sets ``state.gt_folder`` from its text. Every change replaces
+    ``state.images`` wholesale and emits ``images_changed``, which is how the
+    other pages learn about it, and dropping files or folders on the page does
+    the same as the buttons.
+    """
+
     STEP_N = 2
     STEP_TITLE = lazy("Images")
     STEP_DESCRIPTION = lazy(
@@ -139,6 +150,13 @@ class ImagesPage(DetectorPage):
 
     # ── Drag & Drop ───────────────────────────────────────────
     def dragEnterEvent(self, ev: QDragEnterEvent):
+        """Accepts a drag that carries a folder or an image file.
+
+        Only the presence of one acceptable local path is checked here, so the
+        drop indicator appears before the URLs are expanded into a list; that
+        expansion happens in :meth:`dropEvent`. Anything else is ignored and
+        the drag is refused.
+        """
         if ev.mimeData().hasUrls():
             urls = ev.mimeData().urls()
             # Accepts folders or image files
@@ -153,6 +171,14 @@ class ImagesPage(DetectorPage):
         ev.ignore()
 
     def dropEvent(self, ev: QDropEvent):
+        """Replaces the image list with every image found in the dropped paths.
+
+        A dropped folder contributes every image below it, at any depth, and a
+        dropped image file contributes itself; the result is sorted and
+        deduplicated, so overlapping drops never list an image twice. The
+        action is accepted even when nothing usable was dropped, which keeps a
+        refused drop from bouncing back to its source.
+        """
         imgs: list[Path] = []
         for url in ev.mimeData().urls():
             p = Path(url.toLocalFile())
