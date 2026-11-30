@@ -1256,6 +1256,12 @@ results.csv + curves
 
 ### Labels, classes.txt and data.yaml
 
+The headless YOLO benchmark resolver refuses image paths and SHA-256 digests
+shared across declared folds. An optional dataset-root-relative `plate_groups`
+CSV adds a check of explicit plate membership and contributes its bytes to the
+execution fingerprint. Without it the audit records plate disjointness as
+unknown. See the [CSV format and example](docs/hpc-training-pipeline.md#the-box-dataset-is-resolved-once).
+
 `polyx.core.labels` is the only module that reads or writes a YOLO `.txt`
 label file or its folder layout. Every consumer imports it directly — the
 Viewer, the GT page, the Labeller, the headless engine, the dataset audit
