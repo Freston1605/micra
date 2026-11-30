@@ -73,8 +73,9 @@ def dropEvent(self, ev)
 Loads a dropped model or shows a dropped image, then accepts the drop.
 
 A ``.pt`` path replaces ``state.model`` and its name goes to the model
-label; a load failure is reported in the status line instead of
-raising, since the drop has already happened. An image goes through
+label. The path is stored without loading, so a missing or broken file
+is only discovered when the first prediction loads it, and the status
+line reports the model as loaded either way. An image goes through
 ``load_single`` and hides the navigation frame, because one dropped
 file is a list of one. Paths of any other kind are ignored.
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:27-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2957,7 +2957,7 @@ msgstr ""
 msgid "● Folder loaded"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1629
+#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1630
 msgid "● Model loaded"
 msgstr ""
 
@@ -6166,7 +6166,7 @@ msgid_plural "● %(count)d detections (imgsz %(imgsz)d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1632
+#: src/polyx/gui/viewer/window.py:1633
 #, python-format
 msgid "● Error: %(error)s"
 msgstr ""
