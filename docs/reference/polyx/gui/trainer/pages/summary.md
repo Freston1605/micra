@@ -11,9 +11,10 @@ tags:
 
 Page 9 — `Informe`: HTML report of the training.
 
-Generates a self-contained .html with curves, final metrics, parameters
-used and a gallery of the figures produced by Ultralytics (results.png,
-confusion_matrix, PR_curve, F1_curve, etc.).
+Generates a self-contained .html with the final metrics, the figures
+Ultralytics produced (results.png, confusion_matrix, PR_curve, F1_curve,
+etc.) and the references. It embeds no parameters table and no curves of its
+own: those live in the run folder the page reads.
 
 Coverage: 2 of 2 public symbols documented.
 
