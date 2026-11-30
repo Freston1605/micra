@@ -24,8 +24,8 @@ Usage::
 
     python tools/hpc/build_wheelhouse.py [--wheelhouse dist/wheelhouse] [--dry-run]
 
-``--dry-run`` prints the plan without downloading anything; it is safe to run
-offline and is what the test suite exercises.
+``--dry-run`` prints the plan without downloading anything and is safe to run
+offline. The test suite also exercises the CUDA download with local indexes.
 
 The builder never installs into the environment that invoked it: it downloads,
 builds and verifies, and the image (or the node) does the offline install. A
@@ -142,23 +142,23 @@ def split_requirements(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     return tuple(default), CUDA_PACKAGES
 
 
-def make_plan(requirements_text: str, wheelhouse: Path) -> Plan:
-    """Turn an exported requirements list into ordered build steps."""
+def make_plan(
+    requirements_text: str,
+    wheelhouse: Path,
+    *,
+    cuda_index: str = CUDA_INDEX,
+    pypi_index: str = PYPI_INDEX,
+    pip_python: Path | None = None,
+) -> Plan:
+    """Turn exported requirements into build steps, optionally using an existing pip."""
     default, cuda = split_requirements(requirements_text)
-    check_framework_pins(cuda)
+    check_framework_pins(cuda, cuda_index)
     wheelhouse = Path(wheelhouse)
     exported = wheelhouse / "lock-requirements.txt"
-    pip = (
-        "uv",
-        "run",
-        "--no-sync",
-        "--with",
-        f"pip=={PIP_VERSION}",
-        "python",
-        "-m",
-        "pip",
-        "download",
-    )
+    python = ("uv", "run", "--no-sync", "--with", f"pip=={PIP_VERSION}", "python")
+    if pip_python is not None:
+        python = (str(pip_python),)
+    pip = (*python, "-m", "pip", "download")
     # The lockfile already contains every transitive pin outside the CUDA tree,
     # so the default download is dependency-free: resolving again would pull
     # newer numpy/Pillow wheels that contradict the lock. The CUDA download does
@@ -171,7 +171,7 @@ def make_plan(requirements_text: str, wheelhouse: Path) -> Plan:
     # local version tag no default-index wheel carries, so PyPI cannot satisfy
     # `torch==2.13.0+cu126`. `verify_cuda_runtime` then proves the bytes match
     # that pin before the manifest is written.
-    index_args = ("--index-url", CUDA_INDEX)
+    index_args = ("--index-url", cuda_index)
     steps = (
         (
             "uv",
@@ -190,7 +190,7 @@ def make_plan(requirements_text: str, wheelhouse: Path) -> Plan:
             *pip,
             *index_args,
             "--extra-index-url",
-            PYPI_INDEX,
+            pypi_index,
             "--dest",
             str(wheelhouse),
             "-c",

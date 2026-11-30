@@ -81,6 +81,11 @@ for ticket #199, not a claim made here.
 
 ## Offline wheelhouse
 
+The CUDA download regression test runs the builder's generated `pip download`
+command against two local package indexes. Metadata-only fixture wheels
+exercise the exact framework builds, the declared CUDA runtime and a shared
+lockfile pin with a newer candidate available.
+
 `tools/hpc/build_wheelhouse.py` exports the pinned requirements from `uv.lock`,
 downloads every wheel once on a networked machine, builds the project's own
 wheel here, and writes a `SHA256SUMS` manifest plus a ready-to-use
