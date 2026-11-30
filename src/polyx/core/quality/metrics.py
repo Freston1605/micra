@@ -162,7 +162,7 @@ def match_image(
 
 @dataclass
 class ClassMetrics:
-    """Counters for one class, and the P/R/F1 they define.
+    """Counters for one class, and the precision, recall and F1 built from them.
 
     ``tp`` and ``fp`` are counted against the predicted class and ``fn``
     against the ground-truth class, which is what makes the three ratios
