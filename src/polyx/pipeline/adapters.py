@@ -1218,6 +1218,17 @@ class YoloDetectionAdapter(_UltralyticsAdapter):
         self._resolved_boxes = resolved_boxes
 
     def prepare(self, config: ExecutionConfig) -> PreparedDataset:
+        """Resolves the YOLO box dataset for detection, split included.
+
+        A detection family has nothing to train without a ``data_yaml``
+        declaration, so a configuration that omits one raises ``ValueError``
+        instead of falling back to an empty dataset. A box dataset resolved
+        earlier is reused rather than read again; otherwise the declaration is
+        resolved against ``config.protocol.split``. The prepared ground truth
+        is that validation split in COCO form, which is what the shared
+        evaluator scores, and ``source_kind`` is ``yolo_boxes``, which is what
+        makes the provenance record keep the declaration path.
+        """
         if config.data_yaml is None:
             raise ValueError("a detection family needs a YOLO box dataset (data_yaml)")
         split = config.protocol.split
@@ -1244,6 +1255,16 @@ class YoloSegmentationAdapter(_UltralyticsAdapter):
     task = "segment"
 
     def prepare(self, config: ExecutionConfig) -> PreparedDataset:
+        """Prepares the canonical COCO mask store for Ultralytics segmentation.
+
+        The audit and the in-memory COCO ground truth are the ones every
+        mask-family adapter shares, but ``convert=True`` asks for the job-time
+        YOLO-seg conversion in scratch: the returned ``data_yaml`` points at
+        the converted folder and ``conversion`` describes where it came from.
+        The hashes measured during conversion take precedence over the ones the
+        import manifest recorded, because they describe the bytes the model
+        actually reads.
+        """
         return self._prepare_masks(config, convert=True)
 
     def _predictions(self, results: list[Any], image_ids: list[int]) -> list[dict]:
@@ -1379,6 +1400,14 @@ class MaskRcnnAdapter(_CocoMaskAdapter):
     supported_augmentations = frozenset({"hsv", "flip_lr"})
 
     def prepare(self, config: ExecutionConfig) -> PreparedDataset:
+        """Prepares the canonical COCO mask store for torchvision, without conversion.
+
+        ``convert=False`` leaves ``data_yaml`` at the store's own
+        ``dataset.json``: torchvision reads COCO instances directly, so no
+        second intermediate folder is written. The measured image hashes are
+        merged over the ones the store recorded, and the ground truth is the
+        protocol's validation split.
+        """
         return self._prepare_masks(config, convert=False)
 
     def build(
@@ -1387,6 +1416,20 @@ class MaskRcnnAdapter(_CocoMaskAdapter):
         dataset: PreparedDataset,
         recorder: ExecutionRecorder,
     ) -> FamilyRun:
+        """Builds the torchvision detector, its data module and the shared-loop module.
+
+        The detector is the torchvision factory named by
+        ``config.family.weights``, sized to the prepared dataset's class count
+        and ``protocol.image_size``, and loaded from ``resolve_weights``.
+        Seeding happens before the model is created, so two runs of the same
+        protocol start from the same state. The COCO store behind
+        ``dataset.source_path`` is read once and its category order turned into
+        contiguous indices. The augmentation report is computed against this
+        family's ``supported_augmentations``, which omit mosaic because
+        torchvision has no equivalent and none is substituted. The two nested
+        classes only mix those pieces into Lightning's data module and module,
+        leaving the loop, optimizer, checkpointing and artifact record shared.
+        """
         from lightning import LightningDataModule, LightningModule, seed_everything
 
         protocol = config.protocol

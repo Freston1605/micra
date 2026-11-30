@@ -171,6 +171,11 @@ class ExecutionRecorder:
 
     @property
     def protocol(self) -> Protocol:
+        """The protocol the execution was configured with.
+
+        A view of ``config.protocol``: the recorder neither copies nor resolves
+        it, so the protocol read here is the instance the adapter received.
+        """
         return self.config.protocol
 
     def record_epoch(
@@ -305,6 +310,15 @@ class PolyxModule:
         self.native_checkpoint_path: Path | None = None
 
     def configure_optimizers(self) -> Any:
+        """Returns the protocol's optimizer and its per-epoch learning-rate schedule.
+
+        The optimizer comes from ``build_optimizer``, which splits the network's
+        parameters so weights decay and normalization and biases do not. The
+        multiplier comes from ``lr_factor``: warmup for the first
+        ``warmup_epochs``, then the declared cosine or constant schedule. The
+        scheduler steps on epoch boundaries, the interval a protocol schedule
+        is defined on.
+        """
         from torch.optim.lr_scheduler import LambdaLR
 
         optimizer = build_optimizer(self.net, self.protocol)
