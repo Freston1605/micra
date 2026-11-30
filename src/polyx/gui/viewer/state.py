@@ -83,9 +83,10 @@ class ViewerState(QObject):
         """Collects the images under the folder, sorted, and shows the first.
 
         The walk is recursive and matches ``IMAGE_EXTS`` case-insensitively,
-        so an upper-case suffix counts. An empty folder leaves the index at
-        -1 and emits nothing, which keeps the canvas on its placeholder
-        instead of announcing an image that is not there.
+        so an upper-case suffix counts. An empty folder leaves the index at -1
+        and emits nothing, so no new image is announced; the canvas keeps
+        whatever it was already showing, because it only replaces its pixmap
+        when ``image_loaded`` fires.
         """
         imgs = sorted(p for p in folder.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
         self.images = imgs
