@@ -110,6 +110,10 @@ Linux; `POLYX_HOME` overrides).
   a **side-by-side prediction vs ground truth gallery**. Gallery images are
   re-encoded and capped in number so the file stays openable in a browser; the
   metrics still cover every image
+- The full report's Methods section shows training settings when the completed
+  headless run's local record matches the selected checkpoint path and SHA-256.
+  Other models are marked “Training metadata unavailable”. Report rendering
+  uses the checkpoint bytes only to verify the digest
 - **PDF export** of the report in one click, ready to email
 - **Selectable report sections**: thirteen tick boxes and three presets (Full ·
   Short summary · Methodological). Unticking renumbers the sections **on its
@@ -118,9 +122,11 @@ Linux; `POLYX_HOME` overrides).
 - **Calibration section**: where each photograph's scale came from, its minimum /
   median / maximum, the **mean with a 95 % confidence interval** and a figure over
   a real dish with the fitted circle and its diameter drawn on it
-- **Size per folder and per photograph** (optional): compares the size
+- **Size per folder and per photograph** (optional): describes the size
   distribution across folders — each folder as a sampling site, a station or a
-  condition — with box plots and a **Kruskal-Wallis** test
+  condition — with box plots, group sizes, medians and interquartile ranges. It
+  performs no significance test because the independent sampling unit and the
+  repeat-capture structure are not recorded
 - **Depth profile of the core** (optional): when photographs are named
   `interval.core`, the interval stops being an arbitrary folder and becomes an
   **ordered** variable. The report draws the profile with depth on the vertical
