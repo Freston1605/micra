@@ -14,7 +14,6 @@ number is the point of the audit: it says which modules still describe nothing.
 from __future__ import annotations
 
 import ast
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -45,6 +44,7 @@ class Page:
     body: str
     documented: int
     total: int
+    gaps: list[str] = field(default_factory=list)
 
     @property
     def coverage(self) -> float:
@@ -202,6 +202,26 @@ def _count(symbols: list[Symbol]) -> tuple[int, int]:
     return documented, total
 
 
+def _collect_gaps(symbols: list[Symbol]) -> list[str]:
+    """Public symbols with no docstring, named as ``Class.member`` when nested.
+
+    Derived from the parsed tree, not from the rendered page: scraping markdown
+    for the words ``No docstring`` misattributes a gap to whichever heading came
+    first and never matched a method at all, because a method section carries a
+    ``Method of the class.`` line before the text.
+    """
+    gaps: list[str] = []
+    for symbol in symbols:
+        if symbol.kind == "constant":
+            continue
+        if not symbol.docstring:
+            gaps.append(symbol.name)
+        gaps.extend(
+            f"{symbol.name}.{member.name}" for member in symbol.members if not member.docstring
+        )
+    return gaps
+
+
 def _describe(symbol: Symbol) -> str:
     """The prose under a symbol: its docstring or an explicit gap."""
     return symbol.docstring.strip() if symbol.docstring else UNDOCUMENTED
@@ -257,6 +277,7 @@ def render(module: str, source: str, path: Path) -> Page:
     module_doc = (ast.get_docstring(tree) or "").strip()
     symbols = _symbols(tree)
     documented, total = _count(symbols)
+    gaps = _collect_gaps(symbols)
 
     summary = module_doc.split("\n", 1)[0].strip() if module_doc else f"Reference for {module}."
     summary = summary.replace('"', "'")
@@ -307,6 +328,7 @@ def render(module: str, source: str, path: Path) -> Page:
         body="\n".join(lines).rstrip() + "\n",
         documented=documented,
         total=total,
+        gaps=gaps,
     )
 
 
@@ -438,10 +460,4 @@ def missing(pages: list[Page], root: Path = Path(".")) -> list[Path]:
 
 def undocumented(pages: list[Page]) -> list[tuple[str, str]]:
     """Every public symbol that still has no docstring, as module and name."""
-    pattern = re.compile(
-        r"^#{3,4} `([^`]+)`\n\n(?:```python\n.*?\n```\n\n)?No docstring\.$",
-        re.MULTILINE | re.DOTALL,
-    )
-    return [
-        (page.module, match.group(1)) for page in pages for match in pattern.finditer(page.body)
-    ]
+    return [(page.module, name) for page in pages for name in page.gaps]

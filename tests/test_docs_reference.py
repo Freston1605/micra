@@ -200,3 +200,49 @@ def test_the_index_totals_match_the_pages(tmp_path: Path) -> None:
     total = sum(page.total for page in pages)
     assert f"{documented} of {total} public symbols documented" in landing
     assert "[`polyx.fake`]" in landing
+
+
+def test_a_method_without_a_docstring_is_reported_as_Class_method(tmp_path: Path) -> None:
+    """A method gap must be named with its class, and must not hide behind prose.
+
+    Scraping the rendered page for the words `No docstring` missed every method
+    gap, because a member section prints `Method of the class.` first, and it
+    could attribute a gap to a documented symbol that came before it.
+    """
+    root = tmp_path
+    package = root / "src" / "polyx" / "fake"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text(
+        '"""A module."""\n\n\n'
+        "class Widget:\n"
+        '    """A documented class."""\n\n'
+        "    def described(self) -> None:\n"
+        '        """Described."""\n\n'
+        "    def silent(self, value: int = 0) -> None:\n"
+        "        return None\n",
+        encoding="utf-8",
+    )
+
+    page = next(p for p in reference.build(root) if p.module == "polyx.fake")
+    assert page.gaps == ["Widget.silent"]
+    assert reference.undocumented([page]) == [("polyx.fake", "Widget.silent")]
+
+
+def test_a_documented_symbol_is_never_reported_as_a_gap(tmp_path: Path) -> None:
+    """The regression the first implementation had: a false positive."""
+    root = _package(tmp_path)
+    pages = reference.build(root)
+
+    reported = {name for _, name in reference.undocumented(pages)}
+    assert "Calibration" not in reported
+    assert "Calibration.description" not in reported
+    assert "fit_circle" not in reported
+    assert reported == {"silent"}
+
+
+def test_the_gap_list_matches_the_coverage_count(tmp_path: Path) -> None:
+    """Both come from the same walk, so they cannot disagree."""
+    root = _package(tmp_path)
+    for page in reference.build(root):
+        if page.total:
+            assert len(page.gaps) == page.total - page.documented
