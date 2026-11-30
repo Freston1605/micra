@@ -61,9 +61,7 @@ def three(tmp_path: Path) -> tuple[Path, Path, Path]:
     """A base plus two sides that each add a different string."""
     base = _catalog(tmp_path / "base.po", {"Shared": "Compartido"})
     ours = _catalog(tmp_path / "ours.po", {"Shared": "Compartido", "Ours": "Nuestro"})
-    theirs = _catalog(
-        tmp_path / "theirs.po", {"Shared": "Compartido", "Theirs": "Suyo"}
-    )
+    theirs = _catalog(tmp_path / "theirs.po", {"Shared": "Compartido", "Theirs": "Suyo"})
     return base, ours, theirs
 
 

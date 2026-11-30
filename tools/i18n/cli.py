@@ -16,6 +16,7 @@ standard-library only, so pre-commit can run it in its isolated environment.
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -85,6 +86,14 @@ def _audit(root: Path) -> int:
     return 0
 
 
+def _git() -> str:
+    """Absolute path to git, so a release build cannot pick up another binary."""
+    found = shutil.which("git")
+    if found is None:
+        raise SystemExit("git is not on PATH")
+    return found
+
+
 def install_merge_driver(root: Path) -> int:
     """Register the catalog merge drivers and the post-merge hook.
 
@@ -107,7 +116,7 @@ def install_merge_driver(root: Path) -> int:
     )
     for key, value in settings:
         result = subprocess.run(
-            ["git", "config", "--local", key, value],
+            [_git(), "config", "--local", key, value],
             cwd=root,
             capture_output=True,
             text=True,
@@ -133,7 +142,7 @@ def install_post_merge_hook(root: Path) -> int:
     merged sources.
     """
     hooks_result = subprocess.run(
-        ["git", "rev-parse", "--git-path", "hooks"],
+        [_git(), "rev-parse", "--git-path", "hooks"],
         cwd=root,
         capture_output=True,
         text=True,
