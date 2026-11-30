@@ -301,9 +301,11 @@ def undo(self) -> bool
 Restores the state recorded before the last edit.
 
 The current drawing and selection are pushed onto the redo stack first,
-so an undo can itself be undone. Any in-flight gesture is dropped,
-because the pre-gesture state is exactly what is being restored. An
-empty history returns ``False`` and changes nothing.
+so an undo can itself be undone. A gesture still in flight is not on
+that stack: it was never recorded, so undoing while a drag is
+unfinished restores the state before the last committed edit and the
+unfinished drag is lost. An empty history returns ``False`` and changes
+nothing.
 
 #### `redo`
 
@@ -438,10 +440,11 @@ def update_resize(self, x: float, y: float) -> None
 Moves the edges owned by the grabbed handle to ``(x, y)``.
 
 A corner handle moves the two edges that meet there and a side handle
-one, leaving the other edges where :meth:`begin_resize` found them. The
-box may be dragged inside out: the corners are sorted at the commit, so
-a resize that crosses the opposite edge simply ends up inverted rather
-than collapsing. A call while no resize is in flight is ignored.
+one, leaving the other edges where :meth:`begin_resize` found them. A
+box can be resized inside out: while the drag is in flight the moved
+edges cross the fixed ones and the width or height reads negative, and
+the commit then sorts each pair, so every box the editor keeps is
+ordered. A call while no resize is in flight is ignored.
 
 #### `finish_resize`
 
