@@ -9,7 +9,10 @@ instead of leaving the user to find out:
 * **Language** — applies immediately to every open window; each one
   re-reads the active catalog. Loaded images, models and the current run
   are kept. Modules opened afterwards start in the new language.
-* **Motion** — immediate everywhere; only a repaint is needed.
+* **Motion** — applies to a panel from its next construction. Nothing
+  subscribes to the change, so a panel already on screen keeps its current
+  animation state until it is hidden and shown again, and its timer keeps
+  running when motion is switched off.
 """
 
 from __future__ import annotations

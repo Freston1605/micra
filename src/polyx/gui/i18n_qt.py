@@ -65,6 +65,13 @@ class RetranslateOnLanguageChange:
     """
 
     def changeEvent(self, event) -> None:
+        """Queues ``retranslate`` when Qt reports a language change on this window.
+
+        The rebuild is deferred through ``schedule_retranslate`` because deleting
+        the widget tree synchronously inside the event handler is unsafe; the queued
+        callback re-checks liveness, so a window closed in the meantime is skipped.
+        Every other event is passed to the base implementation unchanged.
+        """
         if event.type() == QEvent.LanguageChange:
             schedule_retranslate(self)
         super().changeEvent(event)

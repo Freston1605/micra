@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:27-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1029,138 +1029,138 @@ msgstr ""
 msgid "Misclassified"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:202 src/polyx/gui/launcher.py:277
+#: src/polyx/gui/launcher.py:210 src/polyx/gui/launcher.py:299
 msgid "Open  →"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:271
+#: src/polyx/gui/launcher.py:293
 msgid "Opening…"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:356 src/polyx/gui/preferencias.py:144 src/polyx/gui/preferencias.py:168
+#: src/polyx/gui/launcher.py:397 src/polyx/gui/preferencias.py:147 src/polyx/gui/preferencias.py:171
 msgid "Preferences"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:358
+#: src/polyx/gui/launcher.py:399
 msgid "Theme, language and motion"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:385
+#: src/polyx/gui/launcher.py:426
 msgid "● ANALYSIS PLATFORM"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:394 src/polyx/gui/launcher.py:569
+#: src/polyx/gui/launcher.py:435 src/polyx/gui/launcher.py:625
 msgid "MICRA"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:396
+#: src/polyx/gui/launcher.py:437
 msgid "analytics"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:403
+#: src/polyx/gui/launcher.py:444
 msgid "Detection and classification platform for microplastics"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:408
+#: src/polyx/gui/launcher.py:449
 msgid ""
 "Automated detection of PET, PP and LDPE by Nile Red fluorescence (254 nm) and machine learning. "
 "Training, labeling, detection and reporting in a single workflow."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:418
+#: src/polyx/gui/launcher.py:459
 msgid "Designed and developed by <b>Cristofher Ferrada</b> · PhD (c) in Chemistry, 2026"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:442
+#: src/polyx/gui/launcher.py:483
 msgid "MODULES"
 msgstr ""
 
 #: src/polyx/gui/detector/window.py:164 src/polyx/gui/labeler/window.py:332
 #: src/polyx/gui/labeler/window.py:359 src/polyx/gui/labeler/window.py:671
-#: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:172
+#: src/polyx/gui/launcher.py:558 src/polyx/gui/trainer/window.py:172
 #: src/polyx/gui/viewer/window.py:620
 msgid "● Ready"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:525
+#: src/polyx/gui/launcher.py:566
 msgid "README"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:346
+#: src/polyx/gui/launcher.py:387
 msgid "Microplastics analytics suite"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:431
+#: src/polyx/gui/launcher.py:472
 msgid "Polymers"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:432
+#: src/polyx/gui/launcher.py:473
 msgid "Nile Red fluorescence"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:434
+#: src/polyx/gui/launcher.py:475
 msgid "measurement"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:434
+#: src/polyx/gui/launcher.py:475
 msgid "per-pixel calibration"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:455
+#: src/polyx/gui/launcher.py:496
 msgid "Detector"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:456
+#: src/polyx/gui/launcher.py:497
 msgid ""
 "Analyzes images with a trained .pt model. Produces annotated output, a CSV of centroids and "
 "diameters, global metrics and an HTML detection report."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:470
+#: src/polyx/gui/launcher.py:511
 msgid "Trainer"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:471
+#: src/polyx/gui/launcher.py:512
 msgid ""
 "Trains YOLO v8 / v11 models. Live curves, automatic quality recommendations and comparison "
 "against earlier runs."
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:133 src/polyx/gui/launcher.py:485
+#: src/polyx/gui/labeler/window.py:133 src/polyx/gui/launcher.py:526
 msgid "Labeler"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:486
+#: src/polyx/gui/launcher.py:527
 #, python-format
 msgid ""
 "Annotates images in YOLO format. Supports pre-annotation with an existing model plus keyboard "
 "shortcuts, saving ~80% of the manual time."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:500 src/polyx/gui/viewer/window.py:264
+#: src/polyx/gui/launcher.py:541 src/polyx/gui/viewer/window.py:264
 msgid "Viewer"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:501
+#: src/polyx/gui/launcher.py:542
 msgid ""
 "Inspects one image at a time with interactive μm/pixel calibration (line or circle) and precise "
 "per-particle measurement."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:521
+#: src/polyx/gui/launcher.py:562
 #, python-format
 msgid "© Cristofher Ferrada · MICRA v%(version)s"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:566
+#: src/polyx/gui/launcher.py:622
 msgid "README.md not found"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:192
+#: src/polyx/gui/launcher.py:200
 msgid "MODULE"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:559
+#: src/polyx/gui/launcher.py:609
 #, python-format
 msgid "Could not open the module %(module)s"
 msgstr ""
@@ -1185,35 +1185,35 @@ msgstr ""
 msgid "MICRA · Viewer"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:220
+#: src/polyx/gui/preferencias.py:223
 msgid "Animate the microscope panel"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:239
+#: src/polyx/gui/preferencias.py:242
 msgid "Close"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:179
+#: src/polyx/gui/preferencias.py:182
 msgid "Theme"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:181
+#: src/polyx/gui/preferencias.py:184
 msgid "Applied here straight away. Modules already open keep theirs."
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:194
+#: src/polyx/gui/preferencias.py:197
 msgid "Language"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:197
+#: src/polyx/gui/preferencias.py:200
 msgid "Applies to every open window straight away. Your loaded images, models and current run are kept."
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:219
+#: src/polyx/gui/preferencias.py:222
 msgid "Motion"
 msgstr ""
 
-#: src/polyx/gui/preferencias.py:230
+#: src/polyx/gui/preferencias.py:233
 msgid ""
 "Turn it off if the motion bothers you or the machine is struggling. The panel settles on a still"
 " frame."
