@@ -164,9 +164,11 @@ class DetectorState(QObject):
     def is_running(self) -> bool:
         """Checks whether a detection run is in progress.
 
-        The pages read this to refuse a second run, to swap the Start button for
-        the stop one and to decide whether a window close may go ahead. The
-        flag is owned by the Execute page, which sets it around the runner.
+        The Execute page refuses a second run with it and keeps Start disabled
+        and Stop enabled while it is set. The flag is owned by the Execute
+        page, which sets it around the runner. Nothing consults it to decide
+        whether a window close may proceed: the detector window has no close
+        guard.
         """
         return self._running
 

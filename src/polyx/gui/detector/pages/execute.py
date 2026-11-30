@@ -81,7 +81,8 @@ class RunPage(DetectorPage):
     the progress bar and the previews, and each of the three endings (finished,
     aborted, failed) re-enables Start and reports through the matching state
     signal. Stop only sets the abort flag, so the run ends at the next image
-    boundary. The tiling warning is recomputed when the page is entered, not
+    boundary. The tiling warning is recomputed only when the window
+    retranslates: entering the page does not refresh it, and nothing updates it
     while a run is going.
     """
 
