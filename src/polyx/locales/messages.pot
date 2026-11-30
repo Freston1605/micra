@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:30-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,12 +89,12 @@ msgstr ""
 msgid "run-order paper-quality HTML report (requires PySide6, [gui] extra)"
 msgstr ""
 
-#: src/polyx/cli/detect.py:330
+#: src/polyx/cli/detect.py:333
 #, python-format
 msgid "IMAGES: %(images)d  DETECTIONS: %(detections)d"
 msgstr ""
 
-#: src/polyx/cli/detect.py:333
+#: src/polyx/cli/detect.py:336
 #, python-format
 msgid "OUTPUT: %(run_dir)s"
 msgstr ""
@@ -114,57 +114,57 @@ msgstr ""
 msgid "invalid tiling mode: %(value)s (choose auto, always or never)"
 msgstr ""
 
-#: src/polyx/cli/detect.py:305
+#: src/polyx/cli/detect.py:308
 msgid "Use --force to overwrite the canonical files."
 msgstr ""
 
-#: src/polyx/cli/detect.py:307
+#: src/polyx/cli/detect.py:310
 msgid "Choose a folder path for --out."
 msgstr ""
 
-#: src/polyx/cli/detect.py:320
+#: src/polyx/cli/detect.py:323
 #, python-format
 msgid "ABORTED: %(run_dir)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:335
+#: src/polyx/cli/detect.py:338
 #, python-format
 msgid "SKIPPED: %(count)d"
 msgstr ""
 
-#: src/polyx/cli/detect.py:348 src/polyx/cli/detect.py:352
+#: src/polyx/cli/detect.py:351 src/polyx/cli/detect.py:355
 #, python-format
 msgid "COMPACT REPORT: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:292 src/polyx/cli/detect.py:312 src/polyx/cli/detect.py:316
+#: src/polyx/cli/detect.py:295 src/polyx/cli/detect.py:315 src/polyx/cli/detect.py:319
 #: src/polyx/cli/download_models.py:137 src/polyx/cli/eval.py:56 src/polyx/cli/report.py:76
 #: src/polyx/cli/report.py:86 src/polyx/cli/train.py:67
 #, python-format
 msgid "ERROR: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:298
+#: src/polyx/cli/detect.py:301
 #, python-format
 msgid "ERROR loading model: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:309
+#: src/polyx/cli/detect.py:312
 #, python-format
 msgid "ERROR: %(error)s. %(hint)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:313
+#: src/polyx/cli/detect.py:316
 #, python-format
 msgid "PARTIAL RUN: %(run_dir)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:350 src/polyx/cli/report.py:78
+#: src/polyx/cli/detect.py:353 src/polyx/cli/report.py:78
 #, python-format
 msgid "FULL REPORT: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:346
+#: src/polyx/cli/detect.py:349
 #, python-format
 msgid "Full report unavailable (%(error)s); writing compact report."
 msgstr ""
@@ -576,8 +576,8 @@ msgid ""
 "both have the basename %(name)s; give each image a unique name for index calibration"
 msgstr ""
 
-#: src/polyx/core/detection_run/identity.py:124 src/polyx/gui/detector/pages/execute.py:225
-#: src/polyx/gui/detector/pages/execute.py:226 src/polyx/gui/detector/pages/execute.py:227
+#: src/polyx/core/detection_run/identity.py:124 src/polyx/gui/detector/pages/execute.py:226
+#: src/polyx/gui/detector/pages/execute.py:227 src/polyx/gui/detector/pages/execute.py:228
 #: src/polyx/gui/detector/pages/models.py:48
 #, python-format
 msgid "Model %(n)s"
@@ -1394,7 +1394,7 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:89 src/polyx/gui/detector/window.py:32
+#: src/polyx/gui/detector/pages/execute.py:90 src/polyx/gui/detector/window.py:32
 #: src/polyx/gui/trainer/pages/compare.py:85
 msgid "Run"
 msgstr ""
@@ -1541,7 +1541,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/execute.py:90
+#: src/polyx/gui/detector/pages/execute.py:91
 msgid ""
 "Starts inference. You will see live progress, previews of annotated images, and you can cancel "
 "at any time."
@@ -1551,113 +1551,113 @@ msgstr ""
 msgid "(waiting for image)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:153 src/polyx/gui/trainer/pages/train.py:173
+#: src/polyx/gui/detector/pages/execute.py:154 src/polyx/gui/trainer/pages/train.py:173
 msgid "Control"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:165
+#: src/polyx/gui/detector/pages/execute.py:166
 msgid "Start detection"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:175 src/polyx/gui/trainer/pages/train.py:186
+#: src/polyx/gui/detector/pages/execute.py:176 src/polyx/gui/trainer/pages/train.py:186
 msgid "Stop"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:185
+#: src/polyx/gui/detector/pages/execute.py:186
 msgid "Review full screen"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:196 src/polyx/gui/trainer/pages/train.py:196
+#: src/polyx/gui/detector/pages/execute.py:197 src/polyx/gui/trainer/pages/train.py:196
 msgid "Open results folder"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:205
+#: src/polyx/gui/detector/pages/execute.py:206
 msgid "Progress"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:211
+#: src/polyx/gui/detector/pages/execute.py:212
 msgid "No run yet."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:217
+#: src/polyx/gui/detector/pages/execute.py:218
 msgid "Live preview"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:218
+#: src/polyx/gui/detector/pages/execute.py:219
 msgid "Last image processed by each model:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:275
+#: src/polyx/gui/detector/pages/execute.py:276
 msgid "Stopping…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:319
+#: src/polyx/gui/detector/pages/execute.py:320
 msgid "Ready. Press “Review full screen” to inspect and correct."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:329
+#: src/polyx/gui/detector/pages/execute.py:330
 msgid "Stopped by the user."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:337
+#: src/polyx/gui/detector/pages/execute.py:338
 msgid "The run failed"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:242
+#: src/polyx/gui/detector/pages/execute.py:243
 msgid "Missing models"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:243
+#: src/polyx/gui/detector/pages/execute.py:244
 msgid "Load at least one .pt model in the Models tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:247 src/polyx/gui/detector/pages/parameters.py:479
+#: src/polyx/gui/detector/pages/execute.py:248 src/polyx/gui/detector/pages/parameters.py:479
 #: src/polyx/gui/labeler/window.py:143
 msgid "No images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:247
+#: src/polyx/gui/detector/pages/execute.py:248
 msgid "Select images in the Images tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:282 src/polyx/gui/detector/pages/execute.py:286
+#: src/polyx/gui/detector/pages/execute.py:283 src/polyx/gui/detector/pages/execute.py:287
 #: src/polyx/gui/detector/pages/report.py:408 src/polyx/gui/trainer/pages/train.py:426
 msgid "No results"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:282
+#: src/polyx/gui/detector/pages/execute.py:283
 msgid "No run has been executed yet."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:286
+#: src/polyx/gui/detector/pages/execute.py:287
 msgid "Run a detection first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:300
+#: src/polyx/gui/detector/pages/execute.py:301
 #, python-format
 msgid "Processing %(name)s  (%(done)d/%(total)d)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:336
+#: src/polyx/gui/detector/pages/execute.py:337
 #, python-format
 msgid "Error: %(message)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:116
+#: src/polyx/gui/detector/pages/execute.py:117
 #, python-format
 msgid ""
 "Tiling disabled: each photo enters whole at imgsz %(imgsz)s. In large photos, small particles "
 "may vanish when rescaled."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:135
+#: src/polyx/gui/detector/pages/execute.py:136
 #, python-format
 msgid ""
 "The photos (%(width)s×%(height)s px) do not reach the %(threshold)s px threshold: they are "
 "analysed in one piece."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:142
+#: src/polyx/gui/detector/pages/execute.py:143
 #, python-format
 msgid ""
 "⚠ Large photos: they will be analysed as %(plan)s. It will take about %(count)d× "

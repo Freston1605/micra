@@ -50,9 +50,12 @@ Runs one headless detection from parsed arguments and returns an exit code.
 
 Model types and aliases are resolved before any model is loaded; a count
 that matches neither one nor the number of ``--model`` values is a usage
-error. Loading, run and report failures each map to their own exit code, and
-a run aborted mid-way is reported as ``EXIT_ABORTED`` rather than as a
-failure. On success the report chosen by ``--full-report`` is written, then
+error. A failed model load and a failed run both return ``EXIT_ERROR``; a
+bad argument returns ``EXIT_USAGE``, an existing output path
+``EXIT_OUTPUT_EXISTS`` and a run aborted mid-way ``EXIT_ABORTED`` rather
+than as a failure. A full report that cannot be written falls back to the
+compact one; a compact report that cannot be written escapes as an
+exception. On success the report chosen by ``--full-report`` is written, then
 the image and detection totals are printed; images the engine skipped are
 counted on stderr.
 
