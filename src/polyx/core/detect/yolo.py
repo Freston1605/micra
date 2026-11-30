@@ -78,6 +78,12 @@ class YoloModel:
         self.last_fallback: bool = False
 
     def load(self):
+        """Returns the wrapper with the Ultralytics model instantiated.
+
+        Loading is deferred to the first call so several models can be
+        constructed without paying for their weights, and the class map is
+        copied from the model's ``names`` table at that moment.
+        """
         if self._model is not None:
             return self
         from ultralytics import YOLO
@@ -199,6 +205,16 @@ class YoloModel:
         auto_fallback: bool = True,
         **kwargs,  # accepted for DetectionSource protocol conformance; ignored
     ) -> list[Detection]:
+        """Returns one detection per box from a single pass over the image.
+
+        The pass runs at ``imgsz`` and, when ``auto_fallback`` is set, retries
+        at the smaller sizes of ``FALLBACK_SIZES`` if the GPU runs out of
+        memory, so ``last_imgsz`` reports the size actually used rather than
+        the one requested. Each detection keeps the model's class id and
+        confidence, with the class name taken from the model's table and the
+        bare id as a string when the table has no entry. An unreadable image
+        or a pass with no boxes yields an empty list.
+        """
         res = self._predict_with_fallback(image_path, conf, iou, imgsz, device, auto_fallback)
         out: list[Detection] = []
         if not res:
@@ -433,6 +449,14 @@ class YoloSegModel(YoloModel):
         auto_fallback: bool = True,
         **kwargs,  # accepted for DetectionSource protocol conformance; ignored
     ) -> list[Detection]:
+        """Returns detections that carry a boolean mask alongside the box.
+
+        It runs the same single pass as :meth:`YoloModel.predict` but asks
+        Ultralytics for the segmentation task, and binarises each returned
+        mask at 0.5 to fill ``mask``; ``mask_source`` is ``yolo-seg`` when a
+        mask was attached and ``None`` when the result carried none. The box
+        stays the model's box, not the mask's bounding box.
+        """
         res = self._predict_with_fallback(
             image_path, conf, iou, imgsz, device, auto_fallback, task="segment"
         )

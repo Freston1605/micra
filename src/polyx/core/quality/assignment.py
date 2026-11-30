@@ -96,6 +96,14 @@ class SummaryAssignment:
 
     @property
     def percentage_no_assignable(self) -> float:
+        """Returns the share of the batch left without an assignable polymer.
+
+        The denominator is every particle in the batch, not only the ones
+        that could have been assigned: abstaining removes the polymer label
+        but the particle still counts, so the percentage describes the batch
+        as reported. A batch of zero particles yields 0.0 rather than a
+        division by zero.
+        """
         return 100.0 * self.no_assignables / self.total if self.total else 0.0
 
     def __str__(self) -> str:

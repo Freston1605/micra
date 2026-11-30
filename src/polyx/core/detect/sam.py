@@ -30,6 +30,12 @@ class Sam2Segmenter(SinglePassDetectionSource, DetectionSource):
         self._last_imgsz: int = 0
 
     def load(self) -> Sam2Segmenter:
+        """Returns the segmenter with its SAM2 predictor built.
+
+        The predictor is created once and cached, so repeated calls are free.
+        Raises ``RuntimeError`` when the ``sam2`` package cannot be imported,
+        which is the signal that the optional runtime was not provisioned.
+        """
         if self._predictor is not None:
             return self
         try:
@@ -123,12 +129,29 @@ class Sam2Segmenter(SinglePassDetectionSource, DetectionSource):
         device: str = "0",
         **kwargs,
     ) -> list[Instance]:
+        """Raises ``NotImplementedError`` because SAM2 cannot detect unprompted.
+
+        Segmentation always needs a box or a point to start from, so there is
+        no meaningful full-image pass; the caller is expected to run a
+        detector first and use ``segment_from_boxes``.
+        """
         raise NotImplementedError("SAM2 does not support sliced prediction directly")
 
     @property
     def names(self) -> dict[int, str]:
+        """Returns an empty class map: SAM2 does not assign classes.
+
+        Every instance it emits is labelled ``particle`` with class id 0, and
+        the map stays empty because the backend has no trained label set.
+        """
         return self._names
 
     @property
     def last_imgsz(self) -> int:
+        """Returns the inference image size, which stays at 0 here.
+
+        The SAM2 predictor keeps its own resized embedding, and this
+        attribute is never updated, so it is exposed only to satisfy the
+        protocol.
+        """
         return self._last_imgsz

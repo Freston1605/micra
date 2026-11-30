@@ -69,18 +69,38 @@ class Instance:
 
     @property
     def w(self) -> float:
+        """Returns the box width in pixels, ``x2 - x1``.
+
+        The box is stored in absolute image coordinates, so the width is
+        never normalised by the image size.
+        """
         return self.x2 - self.x1
 
     @property
     def h(self) -> float:
+        """Returns the box height in pixels, ``y2 - y1``.
+
+        As with the width, the value comes from the absolute box corners and
+        is not rescaled by any inference size.
+        """
         return self.y2 - self.y1
 
     @property
     def cx(self) -> float:
+        """Returns the horizontal centre of the box in pixels.
+
+        It is the midpoint of the two vertical edges, ``0.5 * (x1 + x2)``,
+        which coincides with the box centre for an axis-aligned box.
+        """
         return 0.5 * (self.x1 + self.x2)
 
     @property
     def cy(self) -> float:
+        """Returns the vertical centre of the box in pixels.
+
+        It is the midpoint of the two horizontal edges, ``0.5 * (y1 + y2)``,
+        which coincides with the box centre for an axis-aligned box.
+        """
         return 0.5 * (self.y1 + self.y2)
 
 
@@ -183,6 +203,13 @@ class SinglePassDetectionSource:
         record: dict | None = None,
         **kwargs,
     ) -> list[Instance]:
+        """Returns the detections of ``predict``, without any tiling step.
+
+        The tiling arguments are accepted only so the signature matches the
+        protocol; they are dropped here and the inference parameters are
+        forwarded unchanged. A backend that can tile overrides this method
+        instead of inheriting it.
+        """
         return self.predict(image_path, conf=conf, iou=iou, imgsz=imgsz, device=device)
 
 
@@ -270,24 +297,51 @@ class SegmentationSource(Protocol):
     (typically boxes from a detector) and returns Instance objects carrying masks.
     """
 
-    def load(self) -> SegmentationSource: ...
+    def load(self) -> SegmentationSource:
+        """Returns the segmenter with its weights loaded.
+
+        Implementations load lazily, before the first call to ``segment``, so
+        constructing a backend does not pay for model initialisation.
+        """
+        ...
 
     def segment(
         self,
         image_path: str | Path,
         prompts: SegmentationPrompts,
         **kwargs,
-    ) -> list[Instance]: ...
+    ) -> list[Instance]:
+        """Returns one instance per prompted region, each carrying its mask.
+
+        Implementations read the image, apply the box and point prompts and
+        fill the mask fields of every ``Instance`` they emit, so the
+        measurement layer can size the particle from the mask instead of the
+        box.
+        """
+        ...
 
     def segment_from_boxes(
         self,
         image_path: str | Path,
         boxes: list[tuple[float, float, float, float]],
         **kwargs,
-    ) -> list[Instance]: ...
+    ) -> list[Instance]:
+        """Returns the segmentation of the boxes the segmenter could read.
+
+        It is the box-only form of ``segment``: the boxes become the prompts
+        and no point prompts are supplied. A box whose mask comes back empty is
+        left out, so the result is not guaranteed to be one instance per box
+        and a caller matching instances to boxes must pair them rather than
+        index the list.
+        """
+        ...
 
     @property
-    def names(self) -> dict[int, str]: ...
+    def names(self) -> dict[int, str]:
+        """Returns the class-id to name mapping the backend reports."""
+        ...
 
     @property
-    def last_imgsz(self) -> int: ...
+    def last_imgsz(self) -> int:
+        """Returns the image size used in the last inference."""
+        ...

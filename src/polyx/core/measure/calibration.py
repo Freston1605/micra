@@ -124,6 +124,12 @@ class Calibration:
 
     @property
     def valid(self) -> bool:
+        """Returns whether the scale can be used to size particles.
+
+        A scale is valid only when it is strictly positive: zero is the
+        default for an uncalibrated image, and a non-positive µm/px would
+        turn every length into a negative or meaningless number.
+        """
         return self.um_por_px > 0
 
     def description(self) -> str:
@@ -298,6 +304,12 @@ class CircleCalibration:
 
     @property
     def radius_px(self) -> float | None:
+        """Returns the circle's radius in pixels, or ``None`` without a circle.
+
+        The radius belongs to the circumference the user drew, so it is the
+        reference the scale was divided by; when the three points were
+        collinear no circle exists and the value is ``None``.
+        """
         return self.circle.radius_px if self.circle is not None else None
 
 

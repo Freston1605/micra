@@ -106,6 +106,12 @@ class TilingDecision:
 
     @property
     def tiled(self) -> bool:
+        """Returns whether the decision produced a tiling plan.
+
+        A ``None`` plan is the record of a single pass over the whole photo,
+        so this property is exactly "a plan was chosen", not "the photo is
+        large enough to tile".
+        """
         return self.plan is not None
 
     @classmethod

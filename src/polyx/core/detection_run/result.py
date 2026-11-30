@@ -158,14 +158,29 @@ class ImageResult:
 
     @property
     def annotated_png(self) -> bytes | None:
+        """Returns the PNG bytes of the preview with predictions and ground truth.
+
+        The file is read on demand from ``annotated_path``; ``None`` means the
+        path was never set or the file could not be read.
+        """
         return self._read_bytes(self.annotated_path)
 
     @property
     def pred_png(self) -> bytes | None:
+        """Returns the PNG bytes of the image with predictions only.
+
+        The file is read on demand from ``pred_path``; ``None`` means the path
+        was never set or the file could not be read.
+        """
         return self._read_bytes(self.pred_path)
 
     @property
     def gt_png(self) -> bytes | None:
+        """Returns the PNG bytes of the image with ground truth only.
+
+        ``None`` means the image had no ground truth, so ``gt_path`` was never
+        set, or the file could not be read.
+        """
         return self._read_bytes(self.gt_path)
 
 

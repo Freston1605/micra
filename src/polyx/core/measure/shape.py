@@ -1,3 +1,5 @@
+"""Sizes and shapes a particle from its mask instead of its box."""
+
 from __future__ import annotations
 
 import cv2
@@ -65,6 +67,15 @@ class Morphology:
 
     @property
     def curve(self) -> bool:
+        """Returns whether the particle counts as curved rather than straight.
+
+        The test compares ``curvature``, the ratio of the reported length to
+        the straight chord, against ``CURVE_FROM`` from
+        :mod:`polyx.core.measure.morphology_constants`; the threshold lives
+        there so the measurement and every reader agree on where "curved"
+        starts. A value below the threshold includes the perfectly straight
+        case, whose ratio is 1.0.
+        """
         return self.curvature >= C.CURVE_FROM
 
 

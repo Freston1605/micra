@@ -152,6 +152,14 @@ def params_from_dict(data: dict | None) -> RunParams:
 
 
 def calibration_to_dict(calibration: Calibration) -> dict:
+    """Returns the calibration as a JSON-ready mapping for ``run.json``.
+
+    The dataclass is flattened field by field, then three adjustments make
+    the mapping writable: ``valid`` is a derived property that can come out as
+    a numpy boolean, so it is coerced to ``bool``; the ``um_por_px`` field is
+    published under the English key ``um_per_px``; and the warning leaves as
+    its stable code plus the parameters that occurred, never as a sentence.
+    """
     data = asdict(calibration)
     # When the plate was measured, ``Calibration.valid`` tests a numpy float
     # and yields ``numpy.bool_``, which is not JSON serialisable.
@@ -167,6 +175,15 @@ def calibration_to_dict(calibration: Calibration) -> dict:
 
 
 def calibration_from_dict(data: dict | None) -> Calibration:
+    """Returns a :class:`Calibration` rebuilt from its stored mapping.
+
+    The mapping is written with the English ``um_per_px`` key while the
+    dataclass field keeps its historic name, so that key is translated on the
+    way in; unknown keys such as ``valid``, which is derived and not stored as
+    a field, are dropped rather than passed to the constructor. A ``None``
+    mapping yields a calibration built from defaults, and a missing warning
+    decodes to ``None``.
+    """
     known = {field.name for field in fields(Calibration)}
     values = {}
     for key, value in (data or {}).items():
@@ -221,6 +238,13 @@ def _instance_from_mapping(data: dict) -> Instance:
 
 
 def detection_from_dict(data: dict) -> Instance:
+    """Returns the :class:`Instance` described by one stored detection.
+
+    The stored key ``class`` is read as ``class_name`` and ``warning_shape``
+    is decoded from its stable code and parameters. Keys that are not fields
+    of ``Instance`` — ``has_mask``, for one — are ignored, so a record written
+    with the derived columns of a newer or older schema still loads.
+    """
     return _instance_from_mapping(data)
 
 

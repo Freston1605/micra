@@ -1,3 +1,5 @@
+"""Draws the measurement overlay: mask contour, Feret line or geodesic path."""
+
 from __future__ import annotations
 
 import cv2

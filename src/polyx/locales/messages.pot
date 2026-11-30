@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:00-0300\n"
+"POT-Creation-Date: 2026-11-30 17:52-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -537,7 +537,7 @@ msgstr ""
 msgid "could not read data.yaml %(path)s: %(error)s"
 msgstr ""
 
-#: src/polyx/core/detect/tiling.py:236
+#: src/polyx/core/detect/tiling.py:242
 #, python-format
 msgid "%(width)d×%(height)d px → %(tiles)d tile of %(tile)d px, %(overlap)d%% overlap"
 msgid_plural "%(width)d×%(height)d px → %(tiles)d tiles of %(tile)d px, %(overlap)d%% overlap"
@@ -591,70 +591,70 @@ msgstr ""
 msgid "with class"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:526
+#: src/polyx/core/measure/calibration.py:538
 msgid "use 'calibration_index.csv' with the headers image,um_per_px"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:559
+#: src/polyx/core/measure/calibration.py:571
 #, python-format
 msgid "invalid um/px for '%(image)s' in '%(name)s': expected a positive number"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:136
+#: src/polyx/core/measure/calibration.py:142
 msgid "not calibrated"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:150
+#: src/polyx/core/measure/calibration.py:156
 #, python-format
 msgid "%(scale)s µm/px — entered by hand"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:139
+#: src/polyx/core/measure/calibration.py:145
 #, python-format
 msgid "%(scale)s µm/px — plate of %(diameter)s mm, r=%(radius)s px (%(points)s edge points)"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:149
+#: src/polyx/core/measure/calibration.py:155
 #, python-format
 msgid "%(scale)s µm/px — inherited from the crop"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:529
+#: src/polyx/core/measure/calibration.py:541
 #, python-format
 msgid "'%(name)s' is a legacy calibration index and is not read; %(canonical)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:533
+#: src/polyx/core/measure/calibration.py:545
 #, python-format
 msgid "calibration index not found: %(path)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:553
+#: src/polyx/core/measure/calibration.py:565
 #, python-format
 msgid "'%(name)s' must carry the headers image,um_per_px; got %(header)s; %(canonical)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:541
+#: src/polyx/core/measure/calibration.py:553
 #, python-format
 msgid "'%(name)s' is empty; %(canonical)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:549
+#: src/polyx/core/measure/calibration.py:561
 #, python-format
 msgid "legacy header '%(header)s' in '%(name)s' is not read; %(canonical)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:566
+#: src/polyx/core/measure/calibration.py:578
 #, python-format
 msgid "row %(line)d in '%(name)s' must have two columns: image,um_per_px"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:572
+#: src/polyx/core/measure/calibration.py:584
 #, python-format
 msgid "row %(line)d in '%(name)s' has a blank image name; %(canonical)s"
 msgstr ""
 
-#: src/polyx/core/measure/calibration.py:586
+#: src/polyx/core/measure/calibration.py:598
 #, python-format
 msgid "duplicate image '%(image)s' in '%(name)s'; each image needs one um_per_px value"
 msgstr ""
@@ -729,195 +729,195 @@ msgstr ""
 msgid "An unrecognised warning was recorded."
 msgstr ""
 
-#: src/polyx/core/quality/assignment.py:103
+#: src/polyx/core/quality/assignment.py:111
 msgid "abstention disabled"
 msgstr ""
 
-#: src/polyx/core/quality/assignment.py:104
+#: src/polyx/core/quality/assignment.py:112
 #, python-format
 msgid ""
 "%(unassigned)d of %(total)d particles without an assignable polymer (%(percent).1f %%), "
 "threshold %(threshold).2f"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:240
+#: src/polyx/core/quality/dataset_audit.py:259
 msgid "nc does not match the declared names"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:272
+#: src/polyx/core/quality/dataset_audit.py:291
 #, python-format
 msgid "class %(id)s"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:349
+#: src/polyx/core/quality/dataset_audit.py:368
 msgid "No classes defined"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:350
+#: src/polyx/core/quality/dataset_audit.py:369
 msgid "The data.yaml has no 'names' key."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:356
+#: src/polyx/core/quality/dataset_audit.py:375
 msgid "Empty train"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:357
+#: src/polyx/core/quality/dataset_audit.py:376
 msgid "The train folder exists but contains no images."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:363
+#: src/polyx/core/quality/dataset_audit.py:382
 msgid "Empty val"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:364
+#: src/polyx/core/quality/dataset_audit.py:383
 msgid "The val folder exists but contains no images → metrics cannot be measured."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:370
+#: src/polyx/core/quality/dataset_audit.py:389
 msgid "No validation split in the COCO export"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:371
+#: src/polyx/core/quality/dataset_audit.py:390
 msgid ""
 "Every mask was imported into train because no image carries a split marker. Mark the validation "
 "images before training: class coverage and metrics cannot be audited without them."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:390
+#: src/polyx/core/quality/dataset_audit.py:409
 msgid ""
 "These classes have examples in train but ZERO in val. mAP will not measure their performance (it"
 " will give you a false sense of success). Add images of these classes to the validation split."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:403
+#: src/polyx/core/quality/dataset_audit.py:422
 msgid ""
 "The validation set contains a single class even though the model learns several. Multiclass "
 "metrics are not valid."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:525
+#: src/polyx/core/quality/dataset_audit.py:544
 msgid ""
 "Those lines were skipped. A YOLO-seg polygon line is valid YOLO but not a detection box, so the "
 "audit counts boxes only."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:642
+#: src/polyx/core/quality/dataset_audit.py:661
 msgid "These masks reference an image that is not declared in the export's images list."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:656
+#: src/polyx/core/quality/dataset_audit.py:675
 msgid "With so few images the metrics are unstable. Aim for ≥ 10-20."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:666
+#: src/polyx/core/quality/dataset_audit.py:685
 msgid "No dataset problems detected"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:667
+#: src/polyx/core/quality/dataset_audit.py:686
 msgid "Class distribution, validation and format all look correct."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:221
+#: src/polyx/core/quality/dataset_audit.py:240
 msgid "data.yaml not found"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:223
+#: src/polyx/core/quality/dataset_audit.py:242
 msgid "Could not read data.yaml"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:241
+#: src/polyx/core/quality/dataset_audit.py:260
 #, python-format
 msgid "The data.yaml declares nc: %(nc)s but names %(count)s classes."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:295
+#: src/polyx/core/quality/dataset_audit.py:314
 msgid ""
 "A .txt split list can be audited and previewed, but a headless box execution needs image "
 "directories."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:311
+#: src/polyx/core/quality/dataset_audit.py:330
 #, python-format
 msgid "No %(split)s split declared"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:312
+#: src/polyx/core/quality/dataset_audit.py:331
 #, python-format
 msgid "The data.yaml has no '%(split)s' key. Ultralytics needs it to train and measure metrics."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:389
+#: src/polyx/core/quality/dataset_audit.py:408
 #, python-format
 msgid "Classes without validation: %(classes)s"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:401
+#: src/polyx/core/quality/dataset_audit.py:420
 #, python-format
 msgid "Single-class validation (%(class)s)"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:424
+#: src/polyx/core/quality/dataset_audit.py:443
 msgid "Strong class imbalance in train"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:498
+#: src/polyx/core/quality/dataset_audit.py:517
 msgid "Boxes with width/height ~0. Check the annotation."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:507
+#: src/polyx/core/quality/dataset_audit.py:526
 msgid "Badly normalised labels; YOLO will interpret them wrongly."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:516
+#: src/polyx/core/quality/dataset_audit.py:535
 msgid "The same box repeated within one file."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:524
+#: src/polyx/core/quality/dataset_audit.py:543
 #, python-format
 msgid "Label lines that are not detection boxes: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:605
+#: src/polyx/core/quality/dataset_audit.py:624
 msgid ""
 "A mask polygon needs at least three finite, in-bounds points and an even coordinate count. RLE "
 "segmentation is not a polygon; export polygons from the annotation tool."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:618
+#: src/polyx/core/quality/dataset_audit.py:637
 msgid ""
 "These polygons enclose zero area (collinear or repeated points) and cannot be used as "
 "segmentation ground truth."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:630
+#: src/polyx/core/quality/dataset_audit.py:649
 msgid "Every mask must reference a category declared in the export's categories list."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:641
+#: src/polyx/core/quality/dataset_audit.py:660
 #, python-format
 msgid "Annotations with an unknown image: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:655
+#: src/polyx/core/quality/dataset_audit.py:674
 #, python-format
 msgid "Very small validation set (%(count)d images)"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:284
+#: src/polyx/core/quality/dataset_audit.py:303
 msgid "Could not read a split list"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:294
+#: src/polyx/core/quality/dataset_audit.py:313
 #, python-format
 msgid "%(split)s split is a text list"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:323
+#: src/polyx/core/quality/dataset_audit.py:342
 #, python-format
 msgid "%(split)s path does not exist"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:324
+#: src/polyx/core/quality/dataset_audit.py:343
 #, python-format
 msgid ""
 "The data.yaml points to “%(path)s”, which does not exist on this computer. This usually happens "
@@ -925,34 +925,34 @@ msgid ""
 "relative paths)."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:425
+#: src/polyx/core/quality/dataset_audit.py:444
 #, python-format
 msgid ""
 "“%(top)s” has %(top_count)d boxes and “%(bottom)s” only %(bottom_count)d (%(ratio).0f× more). "
 "Consider balancing or using class weights."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:496
+#: src/polyx/core/quality/dataset_audit.py:515
 #, python-format
 msgid "Degenerate boxes in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:505
+#: src/polyx/core/quality/dataset_audit.py:524
 #, python-format
 msgid "Coordinates outside [0,1] in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:514
+#: src/polyx/core/quality/dataset_audit.py:533
 #, python-format
 msgid "Duplicate boxes in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:547
+#: src/polyx/core/quality/dataset_audit.py:566
 #, python-format
 msgid "Images with no label file in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:549
+#: src/polyx/core/quality/dataset_audit.py:568
 #, python-format
 msgid ""
 "An absent label file is not a reviewed negative: without one, the image would enter the ground "
@@ -961,12 +961,12 @@ msgid ""
 "%(count)d)."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:565
+#: src/polyx/core/quality/dataset_audit.py:584
 #, python-format
 msgid "Labels the training loader cannot find in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:567
+#: src/polyx/core/quality/dataset_audit.py:586
 #, python-format
 msgid ""
 "The native trainer resolves each label from its image path; these files exist only at a legacy "
@@ -975,40 +975,40 @@ msgid ""
 "%(expected)s."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:603
+#: src/polyx/core/quality/dataset_audit.py:622
 #, python-format
 msgid "Invalid mask polygons in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:616
+#: src/polyx/core/quality/dataset_audit.py:635
 #, python-format
 msgid "Degenerate mask polygons in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:628
+#: src/polyx/core/quality/dataset_audit.py:647
 #, python-format
 msgid "Annotations with an unknown category in %(split)s: %(count)d"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:450
+#: src/polyx/core/quality/dataset_audit.py:469
 #, python-format
 msgid "“%(class)s”: little diversity"
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:451
+#: src/polyx/core/quality/dataset_audit.py:470
 #, python-format
 msgid ""
 "%(percent).0f%% of its boxes come from a single image (%(image)s). The model may overfit to that"
 " scene."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:481
+#: src/polyx/core/quality/dataset_audit.py:500
 msgid ""
 "Their boxes are the same size, so the model can only tell them apart by colour/texture. If they "
 "also look alike, expect confusion between the two."
 msgstr ""
 
-#: src/polyx/core/quality/dataset_audit.py:479
+#: src/polyx/core/quality/dataset_audit.py:498
 #, python-format
 msgid "“%(first)s” and “%(second)s” are almost identical in size"
 msgstr ""

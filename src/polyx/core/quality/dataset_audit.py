@@ -52,6 +52,15 @@ FINDING_SAMPLE_LIMIT = 10
 
 @dataclass
 class Finding:
+    """One verdict of a dataset audit.
+
+    ``level`` is the severity the check assigned, one of ``ok``, ``warn`` or
+    ``error``; ``title`` and ``detail`` are the prose a person reads and are
+    translated when rendered. ``code`` and ``parameters`` are the stable
+    machine identity: they are what a saved artifact keeps, so a report can be
+    rephrased without changing what the finding means.
+    """
+
     level: str  # ok | warn | error
     title: str
     detail: str = ""
@@ -63,6 +72,16 @@ class Finding:
 
 @dataclass
 class DatasetAudit:
+    """The accumulated result of auditing one dataset.
+
+    It holds the findings in the order the checks produced them, the class
+    inventory the ``data.yaml`` declared, per-split particle counts and the
+    median normalised box area per class — the figure the size-similarity
+    check compares between class pairs. ``ok`` is ``False`` once any finding was
+    recorded at error level, so a caller can gate on the verdict without
+    walking the list.
+    """
+
     findings: list[Finding] = field(default_factory=list)
     class_names: list[str] = field(default_factory=list)
     names_by_id: dict[int, str] = field(default_factory=dict)  # class id -> name
@@ -671,6 +690,17 @@ class _Auditor:
 
 # ──────────────────────────────────────────────────────────────────
 def audit_dataset(yaml_path: str | Path) -> DatasetAudit:
+    """Returns the audit of the YOLO dataset declared by ``data.yaml``.
+
+    The declaration supplies the splits, the class names and the declared
+    ``nc``; each split is then scanned through the label codec and the shared
+    checks run over the counts: class coverage per split, imbalance and
+    dominance between classes, similar box sizes, degenerate or malformed
+    boxes, label files the pinned loader would not read, polygons, and the
+    size of the validation split. An unreadable or missing ``data.yaml`` does
+    not raise: it becomes a single error finding and the audit is returned,
+    with ``ok`` already ``False``.
+    """
     return _Auditor(Path(yaml_path)).run()
 
 
