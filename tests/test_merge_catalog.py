@@ -153,7 +153,12 @@ def test_install_registers_both_drivers_and_a_post_merge_hook(tmp_path: Path) ->
 
     hook = repo / ".git" / "hooks" / "post-merge"
     assert hook.is_file() and hook.stat().st_mode & 0o111
-    assert "extract" in hook.read_text(encoding="utf-8")
+    text = hook.read_text(encoding="utf-8")
+    assert "extract" in text
+    # The hook must run in the tree that was merged. Baking in the install-time
+    # path made a merge in a worktree regenerate the original checkout instead.
+    assert 'cd "$(git rev-parse --show-toplevel)"' in text
+    assert str(repo / "tools") not in text
 
     # Running it again is harmless and leaves the same hook in place.
     assert cli.install_merge_driver(repo) == 0
