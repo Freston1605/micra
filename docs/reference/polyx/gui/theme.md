@@ -58,8 +58,9 @@ Returns the polymer-class colour of ``name`` as a `QColor`.
 The table is domain data from ``polyx.core.annotate`` and not a theme token, so
 PET, PP and LDPE keep the same colour in every theme and two captures of the
 same analysis stay on one scale. An unknown name resolves to the fallback
-colour: a stale class label in a saved file paints grey instead of raising
-while a box is being drawn.
+colour, ``FALLBACK_COLOR_HEX`` — a light blue, not a neutral grey — so a
+stale class label in a saved file still paints instead of raising while a
+box is being drawn.
 
 ### `class_qcolor_at`
 

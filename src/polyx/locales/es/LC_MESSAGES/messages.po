@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:28-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1094,7 +1094,7 @@ msgstr "Abrir  →"
 msgid "Opening…"
 msgstr "Abriendo…"
 
-#: src/polyx/gui/launcher.py:397 src/polyx/gui/preferencias.py:144 src/polyx/gui/preferencias.py:168
+#: src/polyx/gui/launcher.py:397 src/polyx/gui/preferencias.py:147 src/polyx/gui/preferencias.py:171
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -1252,37 +1252,37 @@ msgstr "MICRA · Etiquetador"
 msgid "MICRA · Viewer"
 msgstr "MICRA · Visor"
 
-#: src/polyx/gui/preferencias.py:220
+#: src/polyx/gui/preferencias.py:223
 msgid "Animate the microscope panel"
 msgstr "Animar el panel del microscopio"
 
-#: src/polyx/gui/preferencias.py:239
+#: src/polyx/gui/preferencias.py:242
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/polyx/gui/preferencias.py:179
+#: src/polyx/gui/preferencias.py:182
 msgid "Theme"
 msgstr "Tema"
 
-#: src/polyx/gui/preferencias.py:181
+#: src/polyx/gui/preferencias.py:184
 msgid "Applied here straight away. Modules already open keep theirs."
 msgstr "Se aplica al instante aquí. Los módulos ya abiertos conservan el suyo."
 
-#: src/polyx/gui/preferencias.py:194
+#: src/polyx/gui/preferencias.py:197
 msgid "Language"
 msgstr "Idioma"
 
-#: src/polyx/gui/preferencias.py:197
+#: src/polyx/gui/preferencias.py:200
 msgid "Applies to every open window straight away. Your loaded images, models and current run are kept."
 msgstr ""
 "Se aplica al instante a todas las ventanas abiertas. Tus imágenes y modelos cargados y la "
 "ejecución actual se conservan."
 
-#: src/polyx/gui/preferencias.py:219
+#: src/polyx/gui/preferencias.py:222
 msgid "Motion"
 msgstr "Movimiento"
 
-#: src/polyx/gui/preferencias.py:230
+#: src/polyx/gui/preferencias.py:233
 msgid ""
 "Turn it off if the motion bothers you or the machine is struggling. The panel settles on a still"
 " frame."
