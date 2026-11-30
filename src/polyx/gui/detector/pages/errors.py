@@ -28,6 +28,17 @@ from ._base import DetectorPage
 
 
 class ErrorsPage(DetectorPage):
+    """Step 7 page: the boxes of a run that went wrong, filterable by type and model.
+
+    Two combos narrow the table: the error type holds the short code (``FP``,
+    ``FN``, ``MISCLS``) as item data while showing the full name, and the model
+    combo holds the dense model index. The table lists one row per offending
+    box with its GT class, predicted class and confidence, and a double click
+    opens that image's annotated crop through ``open_in_system``. Only images
+    with ground truth contribute, because the other three categories are
+    relative to a reference.
+    """
+
     STEP_N = 7
     STEP_TITLE = lazy("Errors")
     STEP_DESCRIPTION = lazy(
@@ -134,6 +145,15 @@ class ErrorsPage(DetectorPage):
         self.refresh()
 
     def refresh(self):
+        """Rebuilds the error table from the current filter values.
+
+        Each row is taken from the match the run already computed instead of
+        re-matching the boxes here: applying a different rule (box IoU on a run
+        that matched masks, for instance) would list errors the run never
+        counted. An image whose match carries no identity cannot be listed, so
+        the page counts it separately and explains the gap above the table,
+        rather than showing an empty table for a run that did find errors.
+        """
         state = self.state
         # currentData() returns the internal code (ALL/FP/FN/MISCLS), not the text
         type_code = self.combo_type.currentData()

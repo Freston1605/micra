@@ -69,6 +69,18 @@ class _ProbeThread(QThread):
 
 
 class ParametersPage(DetectorPage):
+    """Step 4 page: the inference, matching, calibration and filter settings of a run.
+
+    Every control writes through ``_on_change`` into ``state.params`` and
+    ``state.calibration``, refreshes the tiling plan and emits
+    ``params_changed``; a manual edit also returns the profile combo to
+    ``Custom`` so a preset no longer claims to describe the values it set. The
+    profile combo writes confidence and ``imgsz`` together. The probe button
+    measures the largest ``imgsz`` the first active model can run on this device
+    and writes the answer into the spin box. The page only edits these values;
+    the runner hands them to the engine.
+    """
+
     STEP_N = 4
     STEP_TITLE = lazy("Parameters")
     STEP_DESCRIPTION = lazy(

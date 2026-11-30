@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:27-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,7 +41,7 @@ msgstr ""
 msgid "overwrite a non-empty run folder"
 msgstr ""
 
-#: src/polyx/cli/detect.py:106 src/polyx/cli/eval.py:27 src/polyx/cli/train.py:27
+#: src/polyx/cli/detect.py:106 src/polyx/cli/eval.py:34 src/polyx/cli/train.py:33
 msgid "'cpu', a CUDA index, or empty = auto-select (default: auto)"
 msgstr ""
 
@@ -89,12 +89,12 @@ msgstr ""
 msgid "run-order paper-quality HTML report (requires PySide6, [gui] extra)"
 msgstr ""
 
-#: src/polyx/cli/detect.py:320
+#: src/polyx/cli/detect.py:333
 #, python-format
 msgid "IMAGES: %(images)d  DETECTIONS: %(detections)d"
 msgstr ""
 
-#: src/polyx/cli/detect.py:323
+#: src/polyx/cli/detect.py:336
 #, python-format
 msgid "OUTPUT: %(run_dir)s"
 msgstr ""
@@ -114,93 +114,93 @@ msgstr ""
 msgid "invalid tiling mode: %(value)s (choose auto, always or never)"
 msgstr ""
 
-#: src/polyx/cli/detect.py:295
+#: src/polyx/cli/detect.py:308
 msgid "Use --force to overwrite the canonical files."
 msgstr ""
 
-#: src/polyx/cli/detect.py:297
+#: src/polyx/cli/detect.py:310
 msgid "Choose a folder path for --out."
 msgstr ""
 
-#: src/polyx/cli/detect.py:310
+#: src/polyx/cli/detect.py:323
 #, python-format
 msgid "ABORTED: %(run_dir)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:325
+#: src/polyx/cli/detect.py:338
 #, python-format
 msgid "SKIPPED: %(count)d"
 msgstr ""
 
-#: src/polyx/cli/detect.py:338 src/polyx/cli/detect.py:342
+#: src/polyx/cli/detect.py:351 src/polyx/cli/detect.py:355
 #, python-format
 msgid "COMPACT REPORT: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:282 src/polyx/cli/detect.py:302 src/polyx/cli/detect.py:306
-#: src/polyx/cli/download_models.py:129 src/polyx/cli/eval.py:49 src/polyx/cli/report.py:68
-#: src/polyx/cli/report.py:78 src/polyx/cli/train.py:61
+#: src/polyx/cli/detect.py:295 src/polyx/cli/detect.py:315 src/polyx/cli/detect.py:319
+#: src/polyx/cli/download_models.py:137 src/polyx/cli/eval.py:56 src/polyx/cli/report.py:76
+#: src/polyx/cli/report.py:86 src/polyx/cli/train.py:67
 #, python-format
 msgid "ERROR: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:288
+#: src/polyx/cli/detect.py:301
 #, python-format
 msgid "ERROR loading model: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:299
+#: src/polyx/cli/detect.py:312
 #, python-format
 msgid "ERROR: %(error)s. %(hint)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:303
+#: src/polyx/cli/detect.py:316
 #, python-format
 msgid "PARTIAL RUN: %(run_dir)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:340 src/polyx/cli/report.py:70
+#: src/polyx/cli/detect.py:353 src/polyx/cli/report.py:78
 #, python-format
 msgid "FULL REPORT: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/detect.py:336
+#: src/polyx/cli/detect.py:349
 #, python-format
 msgid "Full report unavailable (%(error)s); writing compact report."
 msgstr ""
 
-#: src/polyx/cli/download_models.py:83
+#: src/polyx/cli/download_models.py:91
 msgid "Download MICRA model weights"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:84
+#: src/polyx/cli/download_models.py:92
 msgid "output filename"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:85
+#: src/polyx/cli/download_models.py:93
 msgid "download URL from the release or Zenodo"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:89
+#: src/polyx/cli/download_models.py:97
 msgid "expected SHA-256, as published with the release"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:91
+#: src/polyx/cli/download_models.py:99
 msgid "overwrite existing"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:99
+#: src/polyx/cli/download_models.py:107
 msgid ""
 "ERROR: --sha256 is required: model weights execute code when loaded, so only a download that "
 "matches the digest published with the release is accepted."
 msgstr ""
 
-#: src/polyx/cli/download_models.py:125
+#: src/polyx/cli/download_models.py:133
 #, python-format
 msgid "Downloading %(url)s -> %(path)s"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:131
+#: src/polyx/cli/download_models.py:139
 #, python-format
 msgid "Saved: %(path)s"
 msgstr ""
@@ -219,14 +219,14 @@ msgid ""
 "Downloaded %(done)6.1f MB"
 msgstr ""
 
-#: src/polyx/cli/download_models.py:107
+#: src/polyx/cli/download_models.py:115
 #, python-format
 msgid ""
 "ERROR: --url is required: no weights are published yet, so pass the release or Zenodo URL that "
 "carries the file. Releases will appear at %(releases)s."
 msgstr ""
 
-#: src/polyx/cli/download_models.py:122
+#: src/polyx/cli/download_models.py:130
 #, python-format
 msgid "Already present: %(path)s"
 msgstr ""
@@ -241,41 +241,41 @@ msgstr ""
 msgid "Download failed: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/eval.py:54 src/polyx/gui/trainer/pages/evaluate.py:120
+#: src/polyx/cli/eval.py:61 src/polyx/gui/trainer/pages/evaluate.py:120
 msgid "Ultralytics validation"
 msgstr ""
 
-#: src/polyx/cli/eval.py:18
+#: src/polyx/cli/eval.py:25
 msgid "Evaluate a MICRA YOLO model (headless)"
 msgstr ""
 
-#: src/polyx/cli/eval.py:53 src/polyx/cli/report.py:80
+#: src/polyx/cli/eval.py:60 src/polyx/cli/report.py:88
 #, python-format
 msgid "WROTE: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/eval.py:56 src/polyx/gui/trainer/pages/evaluate.py:123
+#: src/polyx/cli/eval.py:63 src/polyx/gui/trainer/pages/evaluate.py:123
 msgid "Box mAP50"
 msgstr ""
 
-#: src/polyx/cli/eval.py:57 src/polyx/gui/trainer/pages/evaluate.py:124
+#: src/polyx/cli/eval.py:64 src/polyx/gui/trainer/pages/evaluate.py:124
 msgid "Box mAP50–95"
 msgstr ""
 
-#: src/polyx/cli/eval.py:58 src/polyx/gui/trainer/pages/evaluate.py:127
+#: src/polyx/cli/eval.py:65 src/polyx/gui/trainer/pages/evaluate.py:127
 msgid "Mask mAP50"
 msgstr ""
 
-#: src/polyx/cli/eval.py:59 src/polyx/gui/trainer/pages/evaluate.py:128
+#: src/polyx/cli/eval.py:66 src/polyx/gui/trainer/pages/evaluate.py:128
 msgid "Mask mAP50–95"
 msgstr ""
 
-#: src/polyx/cli/eval.py:63
+#: src/polyx/cli/eval.py:70
 #, python-format
 msgid "%(metric)s: %(value)s"
 msgstr ""
 
-#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:178
+#: src/polyx/cli/eval.py:73 src/polyx/pipeline/artifacts.py:178
 msgid "Unavailable"
 msgstr ""
 
@@ -287,21 +287,21 @@ msgstr ""
 msgid "Usage:"
 msgstr ""
 
-#: src/polyx/cli/main.py:69
+#: src/polyx/cli/main.py:79
 msgid "Commands:"
 msgstr ""
 
-#: src/polyx/cli/main.py:74
+#: src/polyx/cli/main.py:84
 #, python-format
 msgid "Run '%(program)s <command> --help' for command-specific options."
 msgstr ""
 
-#: src/polyx/cli/main.py:93
+#: src/polyx/cli/main.py:103
 #, python-format
 msgid "Unknown command: %(command)s"
 msgstr ""
 
-#: src/polyx/cli/main.py:95
+#: src/polyx/cli/main.py:105
 #, python-format
 msgid "Run '%(program)s --help' for the list of commands."
 msgstr ""
@@ -351,16 +351,16 @@ msgstr ""
 msgid "Cannot open the run: %(error)s"
 msgstr ""
 
-#: src/polyx/cli/train.py:18
+#: src/polyx/cli/train.py:24
 msgid "Train a MICRA YOLO model (headless)"
 msgstr ""
 
-#: src/polyx/cli/train.py:63
+#: src/polyx/cli/train.py:69
 #, python-format
 msgid "BEST: %(path)s"
 msgstr ""
 
-#: src/polyx/cli/train.py:54
+#: src/polyx/cli/train.py:60
 #, python-format
 msgid "epoch %(epoch)s: %(metrics)s"
 msgstr ""
@@ -465,8 +465,8 @@ msgstr ""
 msgid "Models:"
 msgstr ""
 
-#: src/polyx/core/report_simple.py:102 src/polyx/gui/detector/pages/compare.py:41
-#: src/polyx/gui/detector/pages/results.py:77 src/polyx/gui/report/figures.py:221
+#: src/polyx/core/report_simple.py:102 src/polyx/gui/detector/pages/compare.py:51
+#: src/polyx/gui/detector/pages/results.py:89 src/polyx/gui/report/figures.py:221
 #: src/polyx/gui/report/sections.py:340
 msgid "Detections"
 msgstr ""
@@ -576,8 +576,8 @@ msgid ""
 "both have the basename %(name)s; give each image a unique name for index calibration"
 msgstr ""
 
-#: src/polyx/core/detection_run/identity.py:124 src/polyx/gui/detector/pages/execute.py:213
-#: src/polyx/gui/detector/pages/execute.py:214 src/polyx/gui/detector/pages/execute.py:215
+#: src/polyx/core/detection_run/identity.py:124 src/polyx/gui/detector/pages/execute.py:226
+#: src/polyx/gui/detector/pages/execute.py:227 src/polyx/gui/detector/pages/execute.py:228
 #: src/polyx/gui/detector/pages/models.py:48
 #, python-format
 msgid "Model %(n)s"
@@ -1075,7 +1075,7 @@ msgstr ""
 msgid "MODULES"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:164 src/polyx/gui/labeler/window.py:332
+#: src/polyx/gui/detector/window.py:174 src/polyx/gui/labeler/window.py:332
 #: src/polyx/gui/labeler/window.py:359 src/polyx/gui/labeler/window.py:671
 #: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:172
 #: src/polyx/gui/viewer/window.py:620
@@ -1244,12 +1244,12 @@ msgstr ""
 msgid "Detection review — MICRA"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:503 src/polyx/gui/detector/review_dialog.py:76
+#: src/polyx/gui/detector/pages/gt_manual.py:619 src/polyx/gui/detector/review_dialog.py:76
 msgid "Fit (F)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:40 src/polyx/gui/detector/pages/gt_manual.py:518
-#: src/polyx/gui/detector/pages/images.py:31 src/polyx/gui/detector/pages/results.py:76
+#: src/polyx/gui/detector/pages/compare.py:50 src/polyx/gui/detector/pages/gt_manual.py:634
+#: src/polyx/gui/detector/pages/images.py:42 src/polyx/gui/detector/pages/results.py:88
 #: src/polyx/gui/detector/review_dialog.py:96 src/polyx/gui/detector/window.py:29
 #: src/polyx/gui/report/sections.py:339
 msgid "Images"
@@ -1259,11 +1259,11 @@ msgstr ""
 msgid "Click and drag to draw · wheel: zoom · Space+drag: pan · Del: delete box."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:558 src/polyx/gui/detector/review_dialog.py:124
+#: src/polyx/gui/detector/pages/gt_manual.py:674 src/polyx/gui/detector/review_dialog.py:124
 msgid "←  Previous"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:561 src/polyx/gui/detector/review_dialog.py:127
+#: src/polyx/gui/detector/pages/gt_manual.py:677 src/polyx/gui/detector/review_dialog.py:127
 msgid "Next  →"
 msgstr ""
 
@@ -1305,7 +1305,7 @@ msgstr ""
 msgid "unreviewed"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:54 src/polyx/gui/detector/review_dialog.py:64
+#: src/polyx/gui/detector/pages/errors.py:65 src/polyx/gui/detector/review_dialog.py:64
 msgid "Model:"
 msgstr ""
 
@@ -1323,7 +1323,7 @@ msgstr ""
 msgid "·  %(verdict)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:626 src/polyx/gui/detector/review_dialog.py:299
+#: src/polyx/gui/detector/pages/results.py:648 src/polyx/gui/detector/review_dialog.py:299
 #: src/polyx/gui/viewer/window.py:974 src/polyx/gui/viewer/window.py:1034
 msgid "Error"
 msgstr ""
@@ -1372,43 +1372,43 @@ msgstr ""
 msgid "✗ Bad"
 msgstr ""
 
-#: src/polyx/gui/detector/runner.py:188
+#: src/polyx/gui/detector/runner.py:210
 msgid "No models loaded."
 msgstr ""
 
-#: src/polyx/gui/detector/runner.py:191
+#: src/polyx/gui/detector/runner.py:213
 msgid "No images selected."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:158 src/polyx/gui/detector/window.py:28
+#: src/polyx/gui/detector/pages/models.py:171 src/polyx/gui/detector/window.py:28
 msgid "Models"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:476 src/polyx/gui/detector/pages/gt_manual.py:754
-#: src/polyx/gui/detector/pages/gt_manual.py:766 src/polyx/gui/detector/window.py:30
+#: src/polyx/gui/detector/pages/gt_manual.py:592 src/polyx/gui/detector/pages/gt_manual.py:870
+#: src/polyx/gui/detector/pages/gt_manual.py:882 src/polyx/gui/detector/window.py:30
 msgid "Manual GT"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:73 src/polyx/gui/detector/window.py:31
+#: src/polyx/gui/detector/pages/parameters.py:85 src/polyx/gui/detector/window.py:31
 #: src/polyx/gui/trainer/window.py:29
 msgid "Parameters"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:77 src/polyx/gui/detector/window.py:32
+#: src/polyx/gui/detector/pages/execute.py:90 src/polyx/gui/detector/window.py:32
 #: src/polyx/gui/trainer/pages/compare.py:85
 msgid "Run"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:57 src/polyx/gui/detector/window.py:33
+#: src/polyx/gui/detector/pages/results.py:69 src/polyx/gui/detector/window.py:33
 #: src/polyx/gui/viewer/window.py:511
 msgid "Results"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:32 src/polyx/gui/detector/window.py:34
+#: src/polyx/gui/detector/pages/errors.py:43 src/polyx/gui/detector/window.py:34
 msgid "Errors"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:26 src/polyx/gui/detector/window.py:35
+#: src/polyx/gui/detector/pages/compare.py:36 src/polyx/gui/detector/window.py:35
 #: src/polyx/gui/trainer/window.py:33
 msgid "Compare"
 msgstr ""
@@ -1417,120 +1417,120 @@ msgstr ""
 msgid "Report"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:171
+#: src/polyx/gui/detector/window.py:181
 msgid ""
 "Original design by Cristofher Ferrada\n"
 "Maintained by Franco Ignacio Valdés Navarro\n"
 "Laboratorio de Química Ambiental · PUCV"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:144
+#: src/polyx/gui/detector/window.py:154
 msgid "Detector v2"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:96
+#: src/polyx/gui/detector/window.py:106
 msgid "● Running…"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:97 src/polyx/gui/trainer/window.py:104
+#: src/polyx/gui/detector/window.py:107 src/polyx/gui/trainer/window.py:104
 msgid "● Finished"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:98 src/polyx/gui/trainer/window.py:108
+#: src/polyx/gui/detector/window.py:108 src/polyx/gui/trainer/window.py:108
 msgid "● Stopped"
 msgstr ""
 
-#: src/polyx/gui/detector/window.py:99 src/polyx/gui/trainer/window.py:112
+#: src/polyx/gui/detector/window.py:109 src/polyx/gui/trainer/window.py:112
 msgid "● Error"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:27
+#: src/polyx/gui/detector/pages/compare.py:37
 msgid ""
 "If you loaded more than one model, here is a summary table with every metric side by side and "
 "how many detections each one made per image."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:34 src/polyx/gui/report/registry.py:28
+#: src/polyx/gui/detector/pages/compare.py:44 src/polyx/gui/report/registry.py:28
 msgid "Per-model summary"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:57
+#: src/polyx/gui/detector/pages/compare.py:67
 msgid "Detections per image"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:112 src/polyx/gui/detector/pages/errors.py:79
-#: src/polyx/gui/detector/pages/images.py:93 src/polyx/gui/detector/pages/results.py:171
+#: src/polyx/gui/detector/pages/compare.py:131 src/polyx/gui/detector/pages/errors.py:90
+#: src/polyx/gui/detector/pages/images.py:104 src/polyx/gui/detector/pages/results.py:183
 #: src/polyx/gui/viewer/window.py:270 src/polyx/gui/viewer/window.py:278
 msgid "Image"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:39 src/polyx/gui/detector/pages/errors.py:78
-#: src/polyx/gui/detector/pages/results.py:170 src/polyx/gui/trainer/window.py:27
+#: src/polyx/gui/detector/pages/compare.py:49 src/polyx/gui/detector/pages/errors.py:89
+#: src/polyx/gui/detector/pages/results.py:182 src/polyx/gui/trainer/window.py:27
 #: src/polyx/gui/viewer/window.py:344
 msgid "Model"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:42 src/polyx/gui/detector/pages/results.py:177
+#: src/polyx/gui/detector/pages/compare.py:52 src/polyx/gui/detector/pages/results.py:189
 #: src/polyx/gui/report/sections.py:341
 msgid "Mean conf."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/compare.py:46 src/polyx/gui/detector/pages/results.py:83
+#: src/polyx/gui/detector/pages/compare.py:56 src/polyx/gui/detector/pages/results.py:95
 #, python-format
 msgid "F1 (%(criterion)s)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:33
+#: src/polyx/gui/detector/pages/errors.py:44
 msgid ""
 "List of problematic boxes (only with Ground Truth). False Positives: detection with no nearby "
 "GT. False Negatives: GT not detected. Misclassified: located correctly, wrong class."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:41
+#: src/polyx/gui/detector/pages/errors.py:52
 msgid "Filters"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:47 src/polyx/gui/detector/pages/errors.py:56
-#: src/polyx/gui/detector/pages/errors.py:129
+#: src/polyx/gui/detector/pages/errors.py:58 src/polyx/gui/detector/pages/errors.py:67
+#: src/polyx/gui/detector/pages/errors.py:140
 msgid "All"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:61
+#: src/polyx/gui/detector/pages/errors.py:72
 msgid "0 errors"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:68
+#: src/polyx/gui/detector/pages/errors.py:79
 msgid "Boxes with errors"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:44
+#: src/polyx/gui/detector/pages/errors.py:55
 msgid "Type:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:80 src/polyx/gui/viewer/window.py:546
+#: src/polyx/gui/detector/pages/errors.py:91 src/polyx/gui/viewer/window.py:546
 msgid "Type"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:81
+#: src/polyx/gui/detector/pages/errors.py:92
 msgid "GT class"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:82
+#: src/polyx/gui/detector/pages/errors.py:93
 msgid "Pred class"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:83
+#: src/polyx/gui/detector/pages/errors.py:94
 msgid "Conf"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:193
+#: src/polyx/gui/detector/pages/errors.py:213
 #, python-format
 msgid "%(count)d error"
 msgid_plural "%(count)d errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/errors.py:196
+#: src/polyx/gui/detector/pages/errors.py:216
 #, python-format
 msgid ""
 "%(count)d image has ground truth and error counts, but the folder does not record which box was "
@@ -1541,7 +1541,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/execute.py:78
+#: src/polyx/gui/detector/pages/execute.py:91
 msgid ""
 "Starts inference. You will see live progress, previews of annotated images, and you can cancel "
 "at any time."
@@ -1551,113 +1551,113 @@ msgstr ""
 msgid "(waiting for image)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:141 src/polyx/gui/trainer/pages/train.py:173
+#: src/polyx/gui/detector/pages/execute.py:154 src/polyx/gui/trainer/pages/train.py:173
 msgid "Control"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:153
+#: src/polyx/gui/detector/pages/execute.py:166
 msgid "Start detection"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:163 src/polyx/gui/trainer/pages/train.py:186
+#: src/polyx/gui/detector/pages/execute.py:176 src/polyx/gui/trainer/pages/train.py:186
 msgid "Stop"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:173
+#: src/polyx/gui/detector/pages/execute.py:186
 msgid "Review full screen"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:184 src/polyx/gui/trainer/pages/train.py:196
+#: src/polyx/gui/detector/pages/execute.py:197 src/polyx/gui/trainer/pages/train.py:196
 msgid "Open results folder"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:193
+#: src/polyx/gui/detector/pages/execute.py:206
 msgid "Progress"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:199
+#: src/polyx/gui/detector/pages/execute.py:212
 msgid "No run yet."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:205
+#: src/polyx/gui/detector/pages/execute.py:218
 msgid "Live preview"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:206
+#: src/polyx/gui/detector/pages/execute.py:219
 msgid "Last image processed by each model:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:263
+#: src/polyx/gui/detector/pages/execute.py:276
 msgid "Stopping…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:307
+#: src/polyx/gui/detector/pages/execute.py:320
 msgid "Ready. Press “Review full screen” to inspect and correct."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:317
+#: src/polyx/gui/detector/pages/execute.py:330
 msgid "Stopped by the user."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:325
+#: src/polyx/gui/detector/pages/execute.py:338
 msgid "The run failed"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:230
+#: src/polyx/gui/detector/pages/execute.py:243
 msgid "Missing models"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:231
+#: src/polyx/gui/detector/pages/execute.py:244
 msgid "Load at least one .pt model in the Models tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:235 src/polyx/gui/detector/pages/parameters.py:467
+#: src/polyx/gui/detector/pages/execute.py:248 src/polyx/gui/detector/pages/parameters.py:479
 #: src/polyx/gui/labeler/window.py:143
 msgid "No images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:235
+#: src/polyx/gui/detector/pages/execute.py:248
 msgid "Select images in the Images tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:270 src/polyx/gui/detector/pages/execute.py:274
-#: src/polyx/gui/detector/pages/report.py:395 src/polyx/gui/trainer/pages/train.py:426
+#: src/polyx/gui/detector/pages/execute.py:283 src/polyx/gui/detector/pages/execute.py:287
+#: src/polyx/gui/detector/pages/report.py:408 src/polyx/gui/trainer/pages/train.py:426
 msgid "No results"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:270
+#: src/polyx/gui/detector/pages/execute.py:283
 msgid "No run has been executed yet."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:274
+#: src/polyx/gui/detector/pages/execute.py:287
 msgid "Run a detection first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:288
+#: src/polyx/gui/detector/pages/execute.py:301
 #, python-format
 msgid "Processing %(name)s  (%(done)d/%(total)d)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:324
+#: src/polyx/gui/detector/pages/execute.py:337
 #, python-format
 msgid "Error: %(message)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:104
+#: src/polyx/gui/detector/pages/execute.py:117
 #, python-format
 msgid ""
 "Tiling disabled: each photo enters whole at imgsz %(imgsz)s. In large photos, small particles "
 "may vanish when rescaled."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:123
+#: src/polyx/gui/detector/pages/execute.py:136
 #, python-format
 msgid ""
 "The photos (%(width)s×%(height)s px) do not reach the %(threshold)s px threshold: they are "
 "analysed in one piece."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:130
+#: src/polyx/gui/detector/pages/execute.py:143
 #, python-format
 msgid ""
 "⚠ Large photos: they will be analysed as %(plan)s. It will take about %(count)d× "
@@ -1665,143 +1665,143 @@ msgid ""
 "complete photo."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:477
+#: src/polyx/gui/detector/pages/gt_manual.py:593
 msgid ""
 "Full Ground Truth annotator. Left click to draw, click a box to select it, drag the handles to "
 "resize, Space or middle button to pan, wheel to zoom. Keys 1..9: active class · Del: delete · "
 "Ctrl+Z/Y: undo/redo · ←/→: previous/next image (autosaves)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:485
+#: src/polyx/gui/detector/pages/gt_manual.py:601
 msgid "Annotation"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:490
+#: src/polyx/gui/detector/pages/gt_manual.py:606
 msgid "(no image selected)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:538
+#: src/polyx/gui/detector/pages/gt_manual.py:654
 msgid "Ready. Click and drag to draw."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:548
+#: src/polyx/gui/detector/pages/gt_manual.py:664
 msgid "Save ground truth (.txt YOLO)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:565
+#: src/polyx/gui/detector/pages/gt_manual.py:681
 msgid "Undo"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:569
+#: src/polyx/gui/detector/pages/gt_manual.py:685
 msgid "Redo"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:574
+#: src/polyx/gui/detector/pages/gt_manual.py:690
 msgid "Delete selection"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:578 src/polyx/gui/detector/pages/gt_manual.py:712
+#: src/polyx/gui/detector/pages/gt_manual.py:694 src/polyx/gui/detector/pages/gt_manual.py:828
 msgid "Clear all"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:583
+#: src/polyx/gui/detector/pages/gt_manual.py:699
 msgid "0 boxes"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:704
+#: src/polyx/gui/detector/pages/gt_manual.py:820
 #, python-format
 msgid "Delete the %(count)d box on this image?"
 msgid_plural "Delete the %(count)d boxes on this image?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:709
+#: src/polyx/gui/detector/pages/gt_manual.py:825
 msgid "(You can undo with Ctrl+Z)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:780
+#: src/polyx/gui/detector/pages/gt_manual.py:896
 msgid "   ⚠ Run the detection again: the report uses the ground truth read during the last run."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:178
+#: src/polyx/gui/detector/pages/gt_manual.py:200
 msgid "Could not open the image."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:496
+#: src/polyx/gui/detector/pages/gt_manual.py:612
 msgid "Class:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:698 src/polyx/gui/labeler/window.py:647
+#: src/polyx/gui/detector/pages/gt_manual.py:814 src/polyx/gui/labeler/window.py:647
 #, python-format
 msgid "%(count)d box"
 msgid_plural "%(count)d boxes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:754
+#: src/polyx/gui/detector/pages/gt_manual.py:870
 msgid "Select an image first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:767
+#: src/polyx/gui/detector/pages/gt_manual.py:883
 msgid ""
 "No boxes have been drawn. Save this image as reviewed with zero particles? Any previous "
 "annotation will be overwritten."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:784
+#: src/polyx/gui/detector/pages/gt_manual.py:900
 #, python-format
 msgid "✓ Saved to: %(path)s%(warning)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:723
+#: src/polyx/gui/detector/pages/gt_manual.py:839
 #, python-format
 msgid "Could not read the size of %(name)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:746
+#: src/polyx/gui/detector/pages/gt_manual.py:862
 msgid "Autosaved."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:417
+#: src/polyx/gui/detector/pages/gt_manual.py:513
 #, python-format
 msgid "Drawing: %(width).0f×%(height).0f px"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:749 src/polyx/gui/viewer/window.py:1509
+#: src/polyx/gui/detector/pages/gt_manual.py:865 src/polyx/gui/viewer/window.py:1509
 msgid "Error while saving"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:32
+#: src/polyx/gui/detector/pages/images.py:43
 msgid ""
 "Select individual images or a folder. If you have ground truth labels in YOLO format (.txt) in a"
 " sibling 'labels/' folder that mirrors 'images/', they are loaded and enable error analysis."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:41 src/polyx/pipeline/coco_import.py:356
+#: src/polyx/gui/detector/pages/images.py:52 src/polyx/pipeline/coco_import.py:356
 msgid "Source"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:44
+#: src/polyx/gui/detector/pages/images.py:55
 msgid "Select images…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:47
+#: src/polyx/gui/detector/pages/images.py:58
 msgid "Select folder…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:50
+#: src/polyx/gui/detector/pages/images.py:61
 msgid "✕  Clear"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:61
+#: src/polyx/gui/detector/pages/images.py:72
 msgid "Ground-truth folder (optional):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:65
+#: src/polyx/gui/detector/pages/images.py:76
 msgid "Path to the folder with YOLO .txt files (otherwise it looks next to the image)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:77
+#: src/polyx/gui/detector/pages/images.py:88
 msgid ""
 "If left empty, .txt files are looked up in a sibling /labels/ folder that mirrors /images/ (for "
 "example, images/train and labels/train), and next to each image. An image that has ground truth "
@@ -1809,43 +1809,43 @@ msgid ""
 "otherwise only the model's detections are reported."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:87
+#: src/polyx/gui/detector/pages/images.py:98
 msgid "Loaded images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:88
+#: src/polyx/gui/detector/pages/images.py:99
 msgid "0 images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:106 src/polyx/gui/viewer/window.py:662
+#: src/polyx/gui/detector/pages/images.py:117 src/polyx/gui/viewer/window.py:662
 #, python-format
 msgid "Images (%(patterns)s)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:109
+#: src/polyx/gui/detector/pages/images.py:120
 msgid "Select images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:115
+#: src/polyx/gui/detector/pages/images.py:126
 msgid "Select a folder with images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:130
+#: src/polyx/gui/detector/pages/images.py:141
 msgid "Select the GT folder"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:93 src/polyx/gui/viewer/window.py:281
+#: src/polyx/gui/detector/pages/images.py:104 src/polyx/gui/viewer/window.py:281
 msgid "Folder"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:172 src/polyx/gui/labeler/window.py:559
+#: src/polyx/gui/detector/pages/images.py:198 src/polyx/gui/labeler/window.py:559
 #, python-format
 msgid "%(count)d image"
 msgid_plural "%(count)d images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/models.py:159
+#: src/polyx/gui/detector/pages/models.py:172
 msgid ""
 "Load up to 3 trained .pt models for microplastics detection. If you load more than one, they are"
 " compared automatically in the final report."
@@ -1871,44 +1871,44 @@ msgstr ""
 msgid "PyTorch weights (*.pt);;All files (*.*)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:174
+#: src/polyx/gui/detector/pages/models.py:187
 msgid "Quick load"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:176
+#: src/polyx/gui/detector/pages/models.py:189
 msgid "If you have the model trained by the author, use it as Model 1 in one click."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:184
+#: src/polyx/gui/detector/pages/models.py:197
 msgid "Use bestdetectormedium.pt"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:254
+#: src/polyx/gui/detector/pages/models.py:267
 msgid "bestdetectormedium"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:151 src/polyx/gui/detector/pages/models.py:232
+#: src/polyx/gui/detector/pages/models.py:151 src/polyx/gui/detector/pages/models.py:245
 msgid "✓ valid file"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:204
+#: src/polyx/gui/detector/pages/models.py:217
 msgid "Not found in the project root."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:247
+#: src/polyx/gui/detector/pages/models.py:260
 msgid "Not found"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:202
+#: src/polyx/gui/detector/pages/models.py:215
 #, python-format
 msgid "Found in %(name)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:236
+#: src/polyx/gui/detector/pages/models.py:249
 msgid "✗ file not found"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/models.py:248
+#: src/polyx/gui/detector/pages/models.py:261
 #, python-format
 msgid ""
 "Could not find %(model)s.\n"
@@ -1927,64 +1927,64 @@ msgstr ""
 msgid "Maximum detection"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:74
+#: src/polyx/gui/detector/pages/parameters.py:86
 msgid ""
 "Set confidence, IoU, optical calibration and filters. The μm/px calibration is optional but "
 "recommended for scientific reports."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:82
+#: src/polyx/gui/detector/pages/parameters.py:94
 msgid "Inference"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:90 src/polyx/gui/labeler/window.py:42
+#: src/polyx/gui/detector/pages/parameters.py:102 src/polyx/gui/labeler/window.py:42
 #: src/polyx/gui/trainer/state.py:92 src/polyx/gui/trainer/state.py:264
 msgid "Custom"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:144 src/polyx/gui/detector/pages/parameters.py:489
-#: src/polyx/gui/detector/pages/parameters.py:507
+#: src/polyx/gui/detector/pages/parameters.py:156 src/polyx/gui/detector/pages/parameters.py:501
+#: src/polyx/gui/detector/pages/parameters.py:519
 msgid "Detect maximum (GPU)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:176
+#: src/polyx/gui/detector/pages/parameters.py:188
 msgid "'0' = first GPU. 'cpu' = CPU. '0,1' = GPU 0 and 1."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:177
+#: src/polyx/gui/detector/pages/parameters.py:189
 #, python-format
 msgid "%(clue)s Empty = the best device this machine has."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:184
+#: src/polyx/gui/detector/pages/parameters.py:196
 msgid "Automatic tiling (large photos)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:278
+#: src/polyx/gui/detector/pages/parameters.py:290
 msgid "Error analysis (when GT is available)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:302
+#: src/polyx/gui/detector/pages/parameters.py:314
 msgid "Optical calibration (particle size)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:326
+#: src/polyx/gui/detector/pages/parameters.py:338
 msgid "Measure the dish in every photo and use its scale (recommended)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:394
+#: src/polyx/gui/detector/pages/parameters.py:406
 msgid "Size filter (optional)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:418
+#: src/polyx/gui/detector/pages/parameters.py:430
 msgid "Polymer assignment (optional)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:478
+#: src/polyx/gui/detector/pages/parameters.py:490
 msgid "Testing…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:492
+#: src/polyx/gui/detector/pages/parameters.py:504
 #, python-format
 msgid ""
 "Safe maximum for “%(model)s”: %(size)d px.\n"
@@ -1992,60 +1992,60 @@ msgid ""
 "imgsz set to %(size)d."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:503
+#: src/polyx/gui/detector/pages/parameters.py:515
 msgid "maximum imgsz"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:508
+#: src/polyx/gui/detector/pages/parameters.py:520
 msgid "Could not measure"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:88
+#: src/polyx/gui/detector/pages/parameters.py:100
 msgid "Profile:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:98
+#: src/polyx/gui/detector/pages/parameters.py:110
 msgid ""
 "Pick a profile and you are done. «Maximum detection» is recommended for small microplastics in "
 "high-resolution microscopy photos."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:111
+#: src/polyx/gui/detector/pages/parameters.py:123
 msgid "Min. confidence (conf):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:120
+#: src/polyx/gui/detector/pages/parameters.py:132
 msgid "0.05–0.95. Higher = fewer detections (and fewer false positives)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:124
+#: src/polyx/gui/detector/pages/parameters.py:136
 msgid "IoU NMS:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:132
+#: src/polyx/gui/detector/pages/parameters.py:144
 msgid "0.30–0.70. Suppresses overlapping boxes."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:135 src/polyx/gui/trainer/pages/parameters.py:73
+#: src/polyx/gui/detector/pages/parameters.py:147 src/polyx/gui/trainer/pages/parameters.py:73
 msgid "Image size (imgsz):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:153
+#: src/polyx/gui/detector/pages/parameters.py:165
 msgid ""
 "Larger = detects smaller particles (key for microplastics), but slower and heavier on GPU "
 "memory. For high-resolution photos go up to 4096+. The button probes the maximum your GPU can "
 "take with the loaded model."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:171
+#: src/polyx/gui/detector/pages/parameters.py:183
 msgid "'mps' = the Mac's built-in GPU (Apple Silicon). 'cpu' = processor."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:173
+#: src/polyx/gui/detector/pages/parameters.py:185
 msgid "This is an Intel Mac: 'cpu' only. MPS requires Apple Silicon."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:187
+#: src/polyx/gui/detector/pages/parameters.py:199
 msgid ""
 "A full-plate photo enters the network rescaled to imgsz: at 4096 px reduced to 2080, every "
 "particle shrinks by half and disappears below the network stride. With tiling, each tile enters "
@@ -2053,104 +2053,104 @@ msgid ""
 "nothing has to be cut by hand nor the counts added up afterwards."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:196
+#: src/polyx/gui/detector/pages/parameters.py:208
 msgid "When to tile:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:203
+#: src/polyx/gui/detector/pages/parameters.py:215
 msgid "automatic"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:204
+#: src/polyx/gui/detector/pages/parameters.py:216
 msgid "always"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:205
+#: src/polyx/gui/detector/pages/parameters.py:217
 msgid "never"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:214
+#: src/polyx/gui/detector/pages/parameters.py:226
 msgid "«auto» decides on its own from the longest side of each photo."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:217
+#: src/polyx/gui/detector/pages/parameters.py:229
 msgid "Threshold (longest side, px):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:226
+#: src/polyx/gui/detector/pages/parameters.py:238
 msgid ""
 "Above this, tiling kicks in. 2000 lets the study crops (1630 px) through whole and tiles the "
 "full plates (~4096 px)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:234
+#: src/polyx/gui/detector/pages/parameters.py:246
 msgid "Tile side (px):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:243
+#: src/polyx/gui/detector/pages/parameters.py:255
 msgid ""
 "0 = automatic, min(threshold, imgsz). It should match the size of the crops the model was "
 "trained on: if the model saw particles at one scale and the tile presents them at another, "
 "recall drops."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:251
+#: src/polyx/gui/detector/pages/parameters.py:263
 msgid "Overlap between tiles:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:261
+#: src/polyx/gui/detector/pages/parameters.py:273
 msgid ""
 "0.25 = each tile overlaps a quarter of its neighbour. The overlap is what avoids losing or "
 "duplicating a particle that falls right on the seam."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:282
+#: src/polyx/gui/detector/pages/parameters.py:294
 msgid "IoU for matching True Positives:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:290
+#: src/polyx/gui/detector/pages/parameters.py:302
 msgid "COCO standard: 0.50. Stricter: 0.75."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:294
+#: src/polyx/gui/detector/pages/parameters.py:306
 msgid ""
 "True Positives: correct class + IoU ≥ threshold.  False Positives: prediction with no nearby GT."
 "  False Negatives: GT not detected.  Misclassified: high IoU but wrong class."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:306
+#: src/polyx/gui/detector/pages/parameters.py:318
 msgid "µm per pixel:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:318
+#: src/polyx/gui/detector/pages/parameters.py:330
 msgid "Fallback: used only when the dish cannot be measured. 0 = no calibration."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:336
+#: src/polyx/gui/detector/pages/parameters.py:348
 msgid "Actual dish diameter (mm):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:344
+#: src/polyx/gui/detector/pages/parameters.py:356
 msgid "Nominal outer diameter. The Petri dish used in this study is 100 mm."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:347
+#: src/polyx/gui/detector/pages/parameters.py:359
 msgid "Dish height (mm):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:355
+#: src/polyx/gui/detector/pages/parameters.py:367
 msgid "0 = no correction. A 100 mm Petri dish is usually 15 mm tall."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:358
+#: src/polyx/gui/detector/pages/parameters.py:370
 msgid "Camera-to-base distance (mm):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:366
+#: src/polyx/gui/detector/pages/parameters.py:378
 msgid "0 = no correction. Measure to the BOTTOM of the dish, not to its rim."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:372
+#: src/polyx/gui/detector/pages/parameters.py:384
 msgid ""
 "Nothing has to be marked: the dish rim is found automatically. The radius comes from fitting a "
 "circle to the rim sampled along 720 directions, with outlier rejection; the Hough transform only"
@@ -2158,7 +2158,7 @@ msgid ""
 " dish is not visible, so measure the scale by hand; old calibration index files are not read."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:379
+#: src/polyx/gui/detector/pages/parameters.py:391
 msgid ""
 "The dish rim sits closer to the camera than the base where the particles lie, so it projects "
 "larger and the resulting scale is too small: left uncorrected, ALL sizes are underestimated. "
@@ -2166,29 +2166,29 @@ msgid ""
 " 3 %. Fill in both fields above to correct it."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:386
+#: src/polyx/gui/detector/pages/parameters.py:398
 msgid ""
 "The detector computes the area and equivalent diameter (of a circle with the same area) for "
 "every detected particle. With calibration, also in μm and μm²."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:398
+#: src/polyx/gui/detector/pages/parameters.py:410
 msgid "Min size (µm):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:406
+#: src/polyx/gui/detector/pages/parameters.py:418
 msgid "Max size (µm):"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:413
+#: src/polyx/gui/detector/pages/parameters.py:425
 msgid "0 = no filter. Applies to the equivalent diameter."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:422
+#: src/polyx/gui/detector/pages/parameters.py:434
 msgid "Minimum confidence to assign:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:432
+#: src/polyx/gui/detector/pages/parameters.py:444
 msgid ""
 "0 = off. Below this value the particle is still counted, but reported as \"unassignable\" "
 "instead of being given a polymer. Nile Red responds to the polarity of its environment, not to "
@@ -2198,70 +2198,70 @@ msgid ""
 "unassigned."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:461 src/polyx/gui/labeler/window.py:259
+#: src/polyx/gui/detector/pages/parameters.py:473 src/polyx/gui/labeler/window.py:259
 #: src/polyx/gui/labeler/window.py:441 src/polyx/gui/labeler/window.py:472
 #: src/polyx/gui/viewer/window.py:350 src/polyx/gui/viewer/window.py:754
 msgid "No model"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:461
+#: src/polyx/gui/detector/pages/parameters.py:473
 msgid "Load at least one model in the Models tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:468
+#: src/polyx/gui/detector/pages/parameters.py:480
 msgid "Select images in the Images tab (one of them is used to measure)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:497
+#: src/polyx/gui/detector/pages/parameters.py:509
 #, python-format
 msgid ""
 "\n"
 "(At %(size)s px it ran out of memory.)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:499
+#: src/polyx/gui/detector/pages/parameters.py:511
 #, python-format
 msgid ""
 "On CPU there is no GPU memory ceiling. imgsz set to %(size)d but it will be slow. With a GPU the"
 " detector is much faster."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:548
+#: src/polyx/gui/detector/pages/parameters.py:560
 msgid "Select images to see what would be tiled."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:552
+#: src/polyx/gui/detector/pages/parameters.py:564
 msgid "Could not read the size of the first image."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:583
+#: src/polyx/gui/detector/pages/parameters.py:595
 #, python-format
 msgid ""
 "First image: %(plan)s. Each tile enters at imgsz %(imgsz)d (%(scale).2f× its native resolution);"
 " about %(tiles)d× slower than a single pass."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:481
+#: src/polyx/gui/detector/pages/parameters.py:493
 #, python-format
 msgid "⏳ Testing %(size)d px…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:566
+#: src/polyx/gui/detector/pages/parameters.py:578
 #, python-format
 msgid "First image %(width)d×%(height)d px → single pass at imgsz %(imgsz)d (tiling off)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:574
+#: src/polyx/gui/detector/pages/parameters.py:586
 #, python-format
 msgid "First image %(width)d×%(height)d px → single pass: below the %(threshold)d px threshold."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:35 src/polyx/gui/report/registry.py:99
+#: src/polyx/gui/detector/pages/report.py:48 src/polyx/gui/report/registry.py:99
 #: src/polyx/gui/report/registry.py:104
 msgid "Detection report"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:36
+#: src/polyx/gui/detector/pages/report.py:49
 msgid ""
 "Generates a self-contained HTML report (every image embedded as base64, so nothing breaks when "
 "you send it to someone else) with methods, metrics, charts, a comparison gallery, per-sample "
@@ -2269,11 +2269,11 @@ msgid ""
 "separately with its labels drawn on."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:44
+#: src/polyx/gui/detector/pages/report.py:57
 msgid "Generate report"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:46
+#: src/polyx/gui/detector/pages/report.py:59
 msgid ""
 "After running at least one detection, press <b>Generate HTML report</b> "
 "(<code>informe_deteccion.html</code> is written inside the run folder and opened in your "
@@ -2281,23 +2281,23 @@ msgid ""
 " the file is self-contained."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:62 src/polyx/gui/trainer/pages/summary.py:235
+#: src/polyx/gui/detector/pages/report.py:75 src/polyx/gui/trainer/pages/summary.py:235
 msgid "Generate HTML report"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:72
+#: src/polyx/gui/detector/pages/report.py:85
 msgid "Export to PDF"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:79
+#: src/polyx/gui/detector/pages/report.py:92
 msgid "Generates the report and saves it as a PDF ready to send."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:96
+#: src/polyx/gui/detector/pages/report.py:109
 msgid "Report contents"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:98
+#: src/polyx/gui/detector/pages/report.py:111
 msgid ""
 "<ol><li><b>Summary</b> with detections, mean confidence and mean size.</li><li><b>Methods</b> — "
 "model, parameters, calibration and device.</li><li><b>Scale calibration</b> — where the µm/px of"
@@ -2317,11 +2317,11 @@ msgid ""
 "above.</p>"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:116
+#: src/polyx/gui/detector/pages/report.py:129
 msgid "Save the photos with their labels"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:119
+#: src/polyx/gui/detector/pages/report.py:132
 msgid ""
 "Saves every analysed photo with its boxes drawn on, at its original resolution. You pick a "
 "folder and a subfolder is created inside it for each option you tick (<code>manual_count</code>,"
@@ -2329,156 +2329,156 @@ msgid ""
 "honours the <b>scope</b> chosen above: if you ticked specific photos, only those are saved."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:127
+#: src/polyx/gui/detector/pages/report.py:140
 msgid "Manual labels (ground truth)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:128
+#: src/polyx/gui/detector/pages/report.py:141
 msgid "Model detections"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:129
+#: src/polyx/gui/detector/pages/report.py:142
 msgid "Both overlaid on the same photo"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:137
+#: src/polyx/gui/detector/pages/report.py:150
 msgid "Save labelled photos"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:236
+#: src/polyx/gui/detector/pages/report.py:249
 msgid "Folder to save the labelled photos in"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:283
+#: src/polyx/gui/detector/pages/report.py:296
 msgid "Report scope"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:286
+#: src/polyx/gui/detector/pages/report.py:299
 msgid ""
 "You can generate the report for the <b>whole job</b>, for <b>only the photos you choose</b>, or "
 "both at once. Figures, charts and the confusion matrix are recomputed over your choice, so the "
 "report always describes exactly the photos it shows."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:294
+#: src/polyx/gui/detector/pages/report.py:307
 msgid "Whole job (every analysed photo)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:295
+#: src/polyx/gui/detector/pages/report.py:308
 msgid "Only the photos I tick below"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:296
+#: src/polyx/gui/detector/pages/report.py:309
 msgid "Both: one complete report and one with the ticked photos"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:306
+#: src/polyx/gui/detector/pages/report.py:319
 msgid "Tick all"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:307
+#: src/polyx/gui/detector/pages/report.py:320
 msgid "Untick all"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:389
+#: src/polyx/gui/detector/pages/report.py:402
 msgid "Detection is still running; wait for it to finish before generating the report."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:391
+#: src/polyx/gui/detector/pages/report.py:404
 msgid ""
 "You have not run any detection yet.\n"
 "Go to the Run tab and start the analysis first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:406
+#: src/polyx/gui/detector/pages/report.py:419
 msgid "What to include in the report"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:408
+#: src/polyx/gui/detector/pages/report.py:421
 msgid ""
 "The full report is long. Untick whatever you do not need: sections renumber themselves and the "
 "table of contents adjusts. A ticked section with no data — error analysis without ground truth, "
 "for instance — is left out anyway."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:447
+#: src/polyx/gui/detector/pages/report.py:460
 msgid "Per-image gallery  (this is what makes the file big)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:532
+#: src/polyx/gui/detector/pages/report.py:545
 msgid "Generating report… (this may take a few seconds)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:585
+#: src/polyx/gui/detector/pages/report.py:598
 msgid "Save report as PDF"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:585
+#: src/polyx/gui/detector/pages/report.py:598
 msgid "PDF (*.pdf)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:599
+#: src/polyx/gui/detector/pages/report.py:612
 msgid "Generating PDF… (rendering with the browser engine, a few seconds)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:205 src/polyx/gui/detector/pages/report.py:223
+#: src/polyx/gui/detector/pages/report.py:218 src/polyx/gui/detector/pages/report.py:236
 msgid "Nothing to save"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:206
+#: src/polyx/gui/detector/pages/report.py:219
 msgid "Tick at least one of the three options: manual labels, model detections, or both overlaid."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:214 src/polyx/gui/detector/pages/report.py:494
+#: src/polyx/gui/detector/pages/report.py:227 src/polyx/gui/detector/pages/report.py:507
 msgid "No photos ticked"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:215
+#: src/polyx/gui/detector/pages/report.py:228
 msgid "The scope is set to 'only the photos I tick' and none are ticked."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:224
+#: src/polyx/gui/detector/pages/report.py:237
 msgid ""
 "No annotated image was found on disk for what you asked for.\n"
 "\n"
 "If you ticked 'manual labels', remember that these only exist for photos that have ground truth."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:244
+#: src/polyx/gui/detector/pages/report.py:257
 #, python-format
 msgid "Saving %(count)d image…"
 msgid_plural "Saving %(count)d images…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:419
+#: src/polyx/gui/detector/pages/report.py:432
 msgid "Full"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:420
+#: src/polyx/gui/detector/pages/report.py:433
 msgid "Short summary"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:421
+#: src/polyx/gui/detector/pages/report.py:434
 msgid "Methodological"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:495
+#: src/polyx/gui/detector/pages/report.py:508
 msgid ""
 "You chose a report of specific photos, but none are ticked.\n"
 "\n"
 "Tick at least one in the list, or change the scope to 'Whole job'."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:522
+#: src/polyx/gui/detector/pages/report.py:535
 msgid "Report destination folder"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:566
+#: src/polyx/gui/detector/pages/report.py:579
 msgid "PDF not available"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:567
+#: src/polyx/gui/detector/pages/report.py:580
 msgid ""
 "Exporting to PDF needs QtWebEngine (bundled with PySide6-Addons).\n"
 "\n"
@@ -2486,83 +2486,83 @@ msgid ""
 "Ctrl+P → 'Save as PDF'."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:260
+#: src/polyx/gui/detector/pages/report.py:273
 #, python-format
 msgid "%(count)d image in %(folders)d folder inside %(destination)s"
 msgid_plural "%(count)d images in %(folders)d folders inside %(destination)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:276
+#: src/polyx/gui/detector/pages/report.py:289
 msgid "Some could not be saved"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:371
+#: src/polyx/gui/detector/pages/report.py:384
 #, python-format
 msgid "%(count)d photo in the job"
 msgid_plural "%(count)d photos in the job"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:375
+#: src/polyx/gui/detector/pages/report.py:388
 msgid "⚠ none ticked"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:503
+#: src/polyx/gui/detector/pages/report.py:516
 msgid "whole job"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:554
+#: src/polyx/gui/detector/pages/report.py:567
 msgid "Error generating report"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:555
+#: src/polyx/gui/detector/pages/report.py:568
 msgid "✗ Generation failed."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:636
+#: src/polyx/gui/detector/pages/report.py:649
 msgid "✗ Could not generate the whole PDF."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:639
+#: src/polyx/gui/detector/pages/report.py:652
 msgid "The PDF could not be generated"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:647
+#: src/polyx/gui/detector/pages/report.py:660
 msgid "Error generating PDF"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:648
+#: src/polyx/gui/detector/pages/report.py:661
 msgid "✗ PDF generation failed."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:266
+#: src/polyx/gui/detector/pages/report.py:279
 #, python-format
 msgid "%(count)d failed"
 msgid_plural "%(count)d failed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:377
+#: src/polyx/gui/detector/pages/report.py:390
 #, python-format
 msgid "%(count)d of %(total)d ticked"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:509
+#: src/polyx/gui/detector/pages/report.py:522
 #, python-format
 msgid "%(count)d ticked photo"
 msgid_plural "%(count)d ticked photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:541
+#: src/polyx/gui/detector/pages/report.py:554
 #, python-format
 msgid "%(count)d report generated in %(folder)s"
 msgid_plural "%(count)d reports generated in %(folder)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/report.py:640
+#: src/polyx/gui/detector/pages/report.py:653
 #, python-format
 msgid ""
 "Failed to render: %(files)s.\n"
@@ -2571,48 +2571,48 @@ msgid ""
 "Ctrl+P → 'Save as PDF' in your browser."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/report.py:623
+#: src/polyx/gui/detector/pages/report.py:636
 #, python-format
 msgid "%(count)d PDF generated in %(folder)s"
 msgid_plural "%(count)d PDFs generated in %(folder)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/results.py:58
+#: src/polyx/gui/detector/pages/results.py:70
 msgid ""
 "Quantitative summary of the analysis. For full charts and a per-image gallery, generate the HTML"
 " report in the Report tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:73
+#: src/polyx/gui/detector/pages/results.py:85
 msgid "General metrics"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:78
+#: src/polyx/gui/detector/pages/results.py:90
 msgid "Mean confidence"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:79 src/polyx/gui/report/sections.py:342
+#: src/polyx/gui/detector/pages/results.py:91 src/polyx/gui/report/sections.py:342
 msgid "Mean size (μm)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:96
+#: src/polyx/gui/detector/pages/results.py:108
 msgid "Detailed metrics (summed over all models)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:118
+#: src/polyx/gui/detector/pages/results.py:130
 msgid "Size distribution (μm) — only with calibration active"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:120
+#: src/polyx/gui/detector/pages/results.py:132
 msgid "Set µm/px in Parameters to see the size distribution."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:130
+#: src/polyx/gui/detector/pages/results.py:142
 msgid "Ground truth"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:132
+#: src/polyx/gui/detector/pages/results.py:144
 msgid ""
 "It asks for no folder: it re-reads the .txt files sitting next to each photo, the same ones you "
 "see under Manual GT. This is needed because a run freezes the ground truth it read, so fixing an"
@@ -2620,72 +2620,72 @@ msgid ""
 "without running the model again, and only redraws the images whose .txt actually changed."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:145
+#: src/polyx/gui/detector/pages/results.py:157
 msgid "Re-read the .txt files from disk and recalculate"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:155
+#: src/polyx/gui/detector/pages/results.py:167
 msgid "Export data"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:157
+#: src/polyx/gui/detector/pages/results.py:169
 msgid "Export detections CSV"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:166 src/polyx/gui/report/sections.py:300
+#: src/polyx/gui/detector/pages/results.py:178 src/polyx/gui/report/sections.py:300
 msgid "Per image"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:189
+#: src/polyx/gui/detector/pages/results.py:201
 msgid "Review particle by particle in the Viewer"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:196
+#: src/polyx/gui/detector/pages/results.py:208
 msgid ""
 "Opens the selected image in the Viewer with these very detections, numbered. There each particle"
 " shows what it was measured on and whether it is a fibre or a fragment — without running the "
 "model again."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:311
+#: src/polyx/gui/detector/pages/results.py:333
 msgid "Re-reading ground truth…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:311 src/polyx/gui/labeler/window.py:478
+#: src/polyx/gui/detector/pages/results.py:333 src/polyx/gui/labeler/window.py:478
 msgid "Cancel"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:312 src/polyx/gui/detector/pages/results.py:333
+#: src/polyx/gui/detector/pages/results.py:334 src/polyx/gui/detector/pages/results.py:355
 msgid "Reload GT"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:616
+#: src/polyx/gui/detector/pages/results.py:638
 msgid "Export CSV"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:616
+#: src/polyx/gui/detector/pages/results.py:638
 msgid "CSV (*.csv)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:99 src/polyx/gui/detector/pages/results.py:240
+#: src/polyx/gui/detector/pages/results.py:111 src/polyx/gui/detector/pages/results.py:262
 #, python-format
 msgid "Precision (%(criterion)s):  —"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:100 src/polyx/gui/detector/pages/results.py:246
+#: src/polyx/gui/detector/pages/results.py:112 src/polyx/gui/detector/pages/results.py:268
 #, python-format
 msgid "Recall (%(criterion)s):  —"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:172
+#: src/polyx/gui/detector/pages/results.py:184
 msgid "Pred"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:307
+#: src/polyx/gui/detector/pages/results.py:329
 msgid "There are no results to recompute: run the detection first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:344
+#: src/polyx/gui/detector/pages/results.py:366
 #, python-format
 msgid ""
 "✓ %(count)s image with different ground truth: %(items)s. Metrics and control images updated; "
@@ -2696,67 +2696,67 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/results.py:350
+#: src/polyx/gui/detector/pages/results.py:372
 #, python-format
 msgid "✓ Reviewed %(count)s images: no .txt changed since the run. There was nothing to recompute."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:358
+#: src/polyx/gui/detector/pages/results.py:380
 msgid "Cancelled halfway: press again to finish."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:418
+#: src/polyx/gui/detector/pages/results.py:440
 #, python-format
 msgid "%(model)s — conf %(threshold)s: F1 %(f1)s (%(criterion)s; P %(precision)s / R %(recall)s)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:579 src/polyx/gui/report/figures.py:244
+#: src/polyx/gui/detector/pages/results.py:601 src/polyx/gui/report/figures.py:244
 msgid "Equivalent diameter (μm)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:580 src/polyx/gui/report/figures.py:233
+#: src/polyx/gui/detector/pages/results.py:602 src/polyx/gui/report/figures.py:233
 #: src/polyx/gui/report/figures.py:245
 msgid "Frequency"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:581
+#: src/polyx/gui/detector/pages/results.py:603
 msgid "Size distribution by class"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:650 src/polyx/gui/detector/pages/results.py:667
-#: src/polyx/gui/detector/pages/results.py:674
+#: src/polyx/gui/detector/pages/results.py:672 src/polyx/gui/detector/pages/results.py:689
+#: src/polyx/gui/detector/pages/results.py:696
 msgid "Review"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:650
+#: src/polyx/gui/detector/pages/results.py:672
 msgid "Select a row from the table below first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:667
+#: src/polyx/gui/detector/pages/results.py:689
 msgid "That image has no detections to review."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:237
+#: src/polyx/gui/detector/pages/results.py:259
 #, python-format
 msgid "Precision (%(criterion)s):  %(value).3f"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:243
+#: src/polyx/gui/detector/pages/results.py:265
 #, python-format
 msgid "Recall (%(criterion)s):  %(value).3f"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:343
+#: src/polyx/gui/detector/pages/results.py:365
 #, python-format
 msgid " and %(count)s more"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:354
+#: src/polyx/gui/detector/pages/results.py:376
 #, python-format
 msgid "(%(count)s with no control .txt.)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:462
+#: src/polyx/gui/detector/pages/results.py:484
 #, python-format
 msgid ""
 "➜ Each model prefers a different threshold. Use %(threshold).2f for both (mean F1 %(mean).3f, "
@@ -2764,43 +2764,43 @@ msgid ""
 "Parameters and run again."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:433
+#: src/polyx/gui/detector/pages/results.py:455
 #, python-format
 msgid ""
 "%(sign)s %(head)s  Its best threshold is %(threshold).2f: F1 %(f1b).3f (%(delta)+.3f), P "
 "%(pb).3f / R %(rb).3f."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:449
+#: src/polyx/gui/detector/pages/results.py:471
 #, python-format
 msgid ""
 "✓ %(head)s  It is the best in the explored range; below %(threshold)g there are no computed "
 "detections and they cannot be recovered by filtering."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:473
+#: src/polyx/gui/detector/pages/results.py:495
 #, python-format
 msgid ""
 "➜ Change the confidence to %(threshold).2f in Parameters and run again before generating the "
 "report."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:480
+#: src/polyx/gui/detector/pages/results.py:502
 #, python-format
 msgid "➜ Confidence %(threshold)g is already a good operating point. You can generate the report."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:590 src/polyx/gui/trainer/pages/train.py:106
+#: src/polyx/gui/detector/pages/results.py:612 src/polyx/gui/trainer/pages/train.py:106
 #, python-format
 msgid "matplotlib is not available: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:626
+#: src/polyx/gui/detector/pages/results.py:648
 #, python-format
 msgid "Could not save: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:674
+#: src/polyx/gui/detector/pages/results.py:696
 #, python-format
 msgid "Could not open the Viewer: %(error)s"
 msgstr ""

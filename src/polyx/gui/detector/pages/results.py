@@ -53,6 +53,18 @@ def histogram_backgrounds() -> tuple[str, str]:
 
 
 class ResultsPage(DetectorPage):
+    """Step 6 page: the run's numbers as KPI cards, a size histogram and a table.
+
+    The cards and the per-image table both report the run's own decision under
+    the localisation criterion, and every header names that criterion, so the
+    counts cannot be read as coming from a different rule. Precision, recall
+    and the misclassified count sit under the cards, with a suggestion for the
+    confidence threshold that maximises F1. The histogram appears only when a
+    calibration produced sizes. The page also re-reads the ground truth from
+    disk without running the model again, exports the detections as CSV, and
+    opens a row in the viewer.
+    """
+
     STEP_N = 6
     STEP_TITLE = lazy("Results")
     STEP_DESCRIPTION = lazy(
@@ -209,6 +221,16 @@ class ResultsPage(DetectorPage):
 
     # ──────────────────────────────────────────
     def refresh(self):
+        """Recomputes the cards, the scores and the table from the current results.
+
+        Every figure is summed with ``Score.from_decision`` over the match the
+        run already stored, so no box is compared twice and the table agrees
+        with the cards. An empty batch leaves the cards and the scores at their
+        dash instead of reporting a measured zero, which matters because a
+        retranslation refreshes the page while it is still empty. F1, precision
+        and recall also need one image with ground truth and stay as dashes
+        without it.
+        """
         state = self.state
         # KPIs
         total_imgs = len({r.image_path for rs in state.results.values() for r in rs})

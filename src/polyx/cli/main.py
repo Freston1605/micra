@@ -58,6 +58,16 @@ def _launch_gui() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Dispatches the first argument to a command module and returns its exit code.
+
+    ``argv`` defaults to ``sys.argv[1:]``. No argument, ``-h``, ``--help`` or
+    ``help`` prints the usage screen and returns 0; ``help <command>`` imports
+    that command module and asks it for its own ``--help``. Any other first
+    token must be a key of ``_COMMANDS``, and the remaining arguments are handed
+    to the command's ``main`` unchanged. ``gui`` is routed through
+    ``_launch_gui`` so Qt is imported only on that path. An unknown command
+    prints the error on stderr and returns 2.
+    """
     if argv is None:
         argv = sys.argv[1:]
 
