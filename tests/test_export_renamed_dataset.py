@@ -110,6 +110,27 @@ def test_export_refuses_a_missing_label(tmp_path: Path, capsys: pytest.CaptureFi
     assert not (tmp_path / "portable").exists()
 
 
+def test_export_refuses_to_rebind_a_declared_plate_map(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    module = _export()
+    root = _dataset(tmp_path)
+    with (root / "data.yaml").open("a", encoding="utf-8") as stream:
+        stream.write("plate_groups: groups.csv\n")
+    (root / "groups.csv").write_text(
+        "image_path,plate_group\n"
+        "images/train/plate_t1.png,A\n"
+        "images/train/plate_t2.png,B\n"
+        "images/val/plate_v1.png,C\n",
+        encoding="utf-8",
+    )
+    out = tmp_path / "portable"
+
+    assert module.main(["--root", str(root), "--out", str(out)]) == 2
+    assert "renamed export requires remapping" in capsys.readouterr().err
+    assert not out.exists()
+
+
 def test_export_refuses_an_unpaired_label(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

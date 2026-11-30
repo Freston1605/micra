@@ -52,6 +52,9 @@ The repository has one supported surface and one frozen artifact:
   suite, ruff and ty) and `tools/update_goldens.py` (characterization
   goldens). `tools/data` holds the dataset tooling: the plate split
   (`make_splits.py` + `split_manifest.py`), the read-only `inventory_dataset.py`,
+  the aggregate `dataset_coverage.py` report from pinned inventory artifacts
+  (including verified input digests, plate concentration by positive images
+  and by boxes, and a check that fallback group names match image stems),
   the `export_renamed_dataset.py` portable export and the Windows packager
   `empaquetar_dataset_para_drive.bat`; they package, copy or describe a
   dataset, not the software.
@@ -195,6 +198,11 @@ data/                     # Labelled YOLO dataset (gitignored); split tools in t
   pulls them in. 2.13.0 is the security floor (ADR-0008) and the cluster image
   uses the `+cu126` builds.
 - Hatchling (build backend), uv (lockfile + dev workflow)
+
+The HPC wheelhouse builder checks resolved default and optional lock
+dependencies before replacing the framework and its CUDA runtime. A retained
+package that requires a removed runtime pin stops the build before any
+wheelhouse writes. See [HPC environment](docs/hpc-environment.md#offline-wheelhouse).
 
 - 8 GB RAM minimum
 - Acceleration: picked automatically in `src/polyx/core/platform.py` → **CUDA** (NVIDIA) →
@@ -1265,6 +1273,12 @@ results.csv + curves
 ```
 
 ### Labels, classes.txt and data.yaml
+
+The headless YOLO benchmark resolver refuses image paths and SHA-256 digests
+shared across declared folds. An optional dataset-root-relative `plate_groups`
+CSV adds a check of explicit plate membership and contributes its bytes to the
+execution fingerprint. Without it the audit records plate disjointness as
+unknown. See the [CSV format and example](docs/hpc-training-pipeline.md#the-box-dataset-is-resolved-once).
 
 `polyx.core.labels` is the only module that reads or writes a YOLO `.txt`
 label file or its folder layout. Every consumer imports it directly — the

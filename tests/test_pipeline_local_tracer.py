@@ -21,6 +21,7 @@ import yaml
 
 from polyx.core.provenance import sha256_file
 from tests.conftest import build_tiny_dataset as build_tiny_dataset  # re-export for sibling suites
+from tests.conftest import write_image
 
 NAMES = {0: "PET", 1: "PP", 2: "LDPE"}
 
@@ -596,7 +597,7 @@ def test_resume_with_a_different_protocol_is_refused(
     assert not (output / "training_state.json").exists()
 
 
-@pytest.mark.parametrize("changed", ["label", "image", "test", "unrelated"])
+@pytest.mark.parametrize("changed", ["label", "image", "test", "plate_groups", "unrelated"])
 def test_resume_fingerprints_the_resolved_dataset_outside_the_yaml_directory(
     tmp_path: Path,
     tiny_dataset: Path,
@@ -612,11 +613,23 @@ def test_resume_fingerprints_the_resolved_dataset_outside_the_yaml_directory(
     test_images = tiny_dataset.parent / "images" / "test"
     test_images.mkdir()
     test_image = test_images / "plate_test.png"
-    test_image.write_bytes((tiny_dataset.parent / "images" / "val" / "plate_v1.png").read_bytes())
+    write_image(test_image, width=64, height=48, value=2)
     test_labels = tiny_dataset.parent / "labels" / "test"
     test_labels.mkdir()
     (test_labels / "plate_test.txt").write_text("0 0.375 0.375 0.25 0.25\n", encoding="utf-8")
     source = tiny_dataset.read_text(encoding="utf-8").replace("path: .", "path: ../dataset")
+    groups_path = tiny_dataset.parent / "groups.csv"
+    if changed == "plate_groups":
+        source += "plate_groups: groups.csv\n"
+        images = sorted((tiny_dataset.parent / "images").rglob("*.png"))
+        groups_path.write_text(
+            "image_path,plate_group\n"
+            + "".join(
+                f"{image.relative_to(tiny_dataset.parent).as_posix()},{image.stem}\n"
+                for image in images
+            ),
+            encoding="utf-8",
+        )
     data_yaml.write_text(source + "test: images/test\n", encoding="utf-8")
     output = tmp_path / "executions" / "dataset-drift"
     _install_fakes(monkeypatch, [_boxes_prediction(), _boxes_prediction()], interrupt_after=2)
@@ -641,6 +654,9 @@ def test_resume_fingerprints_the_resolved_dataset_outside_the_yaml_directory(
         image.write_bytes(image.read_bytes() + b"\0")
     elif changed == "test":
         test_image.write_bytes(test_image.read_bytes() + b"\0")
+    elif changed == "plate_groups":
+        groups = groups_path.read_text(encoding="utf-8")
+        groups_path.write_text(groups.replace(",plate_test", ",new_plate"), encoding="utf-8")
     else:
         (declaration / "notes.txt").write_text("Not a dataset input.\n", encoding="utf-8")
 
