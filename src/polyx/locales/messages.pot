@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:10-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -275,7 +275,7 @@ msgstr ""
 msgid "%(metric)s: %(value)s"
 msgstr ""
 
-#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:227
+#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:228
 msgid "Unavailable"
 msgstr ""
 
@@ -6200,36 +6200,36 @@ msgstr ""
 msgid "the dataset declaration has no usable '%(split)s' split: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:238
+#: src/polyx/pipeline/artifacts.py:239
 msgid "Training execution report"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:240
+#: src/polyx/pipeline/artifacts.py:241
 msgid "Family"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:241
+#: src/polyx/pipeline/artifacts.py:242
 msgid "Backend"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:242
+#: src/polyx/pipeline/artifacts.py:243
 msgid "Selection metric"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:244 src/polyx/pipeline/heldout.py:520
+#: src/polyx/pipeline/artifacts.py:245 src/polyx/pipeline/heldout.py:520
 msgid "Figures"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:221
+#: src/polyx/pipeline/artifacts.py:222
 #, python-format
 msgid "%(metric)s (legacy/unknown)"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:255
+#: src/polyx/pipeline/artifacts.py:256
 msgid "Early stopping"
 msgstr ""
 
-#: src/polyx/pipeline/artifacts.py:251 src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/artifacts.py:252 src/polyx/pipeline/heldout.py:533
 msgid "Per class"
 msgstr ""
 

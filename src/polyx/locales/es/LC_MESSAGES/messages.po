@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:10-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -286,7 +286,7 @@ msgstr "mAP50–95 de máscaras"
 msgid "%(metric)s: %(value)s"
 msgstr "%(metric)s: %(value)s"
 
-#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:227
+#: src/polyx/cli/eval.py:66 src/polyx/pipeline/artifacts.py:228
 msgid "Unavailable"
 msgstr "No disponible"
 
@@ -6785,36 +6785,36 @@ msgstr "faltan los pesos fijados o no se pudieron verificar; prepáralos con --u
 msgid "the dataset declaration has no usable '%(split)s' split: %(path)s"
 msgstr "la declaración del dataset no tiene un split '%(split)s' utilizable: %(path)s"
 
-#: src/polyx/pipeline/artifacts.py:238
+#: src/polyx/pipeline/artifacts.py:239
 msgid "Training execution report"
 msgstr "Informe de ejecución del entrenamiento"
 
-#: src/polyx/pipeline/artifacts.py:240
+#: src/polyx/pipeline/artifacts.py:241
 msgid "Family"
 msgstr "Familia"
 
-#: src/polyx/pipeline/artifacts.py:241
+#: src/polyx/pipeline/artifacts.py:242
 msgid "Backend"
 msgstr "Backend"
 
-#: src/polyx/pipeline/artifacts.py:242
+#: src/polyx/pipeline/artifacts.py:243
 msgid "Selection metric"
 msgstr "Métrica de selección"
 
-#: src/polyx/pipeline/artifacts.py:244 src/polyx/pipeline/heldout.py:520
+#: src/polyx/pipeline/artifacts.py:245 src/polyx/pipeline/heldout.py:520
 msgid "Figures"
 msgstr "Figuras"
 
-#: src/polyx/pipeline/artifacts.py:221
+#: src/polyx/pipeline/artifacts.py:222
 #, python-format
 msgid "%(metric)s (legacy/unknown)"
 msgstr "%(metric)s (legado/desconocido)"
 
-#: src/polyx/pipeline/artifacts.py:255
+#: src/polyx/pipeline/artifacts.py:256
 msgid "Early stopping"
 msgstr "Parada anticipada"
 
-#: src/polyx/pipeline/artifacts.py:251 src/polyx/pipeline/heldout.py:533
+#: src/polyx/pipeline/artifacts.py:252 src/polyx/pipeline/heldout.py:533
 msgid "Per class"
 msgstr "Por clase"
 
