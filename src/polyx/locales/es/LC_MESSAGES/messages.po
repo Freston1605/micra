@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:27-0300\n"
+"POT-Creation-Date: 2026-11-30 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -252,7 +252,7 @@ msgstr "SHA-256 no coincide: se obtuvo %(got)s, se esperaba %(expected)s"
 msgid "Download failed: %(error)s"
 msgstr "Falló la descarga: %(error)s"
 
-#: src/polyx/cli/eval.py:54 src/polyx/gui/trainer/pages/evaluate.py:120
+#: src/polyx/cli/eval.py:54 src/polyx/gui/trainer/pages/evaluate.py:129
 msgid "Ultralytics validation"
 msgstr "Validación de Ultralytics"
 
@@ -265,19 +265,19 @@ msgstr "Evalúa un modelo YOLO de MICRA (sin interfaz)"
 msgid "WROTE: %(path)s"
 msgstr "ESCRITO: %(path)s"
 
-#: src/polyx/cli/eval.py:56 src/polyx/gui/trainer/pages/evaluate.py:123
+#: src/polyx/cli/eval.py:56 src/polyx/gui/trainer/pages/evaluate.py:132
 msgid "Box mAP50"
 msgstr "mAP50 de cajas"
 
-#: src/polyx/cli/eval.py:57 src/polyx/gui/trainer/pages/evaluate.py:124
+#: src/polyx/cli/eval.py:57 src/polyx/gui/trainer/pages/evaluate.py:133
 msgid "Box mAP50–95"
 msgstr "mAP50–95 de cajas"
 
-#: src/polyx/cli/eval.py:58 src/polyx/gui/trainer/pages/evaluate.py:127
+#: src/polyx/cli/eval.py:58 src/polyx/gui/trainer/pages/evaluate.py:136
 msgid "Mask mAP50"
 msgstr "mAP50 de máscaras"
 
-#: src/polyx/cli/eval.py:59 src/polyx/gui/trainer/pages/evaluate.py:128
+#: src/polyx/cli/eval.py:59 src/polyx/gui/trainer/pages/evaluate.py:137
 msgid "Mask mAP50–95"
 msgstr "mAP50–95 de máscaras"
 
@@ -541,7 +541,7 @@ msgstr "«%(path)s» debe contener un mapa YAML"
 msgid "cannot read the split list %(path)s: %(error)s"
 msgstr "no se puede leer la lista de particiones %(path)s: %(error)s"
 
-#: src/polyx/core/data/yolo.py:148 src/polyx/gui/trainer/state.py:433
+#: src/polyx/core/data/yolo.py:148 src/polyx/gui/trainer/state.py:500
 #, python-format
 msgid "data.yaml not found: %(path)s"
 msgstr "data.yaml no encontrado: %(path)s"
@@ -1136,7 +1136,7 @@ msgstr "MÓDULOS"
 
 #: src/polyx/gui/detector/window.py:164 src/polyx/gui/labeler/window.py:332
 #: src/polyx/gui/labeler/window.py:359 src/polyx/gui/labeler/window.py:671
-#: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:172
+#: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:180
 #: src/polyx/gui/viewer/window.py:620
 msgid "● Ready"
 msgstr "● Listo"
@@ -1410,7 +1410,7 @@ msgid_plural "✓ Saved: %(path)s  (%(count)d boxes)"
 msgstr[0] "✓ Guardado: %(path)s  (%(count)d caja)"
 msgstr[1] "✓ Guardado: %(path)s  (%(count)d cajas)"
 
-#: src/polyx/gui/detector/review_dialog.py:336 src/polyx/gui/trainer/pages/dataset.py:69
+#: src/polyx/gui/detector/review_dialog.py:336 src/polyx/gui/trainer/pages/dataset.py:80
 #: src/polyx/gui/trainer/window.py:28 src/polyx/pipeline/coco_import.py:353
 msgid "Dataset"
 msgstr "Dataset"
@@ -1470,7 +1470,7 @@ msgid "Parameters"
 msgstr "Parámetros"
 
 #: src/polyx/gui/detector/pages/execute.py:77 src/polyx/gui/detector/window.py:32
-#: src/polyx/gui/trainer/pages/compare.py:85
+#: src/polyx/gui/trainer/pages/compare.py:94
 msgid "Run"
 msgstr "Ejecutar"
 
@@ -1510,15 +1510,15 @@ msgstr "Detector v2"
 msgid "● Running…"
 msgstr "● Ejecutando…"
 
-#: src/polyx/gui/detector/window.py:97 src/polyx/gui/trainer/window.py:104
+#: src/polyx/gui/detector/window.py:97 src/polyx/gui/trainer/window.py:112
 msgid "● Finished"
 msgstr "● Finalizado"
 
-#: src/polyx/gui/detector/window.py:98 src/polyx/gui/trainer/window.py:108
+#: src/polyx/gui/detector/window.py:98 src/polyx/gui/trainer/window.py:116
 msgid "● Stopped"
 msgstr "● Detenido"
 
-#: src/polyx/gui/detector/window.py:99 src/polyx/gui/trainer/window.py:112
+#: src/polyx/gui/detector/window.py:99 src/polyx/gui/trainer/window.py:120
 msgid "● Error"
 msgstr "● Error"
 
@@ -1639,7 +1639,7 @@ msgstr ""
 msgid "(waiting for image)"
 msgstr "(esperando imagen)"
 
-#: src/polyx/gui/detector/pages/execute.py:141 src/polyx/gui/trainer/pages/train.py:173
+#: src/polyx/gui/detector/pages/execute.py:141 src/polyx/gui/trainer/pages/train.py:182
 msgid "Control"
 msgstr "Control"
 
@@ -1647,7 +1647,7 @@ msgstr "Control"
 msgid "Start detection"
 msgstr "Iniciar detección"
 
-#: src/polyx/gui/detector/pages/execute.py:163 src/polyx/gui/trainer/pages/train.py:186
+#: src/polyx/gui/detector/pages/execute.py:163 src/polyx/gui/trainer/pages/train.py:195
 msgid "Stop"
 msgstr "Detener"
 
@@ -1655,7 +1655,7 @@ msgstr "Detener"
 msgid "Review full screen"
 msgstr "Revisar en pantalla grande"
 
-#: src/polyx/gui/detector/pages/execute.py:184 src/polyx/gui/trainer/pages/train.py:196
+#: src/polyx/gui/detector/pages/execute.py:184 src/polyx/gui/trainer/pages/train.py:205
 msgid "Open results folder"
 msgstr "Abrir carpeta de resultados"
 
@@ -1709,7 +1709,7 @@ msgid "Select images in the Images tab."
 msgstr "Selecciona imágenes en la pestaña Imágenes."
 
 #: src/polyx/gui/detector/pages/execute.py:270 src/polyx/gui/detector/pages/execute.py:274
-#: src/polyx/gui/detector/pages/report.py:395 src/polyx/gui/trainer/pages/train.py:426
+#: src/polyx/gui/detector/pages/report.py:395 src/polyx/gui/trainer/pages/train.py:435
 msgid "No results"
 msgstr "Sin resultados"
 
@@ -2052,7 +2052,7 @@ msgid "Inference"
 msgstr "Inferencia"
 
 #: src/polyx/gui/detector/pages/parameters.py:90 src/polyx/gui/labeler/window.py:42
-#: src/polyx/gui/trainer/state.py:92 src/polyx/gui/trainer/state.py:264
+#: src/polyx/gui/trainer/state.py:92 src/polyx/gui/trainer/state.py:331
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -2145,7 +2145,7 @@ msgstr "IoU NMS:"
 msgid "0.30–0.70. Suppresses overlapping boxes."
 msgstr "0.30–0.70. Suprime cajas superpuestas."
 
-#: src/polyx/gui/detector/pages/parameters.py:135 src/polyx/gui/trainer/pages/parameters.py:73
+#: src/polyx/gui/detector/pages/parameters.py:135 src/polyx/gui/trainer/pages/parameters.py:83
 msgid "Image size (imgsz):"
 msgstr "Tamaño imagen (imgsz):"
 
@@ -2447,7 +2447,7 @@ msgstr ""
 "<b>Exportar a PDF</b> para obtener un archivo listo para enviar. Todas las imágenes van "
 "embebidas en base64, por lo que el archivo es autocontenido."
 
-#: src/polyx/gui/detector/pages/report.py:62 src/polyx/gui/trainer/pages/summary.py:235
+#: src/polyx/gui/detector/pages/report.py:62 src/polyx/gui/trainer/pages/summary.py:244
 msgid "Generate HTML report"
 msgstr "Generar reporte HTML"
 
@@ -3181,7 +3181,7 @@ msgstr "Preset de clases:"
 msgid "Active classes:"
 msgstr "Clases activas:"
 
-#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:73
+#: src/polyx/gui/labeler/window.py:258 src/polyx/gui/trainer/pages/evaluate.py:82
 msgid "Model .pt:"
 msgstr "Modelo .pt:"
 
@@ -3189,8 +3189,8 @@ msgstr "Modelo .pt:"
 msgid "conf:"
 msgstr "conf:"
 
-#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:97
-#: src/polyx/gui/trainer/pages/export.py:105
+#: src/polyx/gui/labeler/window.py:281 src/polyx/gui/trainer/pages/evaluate.py:106
+#: src/polyx/gui/trainer/pages/export.py:114
 msgid "imgsz:"
 msgstr "imgsz:"
 
@@ -3273,7 +3273,7 @@ msgid "Caption"
 msgstr "Leyenda"
 
 #: src/polyx/gui/report/exportables.py:589 src/polyx/gui/report/exportables.py:633
-#: src/polyx/gui/trainer/pages/export.py:119 src/polyx/gui/trainer/window.py:34
+#: src/polyx/gui/trainer/pages/export.py:128 src/polyx/gui/trainer/window.py:34
 msgid "Export"
 msgstr "Exportar"
 
@@ -3285,11 +3285,11 @@ msgstr "Umbral de confianza"
 msgid "F1 (with class)"
 msgstr "F1 (con clase)"
 
-#: src/polyx/gui/report/figures.py:87 src/polyx/gui/trainer/pages/compare.py:89
+#: src/polyx/gui/report/figures.py:87 src/polyx/gui/trainer/pages/compare.py:98
 msgid "Precision"
 msgstr "Precisión"
 
-#: src/polyx/gui/report/figures.py:87 src/polyx/gui/trainer/pages/compare.py:90
+#: src/polyx/gui/report/figures.py:87 src/polyx/gui/trainer/pages/compare.py:99
 msgid "Recall"
 msgstr "Recall"
 
@@ -3351,7 +3351,7 @@ msgid "Ground Truth"
 msgstr "Ground Truth"
 
 #: src/polyx/gui/report/figures.py:535 src/polyx/gui/report/sections.py:423
-#: src/polyx/gui/trainer/pages/summary.py:126
+#: src/polyx/gui/trainer/pages/summary.py:127
 msgid "Confusion matrix"
 msgstr "Matriz de confusión"
 
@@ -3543,7 +3543,7 @@ msgstr "Galería por imagen"
 msgid "Counts by sample and polymer type"
 msgstr "Conteo por muestra y tipo de plástico"
 
-#: src/polyx/gui/report/registry.py:33 src/polyx/gui/trainer/pages/summary.py:150
+#: src/polyx/gui/report/registry.py:33 src/polyx/gui/trainer/pages/summary.py:151
 msgid "References"
 msgstr "Referencias bibliográficas"
 
@@ -4712,11 +4712,11 @@ msgstr ""
 msgid "Size by photo, within each folder"
 msgstr "Talla por foto, dentro de cada carpeta"
 
-#: src/polyx/gui/trainer/hw.py:331
+#: src/polyx/gui/trainer/hw.py:340
 msgid "Neither torch nor nvidia-smi/rocm-smi finds a compatible GPU (CUDA/ROCm)."
 msgstr "Ni torch ni nvidia-smi/rocm-smi encuentran una GPU compatible (CUDA/ROCm)."
 
-#: src/polyx/gui/trainer/hw.py:530
+#: src/polyx/gui/trainer/hw.py:539
 msgid ""
 "VRAM is not enough even for the minimum case; training will probably run out of memory. Consider"
 " a smaller model."
@@ -4724,11 +4724,11 @@ msgstr ""
 "La VRAM no alcanza ni para el caso mínimo; el entrenamiento probablemente dé OOM. Considera un "
 "modelo más pequeño."
 
-#: src/polyx/gui/trainer/hw.py:219
+#: src/polyx/gui/trainer/hw.py:228
 msgid "not importable"
 msgstr "no importable"
 
-#: src/polyx/gui/trainer/hw.py:560
+#: src/polyx/gui/trainer/hw.py:569
 #, python-format
 msgid ""
 "batch capped at %(batch)d: above that, gains are marginal and a large batch averages gradients "
@@ -4739,7 +4739,7 @@ msgstr ""
 "gradientes de objetos pequeños. Ultralytics acumula a batch nominal 64, así que un batch chico "
 "penaliza menos de lo que parece."
 
-#: src/polyx/gui/trainer/hw.py:212
+#: src/polyx/gui/trainer/hw.py:221
 msgid ""
 "Unified memory: the GPU shares the system RAM, so the figure above is total RAM rather than "
 "dedicated VRAM. MPS does not support every CUDA operation; if training fails, try CPU."
@@ -4748,17 +4748,17 @@ msgstr ""
 "total y no una VRAM dedicada. MPS no soporta todas las operaciones de CUDA; si el entrenamiento "
 "falla, prueba con CPU."
 
-#: src/polyx/gui/trainer/hw.py:248
+#: src/polyx/gui/trainer/hw.py:257
 #, python-format
 msgid "nvidia-smi sees the card (driver %(driver)s) but torch %(version)s is built %(build)s."
 msgstr "nvidia-smi ve la tarjeta (driver %(driver)s) pero torch %(version)s está compilado %(build)s."
 
-#: src/polyx/gui/trainer/hw.py:279
+#: src/polyx/gui/trainer/hw.py:288
 #, python-format
 msgid "rocm-smi sees the card (driver %(driver)s) but torch %(version)s is built %(build)s."
 msgstr "rocm-smi ve la tarjeta (driver %(driver)s) pero torch %(version)s está compilado %(build)s."
 
-#: src/polyx/gui/trainer/hw.py:311
+#: src/polyx/gui/trainer/hw.py:320
 msgid ""
 "This Mac has an Intel processor: it has no MPS, which requires Apple Silicon (M1 or later). "
 "Training and detection run on CPU."
@@ -4766,7 +4766,7 @@ msgstr ""
 "Este Mac tiene procesador Intel: no dispone de MPS, que requiere Apple Silicon (M1 o posterior)."
 " Se entrena y detecta por CPU."
 
-#: src/polyx/gui/trainer/hw.py:316
+#: src/polyx/gui/trainer/hw.py:325
 msgid ""
 "Apple Silicon detected but torch does not expose MPS. Recreate the locked environment with uv "
 "sync --locked --extra gui, or run the container image."
@@ -4774,7 +4774,7 @@ msgstr ""
 "Se detectó Apple Silicon pero torch no expone MPS. Recrea el entorno bloqueado con uv sync "
 "--locked --extra gui o usa la imagen del contenedor."
 
-#: src/polyx/gui/trainer/hw.py:540
+#: src/polyx/gui/trainer/hw.py:549
 #, python-format
 msgid ""
 "imgsz capped at %(imgsz)d px because the images are %(native)d px on the long side: beyond that "
@@ -4783,7 +4783,7 @@ msgstr ""
 "imgsz topado en %(imgsz)d px porque las imágenes miden %(native)d px de lado: más allá solo se "
 "interpola y se gasta VRAM sin añadir señal."
 
-#: src/polyx/gui/trainer/hw.py:582
+#: src/polyx/gui/trainer/hw.py:591
 #, python-format
 msgid ""
 "The dataset (~%(gb).1f GB) does not fit comfortably in RAM: cache on disk instead, so as not to "
@@ -4792,20 +4792,20 @@ msgstr ""
 "El dataset (~%(gb).1f GB) no cabe holgado en RAM: cache en disco en vez de RAM, para no "
 "arriesgar el swap a mitad del entreno."
 
-#: src/polyx/gui/trainer/hw.py:207
+#: src/polyx/gui/trainer/hw.py:216
 #, python-format
 msgid "Apple integrated GPU (%(machine)s)"
 msgstr "GPU integrada de Apple (%(machine)s)"
 
-#: src/polyx/gui/trainer/hw.py:256
+#: src/polyx/gui/trainer/hw.py:265
 msgid "without CUDA"
 msgstr "sin CUDA"
 
-#: src/polyx/gui/trainer/hw.py:287
+#: src/polyx/gui/trainer/hw.py:296
 msgid "without ROCm"
 msgstr "sin ROCm"
 
-#: src/polyx/gui/trainer/hw.py:518
+#: src/polyx/gui/trainer/hw.py:527
 #, python-format
 msgid ""
 "Batch %(request)s did not fit even at the minimum resolution: batch was lowered to %(batch)d so "
@@ -4814,26 +4814,26 @@ msgstr ""
 "No cabía batch %(request)s ni al mínimo de resolución: se bajó el batch a %(batch)d para no "
 "sacrificar imgsz."
 
-#: src/polyx/gui/trainer/hw.py:258
+#: src/polyx/gui/trainer/hw.py:267
 #, python-format
 msgid "for CUDA %(version)s"
 msgstr "para CUDA %(version)s"
 
-#: src/polyx/gui/trainer/hw.py:289
+#: src/polyx/gui/trainer/hw.py:298
 #, python-format
 msgid "for ROCm %(version)s"
 msgstr "para ROCm %(version)s"
 
-#: src/polyx/gui/trainer/runner.py:147
+#: src/polyx/gui/trainer/runner.py:158
 msgid "Missing data.yaml. Load it in the Dataset tab."
 msgstr "Falta data.yaml. Cárgalo en la pestaña Dataset."
 
-#: src/polyx/gui/trainer/runner.py:136
+#: src/polyx/gui/trainer/runner.py:147
 #, python-format
 msgid "Could not import Ultralytics / PyTorch: %(error)s"
 msgstr "No se pudo importar Ultralytics / PyTorch: %(error)s"
 
-#: src/polyx/gui/trainer/state.py:24 src/polyx/gui/trainer/state.py:118
+#: src/polyx/gui/trainer/state.py:24 src/polyx/gui/trainer/state.py:125
 msgid "Balanced (recommended)"
 msgstr "Balanceado (recomendado)"
 
@@ -4855,7 +4855,7 @@ msgstr "Ninguno"
 
 #: src/polyx/gui/trainer/state.py:39 src/polyx/gui/trainer/state.py:73
 #: src/polyx/gui/trainer/state.py:90 src/polyx/gui/trainer/state.py:102
-#: src/polyx/gui/trainer/state.py:191 src/polyx/gui/trainer/state.py:272
+#: src/polyx/gui/trainer/state.py:220 src/polyx/gui/trainer/state.py:339
 msgid "Medium"
 msgstr "Medio"
 
@@ -4863,109 +4863,109 @@ msgstr "Medio"
 msgid "Strong"
 msgstr "Fuerte"
 
-#: src/polyx/gui/trainer/state.py:425
+#: src/polyx/gui/trainer/state.py:492
 msgid "No data.yaml loaded (go to the Dataset tab)."
 msgstr "No hay data.yaml cargado (ve a la pestaña Dataset)."
 
-#: src/polyx/gui/trainer/state.py:454
+#: src/polyx/gui/trainer/state.py:521
 msgid "No valid labels in train: the model would learn only background."
 msgstr "No hay etiquetas válidas en train: el modelo aprendería solo fondo."
 
-#: src/polyx/gui/trainer/state.py:330
+#: src/polyx/gui/trainer/state.py:397
 #, python-format
 msgid "Unknown model family: “%(family)s” (use “v8” or “v11”)."
 msgstr "Familia de modelo desconocida: «%(family)s» (use «v8» o «v11»)."
 
-#: src/polyx/gui/trainer/state.py:335
+#: src/polyx/gui/trainer/state.py:402
 #, python-format
 msgid "Unknown model size: “%(size)s” (use n, s, m, l or x)."
 msgstr "Tamaño de modelo desconocido: «%(size)s» (use n, s, m, l o x)."
 
-#: src/polyx/gui/trainer/state.py:341
+#: src/polyx/gui/trainer/state.py:408
 #, python-format
 msgid "Epochs out of range: %(value)s (use an integer ≥ 1)."
 msgstr "Épocas fuera de rango: %(value)s (use un entero ≥ 1)."
 
-#: src/polyx/gui/trainer/state.py:343
+#: src/polyx/gui/trainer/state.py:410
 #, python-format
 msgid "Batch out of range: %(value)s (use an integer ≥ 1)."
 msgstr "Batch fuera de rango: %(value)s (use un entero ≥ 1)."
 
-#: src/polyx/gui/trainer/state.py:350
+#: src/polyx/gui/trainer/state.py:417
 #, python-format
 msgid "imgsz out of range: %(value)s (use a multiple of 32 between 32 and 8192)."
 msgstr "imgsz fuera de rango: %(value)s (use un múltiplo de 32 entre 32 y 8192)."
 
-#: src/polyx/gui/trainer/state.py:355
+#: src/polyx/gui/trainer/state.py:422
 #, python-format
 msgid "Invalid device: “%(device)s” (use “cpu”, “mps”, “0” or “cuda:0”)."
 msgstr "Device inválido: «%(device)s» (use «cpu», «mps», «0» o «cuda:0»)."
 
-#: src/polyx/gui/trainer/state.py:359
+#: src/polyx/gui/trainer/state.py:426
 #, python-format
 msgid "lr0 out of range: %(value)s (use a value > 0)."
 msgstr "lr0 fuera de rango: %(value)s (use un valor > 0)."
 
-#: src/polyx/gui/trainer/state.py:362
+#: src/polyx/gui/trainer/state.py:429
 #, python-format
 msgid "weight_decay out of range: %(value)s (use a value in [0, 1])."
 msgstr "weight_decay fuera de rango: %(value)s (use un valor en [0, 1])."
 
-#: src/polyx/gui/trainer/state.py:367
+#: src/polyx/gui/trainer/state.py:434
 #, python-format
 msgid "momentum out of range: %(value)s (use a value in [0, 1])."
 msgstr "momentum fuera de rango: %(value)s (use un valor en [0, 1])."
 
-#: src/polyx/gui/trainer/state.py:371
+#: src/polyx/gui/trainer/state.py:438
 #, python-format
 msgid "warmup_epochs out of range: %(value)s (use an integer ≥ 0)."
 msgstr "warmup_epochs fuera de rango: %(value)s (use un entero ≥ 0)."
 
-#: src/polyx/gui/trainer/state.py:376
+#: src/polyx/gui/trainer/state.py:443
 #, python-format
 msgid "close_mosaic out of range: %(value)s (use an integer ≥ 0)."
 msgstr "close_mosaic fuera de rango: %(value)s (use un entero ≥ 0)."
 
-#: src/polyx/gui/trainer/state.py:382
+#: src/polyx/gui/trainer/state.py:449
 #, python-format
 msgid "label_smoothing out of range: %(value)s (use a value in [0, 1))."
 msgstr "label_smoothing fuera de rango: %(value)s (use un valor en [0, 1))."
 
-#: src/polyx/gui/trainer/state.py:386
+#: src/polyx/gui/trainer/state.py:453
 #, python-format
 msgid "patience out of range: %(value)s (use an integer ≥ 0)."
 msgstr "patience fuera de rango: %(value)s (use un entero ≥ 0)."
 
-#: src/polyx/gui/trainer/state.py:389
+#: src/polyx/gui/trainer/state.py:456
 #, python-format
 msgid "save_period out of range: %(value)s (use -1 or an integer ≥ 1)."
 msgstr "save_period fuera de rango: %(value)s (use -1 o un entero ≥ 1)."
 
-#: src/polyx/gui/trainer/state.py:394
+#: src/polyx/gui/trainer/state.py:461
 #, python-format
 msgid "workers out of range: %(value)s (use an integer between 0 and 64)."
 msgstr "workers fuera de rango: %(value)s (use un entero entre 0 y 64)."
 
-#: src/polyx/gui/trainer/state.py:403
+#: src/polyx/gui/trainer/state.py:470
 #, python-format
 msgid "Invalid cache: %(value)r (use “disk”, “ram”, “true” or “false”)."
 msgstr "cache inválido: %(value)r (use «disk», «ram», «true» o «false»)."
 
-#: src/polyx/gui/trainer/state.py:456
+#: src/polyx/gui/trainer/state.py:523
 msgid "Valid dataset: splits, labels and classes all correct."
 msgstr "Dataset válido: splits, labels y clases correctos."
 
-#: src/polyx/gui/trainer/state.py:418
+#: src/polyx/gui/trainer/state.py:485
 #, python-format
 msgid "%(name)s out of range: %(value)s (use a value in [0, 1])."
 msgstr "%(name)s fuera de rango: %(value)s (use un valor en [0, 1])."
 
-#: src/polyx/gui/trainer/state.py:439
+#: src/polyx/gui/trainer/state.py:506
 #, python-format
 msgid "Could not analyse the dataset: %(error)s"
 msgstr "No se pudo analizar el dataset: %(error)s"
 
-#: src/polyx/gui/trainer/state.py:447
+#: src/polyx/gui/trainer/state.py:514
 #, python-format
 msgid "[warning] %(message)s"
 msgstr "[aviso] %(message)s"
@@ -4974,19 +4974,19 @@ msgstr "[aviso] %(message)s"
 msgid "Augmentation"
 msgstr "Augmentación"
 
-#: src/polyx/gui/trainer/pages/train.py:139 src/polyx/gui/trainer/window.py:31
+#: src/polyx/gui/trainer/pages/train.py:148 src/polyx/gui/trainer/window.py:31
 msgid "Train"
 msgstr "Entrenar"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:61 src/polyx/gui/trainer/window.py:32
+#: src/polyx/gui/trainer/pages/evaluate.py:70 src/polyx/gui/trainer/window.py:32
 msgid "Evaluate"
 msgstr "Evaluar"
 
-#: src/polyx/gui/trainer/window.py:101
+#: src/polyx/gui/trainer/window.py:109
 msgid "● Training…"
 msgstr "● Entrenando…"
 
-#: src/polyx/gui/trainer/window.py:177
+#: src/polyx/gui/trainer/window.py:185
 msgid ""
 "Designed by\n"
 "Cristofher Ferrada\n"
@@ -4996,15 +4996,15 @@ msgstr ""
 "Cristofher Ferrada\n"
 "2026"
 
-#: src/polyx/gui/trainer/window.py:154
+#: src/polyx/gui/trainer/window.py:162
 msgid "YOLO Trainer"
 msgstr "Entrenador YOLO"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:49
+#: src/polyx/gui/trainer/pages/augmentation.py:58
 msgid "Data augmentation"
 msgstr "Augmentación de datos"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:50
+#: src/polyx/gui/trainer/pages/augmentation.py:59
 msgid ""
 "Artificially increases the variety of the dataset. Useful for small datasets (< 500 images). Too"
 " much augmentation and the model will not converge; too little and it overfits."
@@ -5012,11 +5012,11 @@ msgstr ""
 "Aumenta artificialmente la variedad del dataset. Útil para datasets pequeños (< 500 imágenes). "
 "Demasiado aug = el modelo no converge; muy poco = sobreajuste."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:58
+#: src/polyx/gui/trainer/pages/augmentation.py:67
 msgid "Augmentation level"
 msgstr "Nivel de augmentación"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:74
+#: src/polyx/gui/trainer/pages/augmentation.py:83
 msgid ""
 "<b>None</b>: no transformations. &nbsp; <b>Light</b>: flips and HSV jitter only. &nbsp; "
 "<b>Medium</b> (recommended): + mosaic, light mixup. &nbsp; <b>Strong</b>: + aggressive copy-"
@@ -5025,15 +5025,15 @@ msgstr ""
 "<b>Ninguno</b>: sin transformaciones. &nbsp; <b>Suave</b>: solo flips y jitter HSV. &nbsp; "
 "<b>Medio</b> (recomendado): + mosaic, mixup ligero. &nbsp; <b>Fuerte</b>: + copy-paste agresivo."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:85
+#: src/polyx/gui/trainer/pages/augmentation.py:94
 msgid "Manual sliders (advanced)"
 msgstr "Sliders manuales (avanzado)"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:108
+#: src/polyx/gui/trainer/pages/augmentation.py:117
 msgid "Recommendations"
 msgstr "Recomendaciones"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:110
+#: src/polyx/gui/trainer/pages/augmentation.py:119
 msgid ""
 "• <b>Small dataset (&lt; 500 imgs)</b>: use Strong. More synthetic variety makes up for few "
 "examples.<br>• <b>PET/PP/LDPE microplastics</b>: do <b>NOT</b> use a high HSV-H: color is the "
@@ -5046,43 +5046,43 @@ msgstr ""
 "pista principal.<br>• <b>Copy-paste</b> funciona muy bien si el fondo es uniforme (como un "
 "filtro).<br>• Si el modelo no converge (mAP no sube), baja el nivel a Suave o Ninguno."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:61
+#: src/polyx/gui/trainer/pages/augmentation.py:70
 msgid "Level:"
 msgstr "Nivel:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:88
+#: src/polyx/gui/trainer/pages/augmentation.py:97
 msgid "HSV-H (hue):"
 msgstr "HSV-H (tono):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:89
+#: src/polyx/gui/trainer/pages/augmentation.py:98
 msgid "HSV-S (saturation):"
 msgstr "HSV-S (saturación):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:90
+#: src/polyx/gui/trainer/pages/augmentation.py:99
 msgid "HSV-V (value):"
 msgstr "HSV-V (valor):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:91
+#: src/polyx/gui/trainer/pages/augmentation.py:100
 msgid "Fliplr (horizontal):"
 msgstr "Fliplr (horizontal):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:92
+#: src/polyx/gui/trainer/pages/augmentation.py:101
 msgid "Mosaic:"
 msgstr "Mosaico:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:93
+#: src/polyx/gui/trainer/pages/augmentation.py:102
 msgid "Mixup:"
 msgstr "Mixup:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:94
+#: src/polyx/gui/trainer/pages/augmentation.py:103
 msgid "Copy-paste:"
 msgstr "Copiar-pegar:"
 
-#: src/polyx/gui/trainer/pages/compare.py:61
+#: src/polyx/gui/trainer/pages/compare.py:70
 msgid "Compare runs"
 msgstr "Comparar runs"
 
-#: src/polyx/gui/trainer/pages/compare.py:62
+#: src/polyx/gui/trainer/pages/compare.py:71
 msgid ""
 "A table of every previous training run in runs_train/. Useful for comparing configurations and "
 "picking the best model."
@@ -5090,27 +5090,27 @@ msgstr ""
 "Tabla con todos los entrenamientos anteriores en runs_train/. Útil para comparar configuraciones"
 " y elegir el mejor modelo."
 
-#: src/polyx/gui/trainer/pages/compare.py:69
+#: src/polyx/gui/trainer/pages/compare.py:78
 msgid "Available runs"
 msgstr "Runs disponibles"
 
-#: src/polyx/gui/trainer/pages/compare.py:71
+#: src/polyx/gui/trainer/pages/compare.py:80
 msgid "Refresh list"
 msgstr "Refrescar lista"
 
-#: src/polyx/gui/trainer/pages/compare.py:75
+#: src/polyx/gui/trainer/pages/compare.py:84
 msgid "Open the runs_train/ folder"
 msgstr "Abrir carpeta runs_train/"
 
-#: src/polyx/gui/trainer/pages/compare.py:86 src/polyx/gui/trainer/pages/summary.py:114
+#: src/polyx/gui/trainer/pages/compare.py:95 src/polyx/gui/trainer/pages/summary.py:115
 msgid "Epochs"
 msgstr "Épocas"
 
-#: src/polyx/gui/trainer/pages/compare.py:91
+#: src/polyx/gui/trainer/pages/compare.py:100
 msgid "Box loss"
 msgstr "Box loss"
 
-#: src/polyx/gui/trainer/pages/dataset.py:70
+#: src/polyx/gui/trainer/pages/dataset.py:81
 msgid ""
 "Load your data.yaml. We validate the structure, count images and show a preview with boxes. If "
 "your dataset is not divided, use Auto-split."
@@ -5118,55 +5118,55 @@ msgstr ""
 "Carga tu data.yaml. Validamos la estructura, contamos imágenes y mostramos una vista previa con "
 "cajas. Si tu dataset no está dividido, usa Auto-split."
 
-#: src/polyx/gui/trainer/pages/dataset.py:64 src/polyx/gui/trainer/pages/dataset.py:343
+#: src/polyx/gui/trainer/pages/dataset.py:64 src/polyx/gui/trainer/pages/dataset.py:354
 msgid "(empty)"
 msgstr "(vacío)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:78
+#: src/polyx/gui/trainer/pages/dataset.py:89
 msgid "data.yaml"
 msgstr "data.yaml"
 
-#: src/polyx/gui/trainer/pages/dataset.py:82
+#: src/polyx/gui/trainer/pages/dataset.py:93
 msgid "Path to data.yaml…"
 msgstr "Ruta a data.yaml…"
 
-#: src/polyx/gui/trainer/pages/dataset.py:91 src/polyx/gui/trainer/pages/dataset.py:399
+#: src/polyx/gui/trainer/pages/dataset.py:102 src/polyx/gui/trainer/pages/dataset.py:410
 msgid "No data.yaml loaded."
 msgstr "Sin data.yaml cargado."
 
-#: src/polyx/gui/trainer/pages/dataset.py:97
+#: src/polyx/gui/trainer/pages/dataset.py:108
 msgid "Counts per split"
 msgstr "Conteos por split"
 
-#: src/polyx/gui/trainer/pages/dataset.py:101
+#: src/polyx/gui/trainer/pages/dataset.py:112
 msgid "Train: —"
 msgstr "Train: —"
 
-#: src/polyx/gui/trainer/pages/dataset.py:103
+#: src/polyx/gui/trainer/pages/dataset.py:114
 msgid "Val: —"
 msgstr "Val: —"
 
-#: src/polyx/gui/trainer/pages/dataset.py:105
+#: src/polyx/gui/trainer/pages/dataset.py:116
 msgid "Test: —"
 msgstr "Test: —"
 
-#: src/polyx/gui/trainer/pages/dataset.py:107
+#: src/polyx/gui/trainer/pages/dataset.py:118
 msgid "Classes: —"
 msgstr "Clases: —"
 
-#: src/polyx/gui/trainer/pages/dataset.py:115
+#: src/polyx/gui/trainer/pages/dataset.py:126
 msgid "Preview (6 random images with boxes)"
 msgstr "Vista previa (6 imágenes random con cajas)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:124
+#: src/polyx/gui/trainer/pages/dataset.py:135
 msgid "6 more"
 msgstr "Otras 6"
 
-#: src/polyx/gui/trainer/pages/dataset.py:131
+#: src/polyx/gui/trainer/pages/dataset.py:142
 msgid "Auto-split (if your dataset is not divided)"
 msgstr "Auto-split (si tu dataset no está dividido)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:133
+#: src/polyx/gui/trainer/pages/dataset.py:144
 msgid ""
 "Takes a folder with images/ and labels/ and generates train/val/test automatically with a new "
 "data.yaml. It does not move files: it uses .txt lists."
@@ -5174,143 +5174,143 @@ msgstr ""
 "Toma una carpeta con images/ y labels/ y genera train/val/test automáticamente con un nuevo "
 "data.yaml. No mueve archivos: usa listas .txt."
 
-#: src/polyx/gui/trainer/pages/dataset.py:144
+#: src/polyx/gui/trainer/pages/dataset.py:155
 msgid "Root folder containing images/ and labels/…"
 msgstr "Carpeta raíz con images/ y labels/…"
 
-#: src/polyx/gui/trainer/pages/dataset.py:170
+#: src/polyx/gui/trainer/pages/dataset.py:181
 msgid "Auto-split + generate data.yaml"
 msgstr "Auto-split + generar data.yaml"
 
-#: src/polyx/gui/trainer/pages/dataset.py:183
+#: src/polyx/gui/trainer/pages/dataset.py:194
 msgid "Dataset validation"
 msgstr "Validación del dataset"
 
-#: src/polyx/gui/trainer/pages/dataset.py:185
+#: src/polyx/gui/trainer/pages/dataset.py:196
 msgid "Checks that the dataset is sound before training. It runs automatically when data.yaml is loaded."
 msgstr ""
 "Verifica que el dataset sea correcto antes de entrenar. Se comprueba automáticamente al cargar "
 "data.yaml."
 
-#: src/polyx/gui/trainer/pages/dataset.py:196
+#: src/polyx/gui/trainer/pages/dataset.py:207
 msgid "data.yaml loaded and valid"
 msgstr "data.yaml cargado y válido"
 
-#: src/polyx/gui/trainer/pages/dataset.py:197
+#: src/polyx/gui/trainer/pages/dataset.py:208
 msgid "Train split with images"
 msgstr "Split train con imágenes"
 
-#: src/polyx/gui/trainer/pages/dataset.py:198
+#: src/polyx/gui/trainer/pages/dataset.py:209
 msgid "Val split with images"
 msgstr "Split val con imágenes"
 
-#: src/polyx/gui/trainer/pages/dataset.py:199
+#: src/polyx/gui/trainer/pages/dataset.py:210
 msgid "Labels found (≥ 80 %)"
 msgstr "Etiquetas encontradas (≥ 80 %)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:200
+#: src/polyx/gui/trainer/pages/dataset.py:211
 msgid "Classes defined in YAML"
 msgstr "Clases definidas en YAML"
 
-#: src/polyx/gui/trainer/pages/dataset.py:201
+#: src/polyx/gui/trainer/pages/dataset.py:212
 msgid "Valid training parameters"
 msgstr "Parámetros de entrenamiento válidos"
 
-#: src/polyx/gui/trainer/pages/dataset.py:216
+#: src/polyx/gui/trainer/pages/dataset.py:227
 msgid "Validate now"
 msgstr "Validar ahora"
 
-#: src/polyx/gui/trainer/pages/dataset.py:222
+#: src/polyx/gui/trainer/pages/dataset.py:233
 msgid "In-depth analysis"
 msgstr "Análisis profundo"
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
+#: src/polyx/gui/trainer/pages/dataset.py:271 src/polyx/gui/trainer/pages/evaluate.py:165
 msgid "Select data.yaml"
 msgstr "Seleccionar data.yaml"
 
-#: src/polyx/gui/trainer/pages/dataset.py:260 src/polyx/gui/trainer/pages/evaluate.py:156
+#: src/polyx/gui/trainer/pages/dataset.py:271 src/polyx/gui/trainer/pages/evaluate.py:165
 msgid "YAML (*.yaml *.yml)"
 msgstr "YAML (*.yaml *.yml)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:267
+#: src/polyx/gui/trainer/pages/dataset.py:278
 msgid "Root folder with images/ and labels/"
 msgstr "Carpeta raíz con images/ y labels/"
 
-#: src/polyx/gui/trainer/pages/dataset.py:525 src/polyx/gui/trainer/pages/dataset.py:532
-#: src/polyx/gui/trainer/pages/dataset.py:542 src/polyx/gui/trainer/pages/dataset.py:548
-#: src/polyx/gui/trainer/pages/dataset.py:592
+#: src/polyx/gui/trainer/pages/dataset.py:536 src/polyx/gui/trainer/pages/dataset.py:543
+#: src/polyx/gui/trainer/pages/dataset.py:553 src/polyx/gui/trainer/pages/dataset.py:559
+#: src/polyx/gui/trainer/pages/dataset.py:603
 msgid "Auto-split"
 msgstr "Auto-split"
 
-#: src/polyx/gui/trainer/pages/dataset.py:154
+#: src/polyx/gui/trainer/pages/dataset.py:165
 msgid "Train %:"
 msgstr "Train %:"
 
-#: src/polyx/gui/trainer/pages/dataset.py:159
+#: src/polyx/gui/trainer/pages/dataset.py:170
 msgid "Val %:"
 msgstr "Val %:"
 
-#: src/polyx/gui/trainer/pages/dataset.py:164
+#: src/polyx/gui/trainer/pages/dataset.py:175
 msgid "Test %:"
 msgstr "Test %:"
 
-#: src/polyx/gui/trainer/pages/dataset.py:277
+#: src/polyx/gui/trainer/pages/dataset.py:288
 msgid "✗ File not found."
 msgstr "✗ Archivo no encontrado."
 
-#: src/polyx/gui/trainer/pages/dataset.py:303
+#: src/polyx/gui/trainer/pages/dataset.py:314
 #, python-format
 msgid "Train: %(count)d"
 msgstr "Train: %(count)d"
 
-#: src/polyx/gui/trainer/pages/dataset.py:304
+#: src/polyx/gui/trainer/pages/dataset.py:315
 #, python-format
 msgid "Val: %(count)d"
 msgstr "Val: %(count)d"
 
-#: src/polyx/gui/trainer/pages/dataset.py:305
+#: src/polyx/gui/trainer/pages/dataset.py:316
 #, python-format
 msgid "Test: %(count)d"
 msgstr "Test: %(count)d"
 
-#: src/polyx/gui/trainer/pages/dataset.py:307
+#: src/polyx/gui/trainer/pages/dataset.py:318
 #, python-format
 msgid "Classes (%(count)d): %(names)s"
 msgstr "Clases (%(count)d): %(names)s"
 
-#: src/polyx/gui/trainer/pages/dataset.py:418
+#: src/polyx/gui/trainer/pages/dataset.py:429
 msgid "No images in train."
 msgstr "Sin imágenes en train."
 
-#: src/polyx/gui/trainer/pages/dataset.py:426
+#: src/polyx/gui/trainer/pages/dataset.py:437
 msgid "No images in val."
 msgstr "Sin imágenes en val."
 
-#: src/polyx/gui/trainer/pages/dataset.py:446
+#: src/polyx/gui/trainer/pages/dataset.py:457
 msgid "Could not access the train split."
 msgstr "No se pudo acceder al split train."
 
-#: src/polyx/gui/trainer/pages/dataset.py:455
+#: src/polyx/gui/trainer/pages/dataset.py:466
 msgid "The YAML has no 'names' key."
 msgstr "No hay clave 'names' en el YAML."
 
-#: src/polyx/gui/trainer/pages/dataset.py:479
+#: src/polyx/gui/trainer/pages/dataset.py:490
 msgid "Model, hyperparameters and augmentation within range."
 msgstr "Modelo, hiperparámetros y augmentación dentro de rango."
 
-#: src/polyx/gui/trainer/pages/dataset.py:525
+#: src/polyx/gui/trainer/pages/dataset.py:536
 msgid "Select the root folder first."
 msgstr "Selecciona la carpeta raíz primero."
 
-#: src/polyx/gui/trainer/pages/dataset.py:542
+#: src/polyx/gui/trainer/pages/dataset.py:553
 msgid "No images were found in images/."
 msgstr "No se encontraron imágenes en images/."
 
-#: src/polyx/gui/trainer/pages/dataset.py:548
+#: src/polyx/gui/trainer/pages/dataset.py:559
 msgid "The percentages add up to more than 100."
 msgstr "Los porcentajes suman > 100."
 
-#: src/polyx/gui/trainer/pages/dataset.py:593
+#: src/polyx/gui/trainer/pages/dataset.py:604
 #, python-format
 msgid ""
 "Ready:\n"
@@ -5327,7 +5327,7 @@ msgstr ""
 "\n"
 "Generado: %(path)s"
 
-#: src/polyx/gui/trainer/pages/dataset.py:328
+#: src/polyx/gui/trainer/pages/dataset.py:339
 msgid ""
 "(the train folder\n"
 "was not found)"
@@ -5335,7 +5335,7 @@ msgstr ""
 "(no se encontró\n"
 "la carpeta de train)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:334
+#: src/polyx/gui/trainer/pages/dataset.py:345
 msgid ""
 "(no images\n"
 "in train)"
@@ -5343,58 +5343,58 @@ msgstr ""
 "(sin imágenes\n"
 "en train)"
 
-#: src/polyx/gui/trainer/pages/dataset.py:415
+#: src/polyx/gui/trainer/pages/dataset.py:426
 #, python-format
 msgid "%(count)s image in train."
 msgid_plural "%(count)s images in train."
 msgstr[0] "%(count)s imagen en train."
 msgstr[1] "%(count)s imágenes en train."
 
-#: src/polyx/gui/trainer/pages/dataset.py:423
+#: src/polyx/gui/trainer/pages/dataset.py:434
 #, python-format
 msgid "%(count)s image in val."
 msgid_plural "%(count)s images in val."
 msgstr[0] "%(count)s imagen en val."
 msgstr[1] "%(count)s imágenes en val."
 
-#: src/polyx/gui/trainer/pages/dataset.py:444
+#: src/polyx/gui/trainer/pages/dataset.py:455
 msgid "No images were found to review."
 msgstr "No se encontraron imágenes para revisar."
 
-#: src/polyx/gui/trainer/pages/dataset.py:453
+#: src/polyx/gui/trainer/pages/dataset.py:464
 #, python-format
 msgid "Classes: %(names)s"
 msgstr "Clases: %(names)s"
 
-#: src/polyx/gui/trainer/pages/dataset.py:503
+#: src/polyx/gui/trainer/pages/dataset.py:514
 msgid "  ⚠️ no val"
 msgstr "  ⚠️ sin val"
 
-#: src/polyx/gui/trainer/pages/dataset.py:506
+#: src/polyx/gui/trainer/pages/dataset.py:517
 msgid "Distribution per class &nbsp; — &nbsp; "
 msgstr "Distribución por clase &nbsp; — &nbsp; "
 
-#: src/polyx/gui/trainer/pages/dataset.py:533
+#: src/polyx/gui/trainer/pages/dataset.py:544
 #, python-format
 msgid "Does not exist: %(path)s. You need images/ and labels/ inside the folder."
 msgstr "No existe %(path)s. Necesitas images/ y labels/ dentro de la carpeta."
 
-#: src/polyx/gui/trainer/pages/dataset.py:284
+#: src/polyx/gui/trainer/pages/dataset.py:295
 #, python-format
 msgid "✗ Error parsing YAML: %(error)s"
 msgstr "✗ Error parseando YAML: %(error)s"
 
-#: src/polyx/gui/trainer/pages/dataset.py:440
+#: src/polyx/gui/trainer/pages/dataset.py:451
 #, python-format
 msgid "%(pct).0f %% of images have a label (%(with_label)s/%(reviewed)s reviewed)."
 msgstr "%(pct).0f %% de imágenes tienen label (%(with_label)s/%(reviewed)s revisadas)."
 
-#: src/polyx/gui/trainer/pages/dataset.py:490
+#: src/polyx/gui/trainer/pages/dataset.py:501
 #, python-format
 msgid "Could not analyse: %(error)s"
 msgstr "No se pudo analizar: %(error)s"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:62
+#: src/polyx/gui/trainer/pages/evaluate.py:71
 msgid ""
 "Validates any .pt model against a YOLO dataset (data.yaml). Useful for checking the quality of a"
 " best.pt on a test set other than the training one."
@@ -5402,65 +5402,65 @@ msgstr ""
 "Valida cualquier modelo .pt sobre un dataset YOLO (data.yaml). Útil para comprobar la calidad de"
 " un best.pt sobre un test set distinto al de entrenamiento."
 
-#: src/polyx/gui/trainer/pages/evaluate.py:70
+#: src/polyx/gui/trainer/pages/evaluate.py:79
 msgid "Configuration"
 msgstr "Configuración"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:108
+#: src/polyx/gui/trainer/pages/evaluate.py:117
 msgid "Start validation"
 msgstr "Iniciar validación"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:125
+#: src/polyx/gui/trainer/pages/evaluate.py:134
 msgid "Box precision"
 msgstr "Precisión de cajas"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:126
+#: src/polyx/gui/trainer/pages/evaluate.py:135
 msgid "Box recall"
 msgstr "Exhaustividad de cajas"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:138 src/polyx/gui/trainer/pages/export.py:130
-#: src/polyx/gui/trainer/pages/train.py:284
+#: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:139
+#: src/polyx/gui/trainer/pages/train.py:293
 msgid "Log"
 msgstr "Registro"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:159 src/polyx/gui/trainer/pages/export.py:153
 msgid "Select .pt"
 msgstr "Seleccionar .pt"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:150 src/polyx/gui/trainer/pages/export.py:144
+#: src/polyx/gui/trainer/pages/evaluate.py:159 src/polyx/gui/trainer/pages/export.py:153
 msgid "Weights (*.pt)"
 msgstr "Pesos (*.pt)"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:182 src/polyx/gui/trainer/pages/export.py:181
-#: src/polyx/gui/trainer/pages/summary.py:315
+#: src/polyx/gui/trainer/pages/evaluate.py:191 src/polyx/gui/trainer/pages/export.py:190
+#: src/polyx/gui/trainer/pages/summary.py:324
 msgid "Failed"
 msgstr "Falló"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:195
+#: src/polyx/gui/trainer/pages/evaluate.py:204
 msgid "[OK] Validation completed."
 msgstr "[OK] Validación completada."
 
-#: src/polyx/gui/trainer/pages/evaluate.py:84
+#: src/polyx/gui/trainer/pages/evaluate.py:93
 msgid "data.yaml:"
 msgstr "data.yaml:"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:101
+#: src/polyx/gui/trainer/pages/evaluate.py:110
 msgid "device:"
 msgstr "device:"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:174 src/polyx/gui/trainer/pages/export.py:167
 msgid "Model missing"
 msgstr "Falta modelo"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:165 src/polyx/gui/trainer/pages/export.py:158
+#: src/polyx/gui/trainer/pages/evaluate.py:174 src/polyx/gui/trainer/pages/export.py:167
 msgid "Select a valid .pt file."
 msgstr "Selecciona un .pt válido."
 
-#: src/polyx/gui/trainer/pages/evaluate.py:168
+#: src/polyx/gui/trainer/pages/evaluate.py:177
 msgid "Dataset missing"
 msgstr "Falta dataset"
 
-#: src/polyx/gui/trainer/pages/evaluate.py:168
+#: src/polyx/gui/trainer/pages/evaluate.py:177
 msgid "Select a valid data.yaml."
 msgstr "Selecciona un data.yaml válido."
 
@@ -5474,11 +5474,11 @@ msgstr "Cargando %(weights)s"
 msgid "Validating %(dataset)s (imgsz=%(size)s)"
 msgstr "Validando %(dataset)s (imgsz=%(size)s)"
 
-#: src/polyx/gui/trainer/pages/export.py:68
+#: src/polyx/gui/trainer/pages/export.py:77
 msgid "Export model"
 msgstr "Exportar modelo"
 
-#: src/polyx/gui/trainer/pages/export.py:69
+#: src/polyx/gui/trainer/pages/export.py:78
 msgid ""
 "Converts the trained model to other production formats: ONNX (portable), TensorRT (fast on "
 "NVIDIA), TFLite (mobile), CoreML (Apple), and so on."
@@ -5510,36 +5510,36 @@ msgstr "Mobile/Edge devices."
 msgid "Apple Silicon (M1/M2/M3) and iOS."
 msgstr "Apple Silicon (M1/M2/M3) y iOS."
 
-#: src/polyx/gui/trainer/pages/export.py:77
+#: src/polyx/gui/trainer/pages/export.py:86
 msgid "Model to export"
 msgstr "Modelo a exportar"
 
-#: src/polyx/gui/trainer/pages/export.py:94
+#: src/polyx/gui/trainer/pages/export.py:103
 msgid "Format and options"
 msgstr "Formato y opciones"
 
-#: src/polyx/gui/trainer/pages/export.py:109
+#: src/polyx/gui/trainer/pages/export.py:118
 msgid "FP16 (half precision)"
 msgstr "FP16 (half precision)"
 
-#: src/polyx/gui/trainer/pages/export.py:176
+#: src/polyx/gui/trainer/pages/export.py:185
 msgid "Export finished"
 msgstr "Exportación lista"
 
-#: src/polyx/gui/trainer/pages/export.py:79
+#: src/polyx/gui/trainer/pages/export.py:88
 msgid "Weights .pt:"
 msgstr "Pesos .pt:"
 
-#: src/polyx/gui/trainer/pages/export.py:98
+#: src/polyx/gui/trainer/pages/export.py:107
 msgid "Format:"
 msgstr "Formato:"
 
-#: src/polyx/gui/trainer/pages/export.py:173
+#: src/polyx/gui/trainer/pages/export.py:182
 #, python-format
 msgid "[OK] Exported: %(path)s"
 msgstr "[OK] Exportado: %(path)s"
 
-#: src/polyx/gui/trainer/pages/export.py:177
+#: src/polyx/gui/trainer/pages/export.py:186
 #, python-format
 msgid ""
 "File generated:\n"
@@ -5548,11 +5548,11 @@ msgstr ""
 "Archivo generado:\n"
 "%(path)s"
 
-#: src/polyx/gui/trainer/pages/model.py:35
+#: src/polyx/gui/trainer/pages/model.py:45
 msgid "Select model"
 msgstr "Seleccionar modelo"
 
-#: src/polyx/gui/trainer/pages/model.py:36
+#: src/polyx/gui/trainer/pages/model.py:46
 msgid ""
 "Pick the preset that fits your case, or customize family and size. The 'Balanced' preset is "
 "recommended for most projects."
@@ -5580,11 +5580,11 @@ msgstr "Más preciso, requiere GPU potente."
 msgid "The most accurate, very slow without a good GPU."
 msgstr "El más preciso, muy lento sin GPU buena."
 
-#: src/polyx/gui/trainer/pages/model.py:44
+#: src/polyx/gui/trainer/pages/model.py:54
 msgid "Quick preset"
 msgstr "Preset rápido"
 
-#: src/polyx/gui/trainer/pages/model.py:46
+#: src/polyx/gui/trainer/pages/model.py:56
 msgid ""
 "Applies a tested set of parameters in one click. Changing it afterwards in 'Parameters' marks it"
 " as Custom."
@@ -5592,19 +5592,19 @@ msgstr ""
 "Aplica un conjunto de parámetros probados con un clic. Cambiarlo después en 'Parámetros' marca "
 "como Personalizado."
 
-#: src/polyx/gui/trainer/pages/model.py:70
+#: src/polyx/gui/trainer/pages/model.py:80
 msgid "Family and size"
 msgstr "Familia y tamaño"
 
-#: src/polyx/gui/trainer/pages/model.py:106
+#: src/polyx/gui/trainer/pages/model.py:116
 msgid "Train both architectures (v8 and v11) with the same configuration"
 msgstr "Entrenar ambas arquitecturas (v8 y v11) con la misma configuración"
 
-#: src/polyx/gui/trainer/pages/model.py:122
+#: src/polyx/gui/trainer/pages/model.py:132
 msgid "Also save the best weights for the real dataset"
 msgstr "Guardar también el mejor peso para el conjunto real"
 
-#: src/polyx/gui/trainer/pages/model.py:131
+#: src/polyx/gui/trainer/pages/model.py:141
 msgid ""
 "When it finishes there are three sets of weights in the run folder: <b>best_sintetico.pt</b>, "
 "<b>best_real.pt</b> and <b>last.pt</b> (this last one is what you use to resume training)."
@@ -5612,11 +5612,11 @@ msgstr ""
 "Al terminar quedan tres pesos en la carpeta del run: <b>best_sintetico.pt</b>, "
 "<b>best_real.pt</b> y <b>last.pt</b> (este último sirve para reanudar el entrenamiento)."
 
-#: src/polyx/gui/trainer/pages/model.py:142
+#: src/polyx/gui/trainer/pages/model.py:152
 msgid "Custom weights (optional)"
 msgstr "Pesos personalizados (opcional)"
 
-#: src/polyx/gui/trainer/pages/model.py:144
+#: src/polyx/gui/trainer/pages/model.py:154
 msgid ""
 "If you have an already-trained .pt and want to continue from it, select it. Leave empty to use "
 "the base model of the chosen family/size."
@@ -5624,31 +5624,31 @@ msgstr ""
 "Si tienes un .pt ya entrenado y quieres seguir desde ahí, selecciónalo. Deja vacío para usar el "
 "modelo base de la familia/tamaño elegidos."
 
-#: src/polyx/gui/trainer/pages/model.py:155
+#: src/polyx/gui/trainer/pages/model.py:165
 msgid "Path to a .pt file to continue training from…"
 msgstr "Ruta a un .pt para continuar el entrenamiento…"
 
-#: src/polyx/gui/trainer/pages/model.py:223
+#: src/polyx/gui/trainer/pages/model.py:233
 msgid "Select .pt weights"
 msgstr "Seleccionar pesos .pt"
 
-#: src/polyx/gui/trainer/pages/model.py:223
+#: src/polyx/gui/trainer/pages/model.py:233
 msgid "PyTorch weights (*.pt)"
 msgstr "Pesos PyTorch (*.pt)"
 
-#: src/polyx/gui/trainer/pages/model.py:56
+#: src/polyx/gui/trainer/pages/model.py:66
 msgid "Preset:"
 msgstr "Preset:"
 
-#: src/polyx/gui/trainer/pages/model.py:73
+#: src/polyx/gui/trainer/pages/model.py:83
 msgid "Family:"
 msgstr "Familia:"
 
-#: src/polyx/gui/trainer/pages/model.py:82
+#: src/polyx/gui/trainer/pages/model.py:92
 msgid "Size:"
 msgstr "Tamaño:"
 
-#: src/polyx/gui/trainer/pages/model.py:203
+#: src/polyx/gui/trainer/pages/model.py:213
 #, python-format
 msgid ""
 "<b>%(weights)s</b> will be trained one after the other, with identical imgsz, batch, epochs, "
@@ -5661,7 +5661,7 @@ msgstr ""
 "hiperparámetros.<br>Tarda <b>el doble</b>: van en secuencia porque comparten GPU. Al terminar, "
 "la comparación sale en el log y en la pestaña Comparar."
 
-#: src/polyx/gui/trainer/pages/model.py:210
+#: src/polyx/gui/trainer/pages/model.py:220
 #, python-format
 msgid ""
 "Only <b>%(model)s</b> will be trained. Tick the box to also train the other family and compare "
@@ -5670,11 +5670,11 @@ msgstr ""
 "Se entrenará solo <b>%(model)s</b>. Marca la casilla para entrenar también la otra familia y "
 "compararlas en igualdad de condiciones."
 
-#: src/polyx/gui/trainer/pages/parameters.py:58
+#: src/polyx/gui/trainer/pages/parameters.py:68
 msgid "Training parameters"
 msgstr "Parámetros de entrenamiento"
 
-#: src/polyx/gui/trainer/pages/parameters.py:59
+#: src/polyx/gui/trainer/pages/parameters.py:69
 msgid ""
 "Every parameter has a hint explaining it. The defaults are sensible for microplastics. If you "
 "change anything, the preset switches to 'Custom'."
@@ -5682,35 +5682,35 @@ msgstr ""
 "Cada parámetro tiene un hint con su explicación. Los valores por defecto son sensatos para "
 "microplásticos. Si tocas algo, el preset cambia a 'Personalizado'."
 
-#: src/polyx/gui/trainer/pages/parameters.py:67
+#: src/polyx/gui/trainer/pages/parameters.py:77
 msgid "Basic configuration"
 msgstr "Configuración básica"
 
-#: src/polyx/gui/trainer/pages/parameters.py:131
+#: src/polyx/gui/trainer/pages/parameters.py:141
 msgid "Maximize imgsz for my GPU"
 msgstr "Maximizar imgsz para mi GPU"
 
-#: src/polyx/gui/trainer/pages/parameters.py:134
+#: src/polyx/gui/trainer/pages/parameters.py:144
 msgid "Detecting GPU…"
 msgstr "Detectando GPU…"
 
-#: src/polyx/gui/trainer/pages/parameters.py:140
+#: src/polyx/gui/trainer/pages/parameters.py:150
 msgid "Detect GPU / VRAM"
 msgstr "Detectar GPU / VRAM"
 
-#: src/polyx/gui/trainer/pages/parameters.py:145
+#: src/polyx/gui/trainer/pages/parameters.py:155
 msgid "Suggest MAXIMUM imgsz"
 msgstr "Sugerir imgsz MÁXIMO"
 
-#: src/polyx/gui/trainer/pages/parameters.py:155
+#: src/polyx/gui/trainer/pages/parameters.py:165
 msgid "Suggest batch for my GPU"
 msgstr "Sugerir batch para mi GPU"
 
-#: src/polyx/gui/trainer/pages/parameters.py:163
+#: src/polyx/gui/trainer/pages/parameters.py:173
 msgid "Optimize everything (imgsz → batch → speed)"
 msgstr "Optimizar todo (imgsz → batch → velocidad)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:171
+#: src/polyx/gui/trainer/pages/parameters.py:181
 msgid ""
 "Sets imgsz to the maximum the card can take (without exceeding the dataset's native resolution),"
 " then raises the batch with what is left, and finally tunes AMP, workers and cache. In that "
@@ -5719,43 +5719,43 @@ msgstr ""
 "Fija imgsz al máximo que aguanta la tarjeta (sin pasar de la resolución nativa del dataset), "
 "después sube el batch con lo que sobre, y al final ajusta AMP, workers y cache. En ese orden."
 
-#: src/polyx/gui/trainer/pages/parameters.py:178 src/polyx/gui/trainer/pages/parameters.py:627
+#: src/polyx/gui/trainer/pages/parameters.py:188 src/polyx/gui/trainer/pages/parameters.py:637
 msgid "VRAM estimate: —"
 msgstr "Estimación de VRAM: —"
 
-#: src/polyx/gui/trainer/pages/parameters.py:186
+#: src/polyx/gui/trainer/pages/parameters.py:196
 msgid "Optimizer and learning rate"
 msgstr "Optimizador y learning rate"
 
-#: src/polyx/gui/trainer/pages/parameters.py:237
+#: src/polyx/gui/trainer/pages/parameters.py:247
 msgid "Cosine LR (cosine schedule)"
 msgstr "Cosine LR (curva coseno)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:241
+#: src/polyx/gui/trainer/pages/parameters.py:251
 msgid "AMP (Mixed Precision FP16)"
 msgstr "AMP (Mixed Precision FP16)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:249
+#: src/polyx/gui/trainer/pages/parameters.py:259
 msgid "Early stopping and checkpoints"
 msgstr "Early stopping y checkpoints"
 
-#: src/polyx/gui/trainer/pages/parameters.py:271
+#: src/polyx/gui/trainer/pages/parameters.py:281
 msgid "Hardware and I/O"
 msgstr "Hardware e I/O"
 
-#: src/polyx/gui/trainer/pages/parameters.py:288
+#: src/polyx/gui/trainer/pages/parameters.py:298
 msgid "empty = auto date"
 msgstr "vacío = auto-fecha"
 
-#: src/polyx/gui/trainer/pages/parameters.py:301
+#: src/polyx/gui/trainer/pages/parameters.py:311
 msgid "⌛  Detecting GPU in the background (may take 10–30 s the first time)…"
 msgstr "⌛  Detectando GPU en background (puede tardar 10–30 s la primera vez)…"
 
-#: src/polyx/gui/trainer/pages/parameters.py:525
+#: src/polyx/gui/trainer/pages/parameters.py:535
 msgid "No usable GPU, so there is nothing to optimise: on CPU the practical ceiling is imgsz 640."
 msgstr "No hay GPU utilizable, así que no hay nada que optimizar: en CPU el techo práctico es imgsz 640."
 
-#: src/polyx/gui/trainer/pages/parameters.py:577
+#: src/polyx/gui/trainer/pages/parameters.py:587
 #, python-format
 msgid ""
 "imgsz <b>%(imgsz)d</b> → batch <b>%(batch)d</b> → AMP on, %(workers)d workers, cache %(cache)s. "
@@ -5764,7 +5764,7 @@ msgstr ""
 "imgsz <b>%(imgsz)d</b> → batch <b>%(batch)d</b> → AMP on, %(workers)d workers, cache %(cache)s. "
 "~%(estimate)s de %(cap)s utilizables. Limitado por %(limit)s."
 
-#: src/polyx/gui/trainer/pages/parameters.py:591
+#: src/polyx/gui/trainer/pages/parameters.py:601
 msgid ""
 " <i>With no dataset loaded the native resolution could not be measured: load the dataset and "
 "optimise again.</i>"
@@ -5772,121 +5772,121 @@ msgstr ""
 " <i>Sin dataset cargado no se pudo medir la resolución nativa: carga el dataset y vuelve a "
 "optimizar.</i>"
 
-#: src/polyx/gui/trainer/pages/parameters.py:81
+#: src/polyx/gui/trainer/pages/parameters.py:91
 msgid "HIGHER = better for small particles. Recommended: 1280+."
 msgstr "MÁS ALTO = mejor para partículas pequeñas. Recomendado: 1280+."
 
-#: src/polyx/gui/trainer/pages/parameters.py:84
+#: src/polyx/gui/trainer/pages/parameters.py:94
 msgid "Epochs:"
 msgstr "Épocas:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:92
+#: src/polyx/gui/trainer/pages/parameters.py:102
 msgid "150–300 is typical. Early stopping halts if it stops improving (see Patience)."
 msgstr "150–300 típico. Early stopping detiene si no mejora (ver Patience)."
 
-#: src/polyx/gui/trainer/pages/parameters.py:99
+#: src/polyx/gui/trainer/pages/parameters.py:109
 msgid "Batch size:"
 msgstr "Batch size:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:105
+#: src/polyx/gui/trainer/pages/parameters.py:115
 msgid "Lower it on OOM. Raise it if the GPU has RAM to spare."
 msgstr "Bajar si hay OOM. Subir si la GPU tiene RAM de sobra."
 
-#: src/polyx/gui/trainer/pages/parameters.py:108
+#: src/polyx/gui/trainer/pages/parameters.py:118
 msgid "Cache:"
 msgstr "Cache:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:115
+#: src/polyx/gui/trainer/pages/parameters.py:125
 msgid "'ram' is fastest when it fits; 'disk' is safe; 'False' for huge datasets."
 msgstr "'ram' es lo más rápido si cabe; 'disk' es seguro; 'False' para datasets gigantes."
 
-#: src/polyx/gui/trainer/pages/parameters.py:190
+#: src/polyx/gui/trainer/pages/parameters.py:200
 msgid "Learning rate (lr0):"
 msgstr "Learning rate (lr0):"
 
-#: src/polyx/gui/trainer/pages/parameters.py:198
+#: src/polyx/gui/trainer/pages/parameters.py:208
 msgid "Weight decay:"
 msgstr "Weight decay:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:207
+#: src/polyx/gui/trainer/pages/parameters.py:217
 msgid "Momentum:"
 msgstr "Momentum:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:215
+#: src/polyx/gui/trainer/pages/parameters.py:225
 msgid "Warmup epochs:"
 msgstr "Warmup épocas:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:222
+#: src/polyx/gui/trainer/pages/parameters.py:232
 msgid "Close mosaic:"
 msgstr "Close mosaic:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:228
+#: src/polyx/gui/trainer/pages/parameters.py:238
 msgid "Label smoothing:"
 msgstr "Label smoothing:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:253
+#: src/polyx/gui/trainer/pages/parameters.py:263
 msgid "Patience:"
 msgstr "Patience:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:259
+#: src/polyx/gui/trainer/pages/parameters.py:269
 msgid "Epochs without improvement before stopping. 50 is sensible."
 msgstr "Épocas sin mejora antes de detener. 50 = sensato."
 
-#: src/polyx/gui/trainer/pages/parameters.py:260
+#: src/polyx/gui/trainer/pages/parameters.py:270
 msgid "Save period:"
 msgstr "Save period:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:266
+#: src/polyx/gui/trainer/pages/parameters.py:276
 msgid "Save a checkpoint every N epochs."
 msgstr "Guardar checkpoint cada N épocas."
 
-#: src/polyx/gui/trainer/pages/parameters.py:275
+#: src/polyx/gui/trainer/pages/parameters.py:285
 msgid "Device:"
 msgstr "Device:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:279
+#: src/polyx/gui/trainer/pages/parameters.py:289
 msgid "'0' = first GPU. 'cpu' = CPU (very slow)."
 msgstr "'0' = primera GPU. 'cpu' = CPU (muy lento)."
 
-#: src/polyx/gui/trainer/pages/parameters.py:280
+#: src/polyx/gui/trainer/pages/parameters.py:290
 msgid "Workers:"
 msgstr "Workers:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:286
+#: src/polyx/gui/trainer/pages/parameters.py:296
 msgid "Run name:"
 msgstr "Nombre del run:"
 
-#: src/polyx/gui/trainer/pages/parameters.py:447 src/polyx/gui/trainer/pages/parameters.py:474
+#: src/polyx/gui/trainer/pages/parameters.py:457 src/polyx/gui/trainer/pages/parameters.py:484
 msgid "No GPU"
 msgstr "Sin GPU"
 
-#: src/polyx/gui/trainer/pages/parameters.py:448
+#: src/polyx/gui/trainer/pages/parameters.py:458
 msgid "No NVIDIA GPU available. On CPU we recommend imgsz ≤ 640."
 msgstr "No hay GPU NVIDIA disponible. En CPU recomendamos imgsz ≤ 640."
 
-#: src/polyx/gui/trainer/pages/parameters.py:458
+#: src/polyx/gui/trainer/pages/parameters.py:468
 #, python-format
 msgid "✓ Recommendation: imgsz = %(imgsz)d (model %(model)s, batch %(batch)d, free VRAM %(vram)s)"
 msgstr "✓ Recomendación: imgsz = %(imgsz)d (modelo %(model)s, batch %(batch)d, VRAM libre %(vram)s)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:474
+#: src/polyx/gui/trainer/pages/parameters.py:484
 msgid "This suggestion does not apply without a GPU."
 msgstr "Sin GPU no aplica esta sugerencia."
 
-#: src/polyx/gui/trainer/pages/parameters.py:486
+#: src/polyx/gui/trainer/pages/parameters.py:496
 #, python-format
 msgid "✓ Recommendation: batch = %(batch)d for imgsz %(imgsz)d (%(vram)s free)"
 msgstr "✓ Recomendación: batch = %(batch)d para imgsz %(imgsz)d (%(vram)s libres)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:539
+#: src/polyx/gui/trainer/pages/parameters.py:549
 msgid "No usable GPU"
 msgstr "Sin GPU utilizable"
 
-#: src/polyx/gui/trainer/pages/parameters.py:599
+#: src/polyx/gui/trainer/pages/parameters.py:609
 msgid "Optimized configuration"
 msgstr "Configuración optimizada"
 
-#: src/polyx/gui/trainer/pages/parameters.py:530
+#: src/polyx/gui/trainer/pages/parameters.py:540
 #, python-format
 msgid ""
 "The card is there (%(name)s, %(vram)s) but PyTorch cannot use it.\n"
@@ -5901,35 +5901,35 @@ msgstr ""
 "\n"
 "Hay que reinstalar PyTorch con CUDA; hasta entonces el entrenamiento va por CPU."
 
-#: src/polyx/gui/trainer/pages/parameters.py:575
+#: src/polyx/gui/trainer/pages/parameters.py:585
 msgid "the useful batch ceiling"
 msgstr "el tope de batch útil"
 
-#: src/polyx/gui/trainer/pages/parameters.py:585
+#: src/polyx/gui/trainer/pages/parameters.py:595
 msgid "no change"
 msgstr "sin cambio"
 
-#: src/polyx/gui/trainer/pages/parameters.py:615
+#: src/polyx/gui/trainer/pages/parameters.py:625
 #, python-format
 msgid "VRAM estimate: ~%(gb)s (model %(size)s, imgsz %(imgsz)s, batch %(batch)s, AMP=%(amp)s)"
 msgstr "Estimación de VRAM: ~%(gb)s (modelo %(size)s, imgsz %(imgsz)s, batch %(batch)s, AMP=%(amp)s)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:381
+#: src/polyx/gui/trainer/pages/parameters.py:391
 #, python-format
 msgid "using GPU %(index)d of %(count)d (the one with most VRAM)"
 msgstr "usando la GPU %(index)d de %(count)d (la de más VRAM)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:385
+#: src/polyx/gui/trainer/pages/parameters.py:395
 #, python-format
 msgid "capacity %(value)s"
 msgstr "capacidad %(value)s"
 
-#: src/polyx/gui/trainer/pages/parameters.py:395
+#: src/polyx/gui/trainer/pages/parameters.py:405
 #, python-format
 msgid "<b>GPU detected:</b> %(name)s · VRAM total: <b>%(total)s</b> · free: <b>%(free)s</b>"
 msgstr "<b>GPU detectada:</b> %(name)s · VRAM total: <b>%(total)s</b> · libre: <b>%(free)s</b>"
 
-#: src/polyx/gui/trainer/pages/parameters.py:416
+#: src/polyx/gui/trainer/pages/parameters.py:426
 #, python-format
 msgid ""
 "⚠ <b>%(name)s</b> is present (%(vram)s, driver %(driver)s) <b>but PyTorch cannot use "
@@ -5940,36 +5940,36 @@ msgstr ""
 "usar.</b><br><span style='font-size:9pt'>%(detail)s Reinstala PyTorch con la rueda CUDA (ver "
 "README.md) — hasta entonces se entrena por CPU.</span>"
 
-#: src/polyx/gui/trainer/pages/parameters.py:432
+#: src/polyx/gui/trainer/pages/parameters.py:442
 msgid "✗ No NVIDIA GPU detected. You will train on CPU (it will be VERY slow)."
 msgstr "✗ No se detectó GPU NVIDIA. Entrenarás en CPU (será MUY lento)."
 
-#: src/polyx/gui/trainer/pages/parameters.py:572
+#: src/polyx/gui/trainer/pages/parameters.py:582
 #, python-format
 msgid "the VRAM (%(free)s free)"
 msgstr "la VRAM (%(free)s libres)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:573
+#: src/polyx/gui/trainer/pages/parameters.py:583
 #, python-format
 msgid "the dataset's native resolution (%(side)d px)"
 msgstr "la resolución nativa del dataset (%(side)d px)"
 
-#: src/polyx/gui/trainer/pages/parameters.py:405
+#: src/polyx/gui/trainer/pages/parameters.py:415
 #, python-format
 msgid "<br><span style='font-size:9pt'>%(details)s</span>"
 msgstr "<br><span style='font-size:9pt'>%(details)s</span>"
 
-#: src/polyx/gui/trainer/pages/parameters.py:434
+#: src/polyx/gui/trainer/pages/parameters.py:444
 #, python-format
 msgid "<br><span style='font-size:9pt'>%(detail)s</span>"
 msgstr "<br><span style='font-size:9pt'>%(detail)s</span>"
 
-#: src/polyx/gui/trainer/pages/summary.py:161 src/polyx/gui/trainer/pages/summary.py:165
-#: src/polyx/gui/trainer/pages/summary.py:206
+#: src/polyx/gui/trainer/pages/summary.py:162 src/polyx/gui/trainer/pages/summary.py:166
+#: src/polyx/gui/trainer/pages/summary.py:215
 msgid "Training report"
 msgstr "Informe del entrenamiento"
 
-#: src/polyx/gui/trainer/pages/summary.py:207
+#: src/polyx/gui/trainer/pages/summary.py:216
 msgid ""
 "Generates a self-contained HTML report with the curves and metrics of the chosen run. Ready to "
 "convert to PDF (Ctrl+P in the browser)."
@@ -5977,117 +5977,117 @@ msgstr ""
 "Genera un informe HTML autocontenido con las curvas y métricas del run elegido. Listo para "
 "convertir a PDF (Ctrl+P en el navegador)."
 
-#: src/polyx/gui/trainer/pages/summary.py:125
+#: src/polyx/gui/trainer/pages/summary.py:126
 msgid "Training curves (loss + metrics)"
 msgstr "Curvas de entrenamiento (loss + métricas)"
 
-#: src/polyx/gui/trainer/pages/summary.py:127
+#: src/polyx/gui/trainer/pages/summary.py:128
 msgid "Precision–Recall curve"
 msgstr "Curva Precision–Recall"
 
-#: src/polyx/gui/trainer/pages/summary.py:128
+#: src/polyx/gui/trainer/pages/summary.py:129
 msgid "F1 vs confidence curve"
 msgstr "Curva F1 vs confianza"
 
-#: src/polyx/gui/trainer/pages/summary.py:129
+#: src/polyx/gui/trainer/pages/summary.py:130
 msgid "Precision vs confidence curve"
 msgstr "Curva Precision vs confianza"
 
-#: src/polyx/gui/trainer/pages/summary.py:130
+#: src/polyx/gui/trainer/pages/summary.py:131
 msgid "Recall vs confidence curve"
 msgstr "Curva Recall vs confianza"
 
-#: src/polyx/gui/trainer/pages/summary.py:131
+#: src/polyx/gui/trainer/pages/summary.py:132
 msgid "Label distribution in train"
 msgstr "Distribución de etiquetas en train"
 
-#: src/polyx/gui/trainer/pages/summary.py:132
+#: src/polyx/gui/trainer/pages/summary.py:133
 msgid "Validation batch 0 predictions"
 msgstr "Predicciones del batch 0 de validación"
 
-#: src/polyx/gui/trainer/pages/summary.py:167
+#: src/polyx/gui/trainer/pages/summary.py:168
 msgid "Folder:"
 msgstr "Carpeta:"
 
-#: src/polyx/gui/trainer/pages/summary.py:167
+#: src/polyx/gui/trainer/pages/summary.py:168
 msgid "Generated:"
 msgstr "Generado:"
 
-#: src/polyx/gui/trainer/pages/summary.py:170
+#: src/polyx/gui/trainer/pages/summary.py:171
 msgid "1. Final metrics"
 msgstr "1. Métricas finales"
 
-#: src/polyx/gui/trainer/pages/summary.py:173
+#: src/polyx/gui/trainer/pages/summary.py:174
 msgid "2. Curves and figures"
 msgstr "2. Curvas y figuras"
 
-#: src/polyx/gui/trainer/pages/summary.py:179
+#: src/polyx/gui/trainer/pages/summary.py:180
 msgid "© Cristofher Ferrada · MICRA · Autogenerated report."
 msgstr "© Cristofher Ferrada · MICRA · Reporte autogenerado."
 
-#: src/polyx/gui/trainer/pages/summary.py:215
+#: src/polyx/gui/trainer/pages/summary.py:224
 msgid "Run selection"
 msgstr "Selección de run"
 
-#: src/polyx/gui/trainer/pages/summary.py:227
+#: src/polyx/gui/trainer/pages/summary.py:236
 msgid "Include bibliographic references"
 msgstr "Incluir referencias bibliográficas"
 
-#: src/polyx/gui/trainer/pages/summary.py:232
+#: src/polyx/gui/trainer/pages/summary.py:241
 msgid "Generate"
 msgstr "Generar"
 
-#: src/polyx/gui/trainer/pages/summary.py:244
+#: src/polyx/gui/trainer/pages/summary.py:253
 msgid "Save as…"
 msgstr "Guardar como…"
 
-#: src/polyx/gui/trainer/pages/summary.py:292
+#: src/polyx/gui/trainer/pages/summary.py:301
 msgid "Save report"
 msgstr "Guardar reporte"
 
-#: src/polyx/gui/trainer/pages/summary.py:294
+#: src/polyx/gui/trainer/pages/summary.py:303
 msgid "HTML (*.html)"
 msgstr "HTML (*.html)"
 
-#: src/polyx/gui/trainer/pages/summary.py:300
+#: src/polyx/gui/trainer/pages/summary.py:309
 msgid "Generating report…"
 msgstr "Generando informe…"
 
-#: src/polyx/gui/trainer/pages/summary.py:314
+#: src/polyx/gui/trainer/pages/summary.py:323
 msgid "✗ Error"
 msgstr "✗ Error"
 
-#: src/polyx/gui/trainer/pages/summary.py:88
+#: src/polyx/gui/trainer/pages/summary.py:89
 #, python-format
 msgid "No such run folder: %(path)s"
 msgstr "No existe la carpeta del run: %(path)s"
 
-#: src/polyx/gui/trainer/pages/summary.py:218
+#: src/polyx/gui/trainer/pages/summary.py:227
 msgid "Run:"
 msgstr "Run:"
 
-#: src/polyx/gui/trainer/pages/summary.py:280 src/polyx/gui/trainer/pages/summary.py:288
+#: src/polyx/gui/trainer/pages/summary.py:289 src/polyx/gui/trainer/pages/summary.py:297
 msgid "No run"
 msgstr "Sin run"
 
-#: src/polyx/gui/trainer/pages/summary.py:280 src/polyx/gui/trainer/pages/summary.py:288
+#: src/polyx/gui/trainer/pages/summary.py:289 src/polyx/gui/trainer/pages/summary.py:297
 msgid "No runs available."
 msgstr "No hay runs disponibles."
 
-#: src/polyx/gui/trainer/pages/summary.py:307
+#: src/polyx/gui/trainer/pages/summary.py:316
 #, python-format
 msgid "✓ Generated: %(path)s"
 msgstr "✓ Generado: %(path)s"
 
-#: src/polyx/gui/trainer/pages/summary.py:171
+#: src/polyx/gui/trainer/pages/summary.py:172
 msgid "No readable results.csv."
 msgstr "Sin results.csv legible."
 
-#: src/polyx/gui/trainer/pages/summary.py:174
+#: src/polyx/gui/trainer/pages/summary.py:175
 msgid "No figures found in the run."
 msgstr "No se encontraron figuras en el run."
 
-#: src/polyx/gui/trainer/pages/train.py:140
+#: src/polyx/gui/trainer/pages/train.py:149
 msgid ""
 "Starts training the model with the configured parameters. You will see live curves, metrics and "
 "the log. You can stop it at any time."
@@ -6099,35 +6099,35 @@ msgstr ""
 msgid "The curves appear here as soon as training completes its first epoch."
 msgstr "Las curvas aparecerán aquí en cuanto el entrenamiento avance la primera época."
 
-#: src/polyx/gui/trainer/pages/train.py:156 src/polyx/gui/trainer/pages/train.py:300
+#: src/polyx/gui/trainer/pages/train.py:165 src/polyx/gui/trainer/pages/train.py:309
 msgid "⌛  Detecting hardware…"
 msgstr "⌛  Detectando hardware…"
 
-#: src/polyx/gui/trainer/pages/train.py:163
+#: src/polyx/gui/trainer/pages/train.py:172
 msgid "Detect again"
 msgstr "Re-detectar"
 
-#: src/polyx/gui/trainer/pages/train.py:176
+#: src/polyx/gui/trainer/pages/train.py:185
 msgid "Start training"
 msgstr "Iniciar entrenamiento"
 
-#: src/polyx/gui/trainer/pages/train.py:207
+#: src/polyx/gui/trainer/pages/train.py:216
 msgid "%v / %m epochs"
 msgstr "%v / %m épocas"
 
-#: src/polyx/gui/trainer/pages/train.py:231
+#: src/polyx/gui/trainer/pages/train.py:240
 msgid "Current epoch"
 msgstr "Época actual"
 
-#: src/polyx/gui/trainer/pages/train.py:238
+#: src/polyx/gui/trainer/pages/train.py:247
 msgid "No improvement"
 msgstr "Sin mejora"
 
-#: src/polyx/gui/trainer/pages/train.py:257
+#: src/polyx/gui/trainer/pages/train.py:266
 msgid "What to look at"
 msgstr "¿Qué mirar?"
 
-#: src/polyx/gui/trainer/pages/train.py:261
+#: src/polyx/gui/trainer/pages/train.py:270
 #, python-format
 msgid ""
 "• <b>mAP@50</b> should RISE and settle near 80–95% for a good model.<br>• <b>Box loss</b> should"
@@ -6138,15 +6138,15 @@ msgstr ""
 "loss</b> debe BAJAR de forma sostenida. Si oscila o sube, baja el lr0.<br>• Si <b>Sin mejora</b>"
 " llega a <b>Patience</b>, el entrenamiento se detendrá solo."
 
-#: src/polyx/gui/trainer/pages/train.py:270
+#: src/polyx/gui/trainer/pages/train.py:279
 msgid "Live metrics"
 msgstr "Métricas en vivo"
 
-#: src/polyx/gui/trainer/pages/train.py:274
+#: src/polyx/gui/trainer/pages/train.py:283
 msgid "Curves"
 msgstr "Curvas"
 
-#: src/polyx/gui/trainer/pages/train.py:463
+#: src/polyx/gui/trainer/pages/train.py:472
 msgid "Training failed"
 msgstr "Falló el entrenamiento"
 
@@ -6154,11 +6154,11 @@ msgstr "Falló el entrenamiento"
 msgid "Epoch"
 msgstr "Época"
 
-#: src/polyx/gui/trainer/pages/train.py:368
+#: src/polyx/gui/trainer/pages/train.py:377
 msgid "Cannot train"
 msgstr "No se puede entrenar"
 
-#: src/polyx/gui/trainer/pages/train.py:369
+#: src/polyx/gui/trainer/pages/train.py:378
 msgid ""
 "Fix these problems before starting training:\n"
 "\n"
@@ -6166,16 +6166,16 @@ msgstr ""
 "Corrige estos problemas antes de iniciar el entrenamiento:\n"
 "\n"
 
-#: src/polyx/gui/trainer/pages/train.py:426
+#: src/polyx/gui/trainer/pages/train.py:435
 msgid "No runs have been generated yet."
 msgstr "Aún no se han generado runs."
 
-#: src/polyx/gui/trainer/pages/train.py:317
+#: src/polyx/gui/trainer/pages/train.py:326
 #, python-format
 msgid "torch %(version)s (%(backend)s %(build)s)"
 msgstr "torch %(version)s (%(backend)s %(build)s)"
 
-#: src/polyx/gui/trainer/pages/train.py:331
+#: src/polyx/gui/trainer/pages/train.py:340
 #, python-format
 msgid ""
 "PyTorch %(version)s was installed <b>WITHOUT CUDA/ROCm</b> — it will train on CPU (very slow). "
@@ -6184,7 +6184,7 @@ msgstr ""
 "PyTorch %(version)s fue instalado <b>SIN CUDA/ROCm</b> — entrenará en CPU (muy lento). Reinstala"
 " la rueda CUDA (ver README.md)."
 
-#: src/polyx/gui/trainer/pages/train.py:336
+#: src/polyx/gui/trainer/pages/train.py:345
 #, python-format
 msgid ""
 "PyTorch %(version)s with ROCm %(build)s but <code>torch.cuda.is_available()</code> = False — "
@@ -6193,7 +6193,7 @@ msgstr ""
 "PyTorch %(version)s con ROCm %(build)s pero <code>torch.cuda.is_available()</code> = False — "
 "revisa drivers AMD / reinicia el equipo."
 
-#: src/polyx/gui/trainer/pages/train.py:342
+#: src/polyx/gui/trainer/pages/train.py:351
 #, python-format
 msgid ""
 "PyTorch %(version)s with CUDA %(build)s but <code>torch.cuda.is_available()</code> = False — "
@@ -6202,21 +6202,21 @@ msgstr ""
 "PyTorch %(version)s con CUDA %(build)s pero <code>torch.cuda.is_available()</code> = False — "
 "revisa drivers NVIDIA / reinicia el equipo."
 
-#: src/polyx/gui/trainer/pages/train.py:314
+#: src/polyx/gui/trainer/pages/train.py:323
 #, python-format
 msgid "free VRAM %(free).1f / %(total).1f GB"
 msgstr "VRAM libre %(free).1f / %(total).1f GB"
 
-#: src/polyx/gui/trainer/pages/train.py:323
+#: src/polyx/gui/trainer/pages/train.py:332
 #, python-format
 msgid "● ERROR probing hardware: %(error)s"
 msgstr "● ERROR al sondear hardware: %(error)s"
 
-#: src/polyx/gui/trainer/pages/train.py:349
+#: src/polyx/gui/trainer/pages/train.py:358
 msgid "● WILL TRAIN ON CPU"
 msgstr "● ENTRENARÁ EN CPU"
 
-#: src/polyx/gui/trainer/pages/train.py:311
+#: src/polyx/gui/trainer/pages/train.py:320
 msgid "● WILL TRAIN ON GPU"
 msgstr "● ENTRENARÁ EN GPU"
 

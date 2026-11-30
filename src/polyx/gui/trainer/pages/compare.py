@@ -57,6 +57,15 @@ def _read_results_csv(run_dir: Path) -> dict | None:
 
 
 class ComparePage(TrainerPage):
+    """Lists every previous training run with the metrics of its last epoch.
+
+    The table reads `results.csv` inside each folder of `runs_train/`, newest
+    first, and tolerates both the v8 and the v11 column names. A run without a
+    readable CSV still gets a row, with dashes instead of numbers, so a folder
+    that failed early stays visible. Double-clicking a row opens that run's
+    folder in the system file manager.
+    """
+
     PAGE_ICON = "resultados"
     PAGE_TITLE = lazy("Compare runs")
     PAGE_DESCRIPTION = lazy(
@@ -104,6 +113,13 @@ class ComparePage(TrainerPage):
         self.refresh()
 
     def refresh(self):
+        """Rebuilds the table from the run folders currently on disk.
+
+        Folders are ordered by modification time, newest first, so the run that
+        just finished appears at the top without any stored index. Metrics are
+        read again on every call: a run still in progress shows the numbers of
+        its last completed epoch.
+        """
         root = RUNS_TRAIN_DIR
         if not root.exists():
             self.table.setRowCount(0)

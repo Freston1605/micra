@@ -31,6 +31,16 @@ SIZE_DESCRIPTIONS = [
 
 
 class ModelPage(TrainerPage):
+    """Shows the model page: preset, family, size, custom weights and the domain checkpoint.
+
+    The preset combo applies a whole parameter set in one step, and the family
+    and size combos write `state.model` directly. The two checkboxes are
+    independent: one asks for both architectures to be trained in sequence, the
+    other keeps a checkpoint selected on the real domain. The page never builds
+    a weight name itself; that stays in `ModelConfig`, which owns the
+    inconsistent v8/v11 naming.
+    """
+
     PAGE_ICON = "modelo"
     PAGE_TITLE = lazy("Select model")
     PAGE_DESCRIPTION = lazy(

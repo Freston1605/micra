@@ -87,6 +87,14 @@ class TrainerPage(QWidget):
         outer.addStretch(1)
 
     def card(self, title: str, icon: str = "") -> tuple[QFrame, QVBoxLayout]:
+        """Adds an empty card frame to the page body and returns it with its layout.
+
+        The frame carries the theme background, rule and corner radius, and the
+        layout already has the inner margins and spacing, so a caller only adds
+        its own widgets to what comes back. The `icon` argument names a drawing
+        in `polyx.gui.iconos`, not an emoji, so the header takes the theme color
+        and looks the same on Windows and macOS.
+        """
         frame = QFrame()
         frame.setStyleSheet(
             f"QFrame {{ background: {T.BG}; border: 1px solid {T.RULE}; border-radius: 8px; }}"

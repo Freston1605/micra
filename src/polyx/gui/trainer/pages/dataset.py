@@ -65,6 +65,17 @@ class _PreviewTile(QLabel):
 
 
 class DatasetPage(TrainerPage):
+    """Shows the dataset page: data.yaml loading, split counts, previews and auto-split.
+
+    Loading a YAML writes its path, split counts and class names into
+    `state.dataset` and emits `dataset_changed`, which starts the deep audit.
+    The validation card keeps one line per check, and the page revalidates the
+    cheap parameter row whenever the model, the parameters or the augmentation
+    change, so a broken configuration shows up without rescanning the disk on
+    every keystroke. Auto-split writes new image lists and a new data.yaml; it
+    never moves the source images.
+    """
+
     PAGE_ICON = "dataset"
     PAGE_TITLE = lazy("Dataset")
     PAGE_DESCRIPTION = lazy(

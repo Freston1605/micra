@@ -77,6 +77,14 @@ class SidebarButton(QPushButton):
 
 
 class TrainerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
+    """Shows the Trainer window: sidebar, page stack and status line.
+
+    The window owns the single `TrainerState` every page reads and writes, and
+    connects the training signals once, because a language change rebuilds the
+    widgets but not this object. The status line follows the run: training,
+    finished, stopped or error.
+    """
+
     def __init__(self):
         super().__init__()
         i18n_qt.activate()
