@@ -18,13 +18,11 @@ from polyx.core.quality.metrics import (
     confusion_matrix_from_matches,
     per_class_from_matches,
 )
-from polyx.core.report_metrics import _ORDER_CLASSES, _count_per_class
+from polyx.core.report_metrics import _ORDER_CLASSES, _count_per_class, _folder_labels
 from polyx.core.stats import (
     _average_ic95,
-    _kruskal_wallis,
     _morphotype,
     _sweep_confidence,
-    _text_kruskal,
     _text_trend,
 )
 from polyx.gui import theme as T
@@ -1165,13 +1163,13 @@ def _section_calibration(run) -> str:
 
 
 def _section_shape(run, shapes, n_en_el_aro, n_formless):
-    """Body of the 'forma' section, plus the companion 'talla_carpetas' body.
+    """Body of the 'shape' section, plus the companion 'size_by_folder' body.
 
     Returns ``(forma_html, por_carpeta_html)``, both WITHOUT their ``<h2>``
     titles (the assembler owns them; the ``{NUM}.N`` sub-header placeholders
     stay intact). ``por_carpeta_html`` is built in the same pass because it
     shares the per-class size grouping computed here, but it is its own
-    optional section in the report (see SECCIONES) and never lands inside
+    optional section in the report (see SECTIONS) and never lands inside
     ``forma_html``. ``shapes`` arrives precomputed from
     :func:`polyx.gui.report.batch.compute_lot_forms` because the depth profile
     and the particle fichas read the same list.
@@ -1185,7 +1183,7 @@ def _section_shape(run, shapes, n_en_el_aro, n_formless):
     # meaning as the por_carpeta_html one: it is its own optional section.
     shape_html = ""
     # Independent of `forma`: it is its own optional section in the report
-    # (see SECCIONES below), so it does not enter forma_html.
+    # (see SECTIONS below), so it does not enter forma_html.
     by_html_folder = ""
 
     if shapes:
@@ -1335,7 +1333,7 @@ def _section_shape(run, shapes, n_en_el_aro, n_formless):
             by_html_folder = _size_per_folder(with_size)
 
         # ── Fibre/fragment count per photo ──
-        # It goes inside the forma section: it answers `how many fibres and how many
+        # It goes inside the shape section: it answers `how many fibres and how many
         # fragments are there on each plate`, which is the question asked of the
         # table when reviewing photo by photo.
         por_img: dict[str, list] = {}
@@ -1705,12 +1703,18 @@ def section_depth(shapes, results_2) -> str:
 
 
 def _size_per_folder(with_size):
-    """Body of the 'talla_carpetas' section: size by folder, then by photo.
+    """Body of the 'size_by_folder' section: size by folder, then by photo.
 
     Returns the HTML body WITHOUT its ``<h2>`` title, with the ``{NUM}.N``
     sub-header placeholders intact. Empty when fewer than two folders hold
     measured particles, so the assembler drops the section like it does
     today.
+
+    The section is descriptive on purpose. The batch records neither the
+    independent sampling unit nor how many captures repeat the same unit, so
+    a test over individual particles would count repeated photographs as
+    independent observations (pseudoreplication). The boxplots, the group
+    sizes and the spread are still reported; no p value is invented.
     """
     # ── Size by folder (`{_('Size by folder')}`), and by photo within each folder ──
     # Generalizes the `by station/stretch` contrast from the paper
@@ -1720,72 +1724,91 @@ def _size_per_folder(with_size):
     # treatments, or any other grouping that the user has
     # expressed as folders when choosing the images.
     by_html_folder = ""
-    groups_folder: dict[str, list[float]] = {}
+    folder_sizes: dict[Path, list[float]] = {}
+    folder_photos: dict[Path, dict[Path, list[float]]] = {}
     for d, path_2 in with_size:
-        folder = Path(path_2).parent.name or str(Path(path_2).parent)
-        groups_folder.setdefault(folder, []).append(d.length_um)
+        photo = Path(path_2)
+        folder = photo.parent
+        folder_sizes.setdefault(folder, []).append(d.length_um)
+        folder_photos.setdefault(folder, {}).setdefault(photo, []).append(d.length_um)
 
-    if len(groups_folder) >= 2:
-        fig_folder = _fig_boxplot_groups(groups_folder, _("Size by folder"), _("source folder"))
-        verdict_folder = _text_kruskal(
-            _kruskal_wallis(list(groups_folder.values())), len(groups_folder)
+    if len(folder_sizes) >= 2:
+        labels = _folder_labels(folder_sizes)
+        fig_folder = _fig_boxplot_groups(
+            {labels[folder]: sizes for folder, sizes in folder_sizes.items()},
+            _("Size by folder"),
+            _("source folder"),
         )
+
+        rows_folder = ""
+        for folder in sorted(folder_sizes, key=lambda name_2: labels[name_2]):
+            values = np.asarray(folder_sizes[folder], dtype=float)
+            q1, q3 = np.percentile(values, [25, 75])
+            cells = [
+                _esc(labels[folder]),
+                str(len(folder_photos[folder])),
+                str(len(values)),
+                f"{np.median(values):.1f}",
+                f"{q3 - q1:.1f}",
+            ]
+            rows_folder += (
+                "<tr><td>"
+                + cells[0]
+                + "</td>"
+                + "".join(f"<td class='r'>{c}</td>" for c in cells[1:])
+                + "</tr>"
+            )
+
         by_html_folder = (
             f"<h3>{NUM}.1 {_('Size by folder')}</h3>"
             + _(
-                "<p>Compares size across the folders of the analysed batch, each folder as a separate group. Useful when each folder is a sampling site, a station or a condition.</p>"
+                "<p>Describes the size distribution across the folders of the analysed batch, each folder as a separate group. Useful when each folder is a sampling site, a station or a condition.</p>"
             )
             + f"<img src='data:image/png;base64,{fig_folder}' style='max-width:100%'>"
-            f"<p>{verdict_folder}</p>"
+            + _(
+                "<p>No significance test is applied: the independent sampling unit and the repeat-capture structure of these photographs are not recorded, so individual particles cannot be treated as independent observations.</p>"
+            )
+            + f"<table class='data'><tr>{_('<th>Folder</th><th>Photographs with size</th><th>Particles with size</th><th>Median (µm)</th><th>Interquartile range (µm)</th>')}</tr>{rows_folder}</table>"
         )
 
         # -- Per photo, within folders with more than one image --
+        eligible = sorted(
+            (folder for folder, photos in folder_photos.items() if len(photos) > 1),
+            key=lambda folder: (-len(folder_sizes[folder]), labels[folder]),
+        )
         parts_photo = []
-        for folder in sorted(groups_folder, key=lambda c: -len(groups_folder[c])):
-            if len(parts_photo) >= _MAX_FOLDER_PER_PHOTO:
-                break
-            folder_photos: dict[str, list[float]] = {}
-            for d, path_2 in with_size:
-                if Path(path_2).parent.name == folder:
-                    folder_photos.setdefault(Path(path_2).name, []).append(d.length_um)
-            if len(folder_photos) < 2:
-                continue
+        for folder in eligible[:_MAX_FOLDER_PER_PHOTO]:
+            photos = folder_photos[folder]
             fig_photo = _fig_boxplot_groups(
-                folder_photos,
-                _("Size per photograph — %(folder)s") % {"folder": folder},
+                {photo.name: values for photo, values in sorted(photos.items())},
+                _("Size per photograph — %(folder)s") % {"folder": labels[folder]},
                 _("photograph"),
                 max_groups=20,
             )
-            verdict_photo = _text_kruskal(
-                _kruskal_wallis(list(folder_photos.values())), len(folder_photos)
-            )
             parts_photo.append(
-                f"<p><strong>{_esc(folder)}</strong> "
-                + _("(%(n)s photographs)") % {"n": len(folder_photos)}
+                f"<p><strong>{_esc(labels[folder])}</strong> "
+                + _("(%(n)s photographs)") % {"n": len(photos)}
                 + "</p>"
                 f"<img src='data:image/png;base64,{fig_photo}' style='max-width:100%'>"
-                f"<p>{verdict_photo}</p>"
             )
         if parts_photo:
-            n_folders_with_photos = sum(
-                1
-                for c in groups_folder
-                if len({Path(r).name for d, r in with_size if Path(r).parent.name == c}) >= 2
-            )
             note_tope = (
                 _(
                     " The %(n)s folders with the most particles are shown, out of the %(total)s that have more than one photograph."
                 )
-                % {"n": _MAX_FOLDER_PER_PHOTO, "total": n_folders_with_photos}
-                if n_folders_with_photos > _MAX_FOLDER_PER_PHOTO
+                % {"n": _MAX_FOLDER_PER_PHOTO, "total": len(eligible)}
+                if len(eligible) > _MAX_FOLDER_PER_PHOTO
                 else ""
             )
             by_html_folder += (
                 f"<h3>{NUM}.2 {_('Size by photo, within each folder')}</h3>"
                 + _(
-                    "<p>Compares size across the individual photographs of one folder: for instance, whether size changes with depth or with the sampling moment within the same site.%(note)s</p>"
+                    "<p>Describes size across the individual photographs of one folder: for instance, whether size changes with depth or with the sampling moment within the same site.%(note)s</p>"
                 )
                 % {"note": note_tope}
+                + _(
+                    "<p>No significance test is applied here either: the independent sampling unit and the repeat-capture structure of these photographs are not recorded, so individual particles cannot be treated as independent observations.</p>"
+                )
                 + "".join(parts_photo)
             )
     return by_html_folder
@@ -1819,7 +1842,7 @@ class ShapeBodies:
 def compute_shape_bodies(run: RunResult, lot: LotForms) -> ShapeBodies:
     """Build the shape section's two bodies once, from the named precomputes.
 
-    ``forma`` and ``talla_carpetas`` are separate sections, but the shape pass
+    ``shape`` and ``size_by_folder`` are separate sections, but the shape pass
     computes the per-class size grouping they both need. Running it once here
     keeps the two builders from repeating that work and from disagreeing about
     the same batch.
@@ -1862,12 +1885,12 @@ def build_calibration(ctx: ReportContext) -> str:
 
 
 def build_shape(ctx: ReportContext) -> str:
-    """Body of the ``forma`` section, read from the shared shape precompute."""
+    """Body of the ``shape`` section, read from the shared shape precompute."""
     return ctx.shape_bodies.shape
 
 
 def build_size_by_folder(ctx: ReportContext) -> str:
-    """Body of the ``talla_carpetas`` section, from the same precompute."""
+    """Body of the ``size_by_folder`` section, from the same precompute."""
     return ctx.shape_bodies.by_folder
 
 

@@ -187,6 +187,29 @@ def test_report_page_forwards_its_current_run_result(qapp, tmp_path, monkeypatch
     assert calls == [run]
 
 
+def test_report_page_contents_describe_the_descriptive_size_section(qapp, selected_language):
+    """#225: the export page does not promise a test the report no longer runs."""
+    pytest.importorskip("PySide6")
+    from PySide6.QtWidgets import QLabel
+
+    from polyx.gui.detector.pages import report as report_page
+    from polyx.gui.detector.state import DetectorState
+
+    selected_language("en")
+    page = report_page.ReportPage(DetectorState())
+    contents = next(
+        label.text()
+        for label in page.findChildren(QLabel)
+        if "Size by folder and by photo" in label.text()
+    )
+    page.deleteLater()
+
+    assert "significance test" not in contents
+    assert "performs no test of significance" in contents
+    assert "independent sampling unit" in contents
+    assert "repeat-capture structure" in contents
+
+
 @pytest.mark.parametrize(
     ("status", "expected"),
     [

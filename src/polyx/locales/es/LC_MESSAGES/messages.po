@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 21:54-0300\n"
+"POT-Creation-Date: 2026-11-29 22:05-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -387,6 +387,10 @@ msgstr "GPU NVIDIA #%(index)s (CUDA)"
 msgid "AMD GPU #%(index)s (ROCm)"
 msgstr "GPU AMD #%(index)s (ROCm)"
 
+#: src/polyx/core/report_metrics.py:87
+msgid "(current folder)"
+msgstr "(carpeta actual)"
+
 #: src/polyx/core/report_simple.py:91
 #, python-format
 msgid "%(count)d skipped image"
@@ -437,7 +441,7 @@ msgstr "Modelos:"
 #: src/polyx/core/report_simple.py:102
 #: src/polyx/gui/detector/pages/compare.py:41
 #: src/polyx/gui/detector/pages/results.py:77
-#: src/polyx/gui/report/figures.py:221 src/polyx/gui/report/sections.py:342
+#: src/polyx/gui/report/figures.py:221 src/polyx/gui/report/sections.py:340
 msgid "Detections"
 msgstr "Detecciones"
 
@@ -449,42 +453,25 @@ msgstr "Fibra"
 msgid "Particle"
 msgstr "Partícula"
 
-#: src/polyx/core/stats.py:175
-msgid "Not enough data for a statistical test (more than one observation per group is required)."
-msgstr "Sin datos suficientes para una prueba estadística (hace falta más de una observación por grupo)."
-
-#: src/polyx/core/stats.py:180
-msgid "<strong>significant difference</strong>"
-msgstr "<strong>diferencia significativa</strong>"
-
-#: src/polyx/core/stats.py:180
-msgid "no significant difference"
-msgstr "sin diferencia significativa"
-
-#: src/polyx/core/stats.py:182
-#, python-format
-msgid "Kruskal-Wallis across the %(n)s groups: %(phrase)s (H=%(h)s, df=%(df)s, p=%(p)s). It does not say WHICH group differs from which, only that not all of them share the same size distribution."
-msgstr "Kruskal-Wallis entre los %(n)s grupos: %(phrase)s (H=%(h)s, gl=%(df)s, p=%(p)s). No dice CUÁL grupo difiere de cuál, solo que no todos comparten la misma distribución de talla."
-
-#: src/polyx/core/stats.py:240
+#: src/polyx/core/stats.py:165
 msgid "increases"
 msgstr "crece"
 
-#: src/polyx/core/stats.py:240
+#: src/polyx/core/stats.py:165
 msgid "decreases"
 msgstr "decrece"
 
-#: src/polyx/core/stats.py:256
+#: src/polyx/core/stats.py:181
 #, python-format
 msgid "%(verdict)s (Spearman ρ = %(rho)s, p = %(p)s, n = %(n)s intervals)."
 msgstr "%(verdict)s (Spearman ρ = %(rho)s, p %(p)s, n = %(n)s tramos)."
 
-#: src/polyx/core/stats.py:244
+#: src/polyx/core/stats.py:169
 #, python-format
 msgid "<strong>%(quantity)s %(direction)s with depth</strong>"
 msgstr "<strong>%(quantity)s %(direction)s con la profundidad</strong>"
 
-#: src/polyx/core/stats.py:249
+#: src/polyx/core/stats.py:174
 #, python-format
 msgid "No trend in %(quantity)s with depth is detected"
 msgstr "No se detecta tendencia en %(quantity)s con la profundidad"
@@ -572,12 +559,12 @@ msgid "Model %(n)s"
 msgstr "Modelo %(n)s"
 
 #: src/polyx/core/detection_run/operating_point.py:55
-#: src/polyx/gui/report/sections.py:500
+#: src/polyx/gui/report/sections.py:498
 msgid "localisation"
 msgstr "localización"
 
 #: src/polyx/core/detection_run/operating_point.py:56
-#: src/polyx/gui/report/sections.py:501
+#: src/polyx/gui/report/sections.py:499
 msgid "with class"
 msgstr "con clase"
 
@@ -1198,7 +1185,7 @@ msgstr "Ajustar (F)"
 #: src/polyx/gui/detector/pages/images.py:31
 #: src/polyx/gui/detector/pages/results.py:76
 #: src/polyx/gui/detector/review_dialog.py:96
-#: src/polyx/gui/detector/window.py:29 src/polyx/gui/report/sections.py:341
+#: src/polyx/gui/detector/window.py:29 src/polyx/gui/report/sections.py:339
 msgid "Images"
 msgstr "Imágenes"
 
@@ -1431,7 +1418,7 @@ msgstr "Modelo"
 
 #: src/polyx/gui/detector/pages/compare.py:42
 #: src/polyx/gui/detector/pages/results.py:177
-#: src/polyx/gui/report/sections.py:343
+#: src/polyx/gui/report/sections.py:341
 msgid "Mean conf."
 msgstr "Conf. media"
 
@@ -2209,8 +2196,8 @@ msgid "Report contents"
 msgstr "Contenido del reporte"
 
 #: src/polyx/gui/detector/pages/report.py:98
-msgid "<ol><li><b>Summary</b> with detections, mean confidence and mean size.</li><li><b>Methods</b> — model, parameters, calibration and device.</li><li><b>Scale calibration</b> — where the µm/px of each photo came from.</li><li><b>Shape and size</b> — fibre/particle split, size distribution, the largest and the smallest, per-image counts and how length is measured.</li><li><b>Size by folder and by photo</b> (optional, off by default) — compares size across the folders of the batch and, within each one, across its photos, with a significance test. Useful when each folder is a different sampling site.</li><li><b>Cards</b> — a sample of particles with their measurement drawn on them.</li><li><b>General results</b> — classes, confidence and sizes.</li><li><b>Per-model summary</b> (comparison table)</li><li><b>Error analysis</b> (only with ground truth) — confusion matrix and per-class P/R/F1.</li><li><b>Model comparison</b></li><li><b>Per-image gallery</b> — prediction and ground truth side by side.</li><li><b>Counts by sample and polymer type</b> — per image, per depth section and per station.</li><li><b>References</b></li></ol><p>Every section is optional: you pick them above.</p>"
-msgstr "<ol><li><b>Resumen</b> con detecciones, confianza media y tamaño medio.</li><li><b>Métodos</b> — modelo, parámetros, calibración y dispositivo.</li><li><b>Calibración de escala</b> — de dónde salió el µm/px de cada foto.</li><li><b>Forma y talla</b> — reparto fibra/fragmento, distribución de tallas, la mayor y la menor, recuento por imagen y cómo se mide el largo.</li><li><b>Talla por carpeta y por foto</b> (opcional, desmarcada de fábrica) — compara el tamaño entre las carpetas del lote y, dentro de cada una, entre sus fotos, con una prueba de significancia. Sirve cuando cada carpeta es un sitio de muestreo distinto.</li><li><b>Fichas</b> — una muestra de partículas con su medición dibujada.</li><li><b>Resultados generales</b> — clases, confianza y tamaños.</li><li><b>Resumen por modelo</b> (tabla comparativa)</li><li><b>Análisis de errores</b> (solo si hay ground truth) — matriz de confusión y P/R/F1 por clase.</li><li><b>Comparación entre modelos</b></li><li><b>Galería por imagen</b> — predicción y ground truth lado a lado.</li><li><b>Conteo por muestra y tipo de plástico</b> — por imagen, por tramo y por estación.</li><li><b>Referencias bibliográficas</b></li></ol><p>Todas las secciones son opcionales: se eligen arriba.</p>"
+msgid "<ol><li><b>Summary</b> with detections, mean confidence and mean size.</li><li><b>Methods</b> — model, parameters, calibration and device.</li><li><b>Scale calibration</b> — where the µm/px of each photo came from.</li><li><b>Shape and size</b> — fibre/particle split, size distribution, the largest and the smallest, per-image counts and how length is measured.</li><li><b>Size by folder and by photo</b> (optional, off by default) — describes size across the folders of the batch and, within each one, across its photos, with descriptive box plots, group sizes and spread; it performs no test of significance because the independent sampling unit and repeat-capture structure are not recorded. Useful when each folder is a different sampling site.</li><li><b>Cards</b> — a sample of particles with their measurement drawn on them.</li><li><b>General results</b> — classes, confidence and sizes.</li><li><b>Per-model summary</b> (comparison table)</li><li><b>Error analysis</b> (only with ground truth) — confusion matrix and per-class P/R/F1.</li><li><b>Model comparison</b></li><li><b>Per-image gallery</b> — prediction and ground truth side by side.</li><li><b>Counts by sample and polymer type</b> — per image, per depth section and per station.</li><li><b>References</b></li></ol><p>Every section is optional: you pick them above.</p>"
+msgstr "<ol><li><b>Resumen</b> con detecciones, confianza media y tamaño medio.</li><li><b>Métodos</b> — modelo, parámetros, calibración y dispositivo.</li><li><b>Calibración de escala</b> — de dónde salió el µm/px de cada foto.</li><li><b>Forma y talla</b> — reparto fibra/fragmento, distribución de tallas, la mayor y la menor, recuento por imagen y cómo se mide el largo.</li><li><b>Talla por carpeta y por foto</b> (opcional, desmarcada de fábrica) — describe el tamaño entre las carpetas del lote y, dentro de cada una, entre sus fotos, con diagramas de caja descriptivos, tamaños de grupo y dispersión; no aplica ninguna prueba de significación porque no están registradas la unidad de muestreo independiente ni la estructura de capturas repetidas. Sirve cuando cada carpeta es un sitio de muestreo distinto.</li><li><b>Fichas</b> — una muestra de partículas con su medición dibujada.</li><li><b>Resultados generales</b> — clases, confianza y tamaños.</li><li><b>Resumen por modelo</b> (tabla comparativa)</li><li><b>Análisis de errores</b> (solo si hay ground truth) — matriz de confusión y P/R/F1 por clase.</li><li><b>Comparación entre modelos</b></li><li><b>Galería por imagen</b> — predicción y ground truth lado a lado.</li><li><b>Conteo por muestra y tipo de plástico</b> — por imagen, por tramo y por estación.</li><li><b>Referencias bibliográficas</b></li></ol><p>Todas las secciones son opcionales: se eligen arriba.</p>"
 
 #: src/polyx/gui/detector/pages/report.py:116
 msgid "Save the photos with their labels"
@@ -2494,7 +2481,7 @@ msgid "Mean confidence"
 msgstr "Confianza media"
 
 #: src/polyx/gui/detector/pages/results.py:79
-#: src/polyx/gui/report/sections.py:344
+#: src/polyx/gui/report/sections.py:342
 msgid "Mean size (μm)"
 msgstr "Tamaño medio (μm)"
 
@@ -2531,7 +2518,7 @@ msgid "Export detections CSV"
 msgstr "Exportar CSV de detecciones"
 
 #: src/polyx/gui/detector/pages/results.py:166
-#: src/polyx/gui/report/sections.py:302
+#: src/polyx/gui/report/sections.py:300
 msgid "Per image"
 msgstr "Por imagen"
 
@@ -2975,7 +2962,7 @@ msgstr "Confianza"
 msgid "Confidence histogram"
 msgstr "Histograma de confianza"
 
-#: src/polyx/gui/report/figures.py:246 src/polyx/gui/report/sections.py:1278
+#: src/polyx/gui/report/figures.py:246 src/polyx/gui/report/sections.py:1276
 msgid "Size distribution"
 msgstr "Distribución de tallas"
 
@@ -2987,31 +2974,31 @@ msgstr "talla (µm, dimensión mayor siguiendo la curva)"
 msgid "particles"
 msgstr "partículas"
 
-#: src/polyx/gui/report/figures.py:347
+#: src/polyx/gui/report/figures.py:346
 msgid "size (µm, log scale)"
 msgstr "talla (µm, escala log)"
 
-#: src/polyx/gui/report/figures.py:398
+#: src/polyx/gui/report/figures.py:403
 msgid "particles per interval"
 msgstr "partículas por tramo"
 
-#: src/polyx/gui/report/figures.py:399
+#: src/polyx/gui/report/figures.py:404
 msgid "median size (µm)  ·  band = interquartile range"
 msgstr "talla mediana (µm)  ·  banda = rango intercuartílico"
 
-#: src/polyx/gui/report/figures.py:400
+#: src/polyx/gui/report/figures.py:405
 msgid "interval (higher = deeper)"
 msgstr "tramo (mayor = más profundo)"
 
-#: src/polyx/gui/report/figures.py:528
+#: src/polyx/gui/report/figures.py:533
 msgid "Prediction"
 msgstr "Predicción"
 
-#: src/polyx/gui/report/figures.py:529
+#: src/polyx/gui/report/figures.py:534
 msgid "Ground Truth"
 msgstr "Ground Truth"
 
-#: src/polyx/gui/report/figures.py:530 src/polyx/gui/report/sections.py:425
+#: src/polyx/gui/report/figures.py:535 src/polyx/gui/report/sections.py:423
 #: src/polyx/gui/trainer/pages/summary.py:126
 msgid "Confusion matrix"
 msgstr "Matriz de confusión"
@@ -3025,23 +3012,23 @@ msgstr "acuerdo exacto"
 msgid "Detections · %(model)s"
 msgstr "Detecciones · %(model)s"
 
-#: src/polyx/gui/report/figures.py:509
+#: src/polyx/gui/report/figures.py:514
 msgid "How the scale is obtained, on a real dish"
 msgstr "Cómo se obtiene la escala, sobre una placa real"
 
-#: src/polyx/gui/report/figures.py:510
+#: src/polyx/gui/report/figures.py:515
 msgid "In green, the circle the fit found for the outer edge of the rim; in yellow, its diameter. That diameter is the known quantity"
 msgstr "En verde, la circunferencia que el ajuste encontró para el borde externo del anillo; en amarillo, su diámetro. Ese diámetro es la magnitud conocida"
 
-#: src/polyx/gui/report/figures.py:511
+#: src/polyx/gui/report/figures.py:516
 msgid " and everything else follows from it."
 msgstr " y de ahí sale todo lo demás."
 
-#: src/polyx/gui/report/figures.py:517
+#: src/polyx/gui/report/figures.py:522
 msgid "It is worth checking that the green circle follows the rim edge and not something else —the dish's shadow, a reflection, or the inner edge of the filter—. If it landed wrong, <strong>every</strong> size in that photo would be scaled by the same wrong factor, and no other figure in the report would reveal it."
 msgstr "Conviene mirar si el círculo verde sigue el borde del anillo y no otra cosa —la sombra de la placa, un reflejo, o el borde del filtro de dentro—. Si cayera mal, <strong>todas</strong> las tallas de esa foto saldrían escaladas por el mismo factor equivocado, y ninguna otra cifra del informe lo delataría."
 
-#: src/polyx/gui/report/figures.py:521
+#: src/polyx/gui/report/figures.py:526
 msgid "background"
 msgstr "fondo"
 
@@ -3053,12 +3040,12 @@ msgstr "Localización"
 msgid "With class"
 msgstr "Con clase"
 
-#: src/polyx/gui/report/figures.py:350
+#: src/polyx/gui/report/figures.py:349
 #, python-format
 msgid " (the %(n)s with the most particles)"
 msgstr " (las %(n)s con más partículas)"
 
-#: src/polyx/gui/report/figures.py:516
+#: src/polyx/gui/report/figures.py:521
 #, python-format
 msgid "%(n)s edge points"
 msgstr "%(n)s puntos de borde"
@@ -3079,7 +3066,7 @@ msgstr "Memoria RAM"
 msgid "Compute capability"
 msgstr "Capacidad de cómputo"
 
-#: src/polyx/gui/report/machine.py:54 src/polyx/gui/report/sections.py:837
+#: src/polyx/gui/report/machine.py:54 src/polyx/gui/report/sections.py:835
 msgid "not available"
 msgstr "no disponible"
 
@@ -3242,711 +3229,723 @@ msgstr "el informe exige una ejecución terminada, no %(status)r"
 msgid "Witness %(witness)s"
 msgstr "Testigo %(witness)s"
 
-#: src/polyx/gui/report/sections.py:94
+#: src/polyx/gui/report/sections.py:92
 msgid "single pass"
 msgstr "una sola pasada"
 
-#: src/polyx/gui/report/sections.py:146
+#: src/polyx/gui/report/sections.py:144
 msgid "Incomplete batch (failed run)."
 msgstr "Lote incompleto (ejecución fallida)."
 
-#: src/polyx/gui/report/sections.py:171
+#: src/polyx/gui/report/sections.py:169
 msgid "mask IoU"
 msgstr "IoU de máscaras"
 
-#: src/polyx/gui/report/sections.py:171
+#: src/polyx/gui/report/sections.py:169
 msgid "box IoU"
 msgstr "IoU de cajas"
 
-#: src/polyx/gui/report/sections.py:292
+#: src/polyx/gui/report/sections.py:290
 msgid ", the first active model."
 msgstr ", el primer modelo activo."
 
-#: src/polyx/gui/report/sections.py:329
+#: src/polyx/gui/report/sections.py:327
 #, python-format
 msgid "<strong>%(images)s images</strong> were analysed with <strong>%(n)s YOLO %(models)s</strong> trained to detect PET, PP and LDPE microplastics under Nile Red fluorescence (254 nm). Detections totalled <strong>%(detections)s</strong> with a mean confidence of <strong>%(conf)s</strong>."
 msgstr "Se analizaron <strong>%(images)s imágenes</strong> con <strong>%(n)s %(models)s</strong> YOLO entrenado para detectar microplásticos de PET, PP y LDPE bajo fluorescencia Nile Red (254 nm). El total de detecciones fue <strong>%(detections)s</strong> con una confianza media de <strong>%(conf)s</strong>."
 
-#: src/polyx/gui/report/sections.py:563
+#: src/polyx/gui/report/sections.py:561
 msgid "<tr><th>Image</th>"
 msgstr "<tr><th>Imagen</th>"
 
-#: src/polyx/gui/report/sections.py:65
+#: src/polyx/gui/report/sections.py:63
 #, python-format
 msgid "stretch %(stretch)s"
 msgstr "tramo %(stretch)s"
 
-#: src/polyx/gui/report/sections.py:101
+#: src/polyx/gui/report/sections.py:99
 msgid "Computing hardware"
 msgstr "Equipo de cómputo"
 
-#: src/polyx/gui/report/sections.py:102
+#: src/polyx/gui/report/sections.py:100
 msgid "<th>Component</th><th>Detail</th>"
 msgstr "<th>Componente</th><th>Detalle</th>"
 
-#: src/polyx/gui/report/sections.py:147
+#: src/polyx/gui/report/sections.py:145
 #, python-format
 msgid "The report describes only the results written before the error: %(error)s"
 msgstr "El informe describe solo los resultados escritos antes del error: %(error)s"
 
-#: src/polyx/gui/report/sections.py:152
+#: src/polyx/gui/report/sections.py:150
 msgid "Partial batch (aborted run)."
 msgstr "Lote parcial (ejecución interrumpida)."
 
-#: src/polyx/gui/report/sections.py:153
+#: src/polyx/gui/report/sections.py:151
 msgid "The report describes only the images processed before the interruption."
 msgstr "El informe describe solo las imágenes procesadas antes de la interrupción."
 
-#: src/polyx/gui/report/sections.py:334
+#: src/polyx/gui/report/sections.py:332
 msgid "model"
 msgid_plural "models"
 msgstr[0] "modelo"
 msgstr[1] "modelos"
 
-#: src/polyx/gui/report/sections.py:428
+#: src/polyx/gui/report/sections.py:426
 msgid "Precision / recall / F1 per class"
 msgstr "Precisión / Recall / F1 por clase"
 
-#: src/polyx/gui/report/sections.py:429
+#: src/polyx/gui/report/sections.py:427
 msgid "<th>Class</th><th>True Positives</th><th>False Positives</th><th>False Negatives</th>"
 msgstr "<th>Clase</th><th>Verdaderos Positivos</th><th>Falsos Positivos</th><th>Falsos Negativos</th>"
 
-#: src/polyx/gui/report/sections.py:430
+#: src/polyx/gui/report/sections.py:428
 msgid "<th>Precision</th><th>Recall</th><th>F1</th>"
 msgstr "<th>Precisión</th><th>Recall</th><th>F1</th>"
 
-#: src/polyx/gui/report/sections.py:483
+#: src/polyx/gui/report/sections.py:481
 #, python-format
 msgid "<p><strong>The two F1 figures measure different things.</strong> <em>Localisation</em> answers whether the detector finds the particle (P %(pl)s · R %(rl)s · <strong>F1 %(fl)s</strong>); its counters are the table's, so a correctly located box with the wrong class is inside True Positives and the Misclassified column names that subset. <em>With class</em> also requires getting the polymer right: it uses True Positives − Misclassified as its true positives and adds the same count to False Positives and False Negatives (P %(pc)s · R %(rc)s · <strong>F1 %(fc)s</strong>).</p><p>The Misclassified column is therefore <strong>%(mc)s</strong> particle located correctly but assigned to the wrong class. It reconciles this table with the per-class precision in the error section.</p>"
 msgid_plural "<p><strong>The two F1 figures measure different things.</strong> <em>Localisation</em> answers whether the detector finds the particle (P %(pl)s · R %(rl)s · <strong>F1 %(fl)s</strong>); its counters are the table's, so a correctly located box with the wrong class is inside True Positives and the Misclassified column names that subset. <em>With class</em> also requires getting the polymer right: it uses True Positives − Misclassified as its true positives and adds the same count to False Positives and False Negatives (P %(pc)s · R %(rc)s · <strong>F1 %(fc)s</strong>).</p><p>The Misclassified column is therefore <strong>%(mc)s</strong> particles located correctly but assigned to the wrong class. It reconciles this table with the per-class precision in the error section.</p>"
 msgstr[0] "<p><strong>Los dos F1 miden cosas distintas.</strong> <em>Localización</em> responde si el detector encuentra la partícula (P %(pl)s · R %(rl)s · <strong>F1 %(fl)s</strong>); sus contadores son los de la tabla, así que una caja bien localizada pero de clase equivocada está dentro de Verdaderos Positivos y la columna Mal clasificados nombra ese subconjunto. <em>Con clase</em> exige además acertar el polímero: usa Verdaderos Positivos − Mal clasificados como sus verdaderos positivos y suma esa misma cifra a Falsos Positivos y Falsos Negativos (P %(pc)s · R %(rc)s · <strong>F1 %(fc)s</strong>).</p><p>La columna Mal clasificados es por tanto <strong>%(mc)s</strong> partícula bien localizada pero asignada a la clase incorrecta. Concilia esta tabla con la precisión por clase de la sección de errores.</p>"
 msgstr[1] "<p><strong>Los dos F1 miden cosas distintas.</strong> <em>Localización</em> responde si el detector encuentra la partícula (P %(pl)s · R %(rl)s · <strong>F1 %(fl)s</strong>); sus contadores son los de la tabla, así que una caja bien localizada pero de clase equivocada está dentro de Verdaderos Positivos y la columna Mal clasificados nombra ese subconjunto. <em>Con clase</em> exige además acertar el polímero: usa Verdaderos Positivos − Mal clasificados como sus verdaderos positivos y suma esa misma cifra a Falsos Positivos y Falsos Negativos (P %(pc)s · R %(rc)s · <strong>F1 %(fc)s</strong>).</p><p>La columna Mal clasificados es por tanto <strong>%(mc)s</strong> partículas bien localizadas pero asignadas a la clase incorrecta. Concilia esta tabla con la precisión por clase de la sección de errores.</p>"
 
-#: src/polyx/gui/report/sections.py:498
+#: src/polyx/gui/report/sections.py:496
 msgid "<th>Model</th><th>Images</th><th>Detections</th><th>Mean conf.</th>"
 msgstr "<th>Modelo</th><th>Imágenes</th><th>Detecciones</th><th>Conf. media</th>"
 
-#: src/polyx/gui/report/sections.py:499
+#: src/polyx/gui/report/sections.py:497
 msgid "<th>True Positives (localisation)</th><th>False Positives (localisation)</th><th>False Negatives (localisation)</th>"
 msgstr "<th>Verdaderos Positivos (localización)</th><th>Falsos Positivos (localización)</th><th>Falsos Negativos (localización)</th>"
 
-#: src/polyx/gui/report/sections.py:500
+#: src/polyx/gui/report/sections.py:498
 msgid "<th>Misclassified</th>"
 msgstr "<th>Mal Clasificados</th>"
 
-#: src/polyx/gui/report/sections.py:936
+#: src/polyx/gui/report/sections.py:934
 #, python-format
 msgid "%(mean)s ± %(margin)s (95%% CI, n=%(n)s photographs)"
 msgstr "%(mean)s ± %(margin)s (IC 95%%, n=%(n)s fotos)"
 
-#: src/polyx/gui/report/sections.py:947
+#: src/polyx/gui/report/sections.py:945
 msgid "Models loaded"
 msgstr "Modelos cargados"
 
-#: src/polyx/gui/report/sections.py:950
+#: src/polyx/gui/report/sections.py:948
 msgid "Minimum confidence"
 msgstr "Confianza mínima"
 
-#: src/polyx/gui/report/sections.py:951
+#: src/polyx/gui/report/sections.py:949
 msgid "IoU NMS"
 msgstr "IoU NMS"
 
-#: src/polyx/gui/report/sections.py:953
+#: src/polyx/gui/report/sections.py:951
 msgid "IoU for matching true positives"
 msgstr "IoU para emparejar Verdaderos Positivos"
 
-#: src/polyx/gui/report/sections.py:956
+#: src/polyx/gui/report/sections.py:954
 msgid "Image size (imgsz)"
 msgstr "Tamaño de imagen (imgsz)"
 
-#: src/polyx/gui/report/sections.py:957
+#: src/polyx/gui/report/sections.py:955
 msgid "Tiling"
 msgstr "Mosaico"
 
-#: src/polyx/gui/report/sections.py:958
+#: src/polyx/gui/report/sections.py:956
 msgid "Device"
 msgstr "Dispositivo"
 
-#: src/polyx/gui/report/sections.py:959
+#: src/polyx/gui/report/sections.py:957
 msgid "μm per pixel"
 msgstr "μm por píxel"
 
-#: src/polyx/gui/report/sections.py:961
+#: src/polyx/gui/report/sections.py:959
 msgid "Size filter (μm)"
 msgstr "Filtro tamaño (μm)"
 
-#: src/polyx/gui/report/sections.py:966
+#: src/polyx/gui/report/sections.py:964
 msgid "Images processed"
 msgstr "Imágenes procesadas"
 
-#: src/polyx/gui/report/sections.py:967
+#: src/polyx/gui/report/sections.py:965
 msgid "Total detections"
 msgstr "Total de detecciones"
 
-#: src/polyx/gui/report/sections.py:1700
+#: src/polyx/gui/report/sections.py:1698
 msgid "<p class='caption' style='text-align:left'>The correlation is computed over the <strong>intervals</strong>, not over the particles: two particles from the same dish are not independent observations of depth, and counting them as such would inflate any significance. The p value comes from shuffling the series 20,000 times, not from an approximation that would not hold with so few intervals.</p>"
 msgstr "<p class='caption' style='text-align:left'>La correlación se calcula sobre los <strong>tramos</strong>, no sobre las partículas: dos partículas de la misma placa no son observaciones independientes de la profundidad, y contarlas como tales inflaría cualquier significación. El valor de p sale de barajar la serie 20 000 veces, no de una aproximación que con tan pocos tramos no valdría.</p>"
 
-#: src/polyx/gui/report/sections.py:1729 src/polyx/gui/report/sections.py:1734
+#: src/polyx/gui/report/sections.py:1739 src/polyx/gui/report/sections.py:1763
 msgid "Size by folder"
 msgstr "Talla por carpeta"
 
-#: src/polyx/gui/report/sections.py:1729
+#: src/polyx/gui/report/sections.py:1740
 msgid "source folder"
 msgstr "carpeta de origen"
 
-#: src/polyx/gui/report/sections.py:1854
+#: src/polyx/gui/report/sections.py:1877
 msgid "<th>Parameter</th><th>Value</th>"
 msgstr "<th>Parámetro</th><th>Valor</th>"
 
-#: src/polyx/gui/report/sections.py:67
+#: src/polyx/gui/report/sections.py:65
 #, python-format
 msgid "plate %(plate)s"
 msgstr "placa %(plate)s"
 
-#: src/polyx/gui/report/sections.py:129
+#: src/polyx/gui/report/sections.py:127
 msgid "<tr><th>Model</th><th>Family</th><th>imgsz</th><th>Batch size</th><th>Configured epochs</th><th>Optimiser</th></tr>"
 msgstr "<tr><th>Modelo</th><th>Familia</th><th>imgsz</th><th>Tamaño de lote</th><th>Épocas configuradas</th><th>Optimizador</th></tr>"
 
-#: src/polyx/gui/report/sections.py:246 src/polyx/gui/report/sections.py:1092
+#: src/polyx/gui/report/sections.py:244 src/polyx/gui/report/sections.py:1090
 #, python-format
 msgid "%(count)s image"
 msgid_plural "%(count)s images"
 msgstr[0] "%(count)s imagen"
 msgstr[1] "%(count)s imágenes"
 
-#: src/polyx/gui/report/sections.py:262
+#: src/polyx/gui/report/sections.py:260
 msgid "<p>Dishes from the same depth interval are <strong>added together</strong>: they are subsamples of the same mass of sediment, not repeated photographs. The interval is the unit of analysis.</p>"
 msgstr "<p>Las placas del mismo tramo se <strong>suman</strong>: son submuestras de la misma masa de sedimento, no repeticiones fotográficas. El tramo es la unidad de análisis.</p>"
 
-#: src/polyx/gui/report/sections.py:265
+#: src/polyx/gui/report/sections.py:263
 msgid "Interval"
 msgstr "Tramo"
 
-#: src/polyx/gui/report/sections.py:276
+#: src/polyx/gui/report/sections.py:274
 msgid "Station"
 msgstr "Estación"
 
-#: src/polyx/gui/report/sections.py:347
+#: src/polyx/gui/report/sections.py:345
 msgid "Error analysis against ground truth was included (true positives, false positives, false negatives and misclassified)."
 msgstr "Se incluyó análisis de errores con Ground Truth (Verdaderos Positivos, Falsos Positivos, Falsos Negativos y Mal Clasificados)."
 
-#: src/polyx/gui/report/sections.py:347
+#: src/polyx/gui/report/sections.py:345
 msgid "No ground truth was supplied, so no error metrics are reported."
 msgstr "No se aportó Ground Truth, por lo que no se reportan métricas de error."
 
-#: src/polyx/gui/report/sections.py:427
+#: src/polyx/gui/report/sections.py:425
 #, python-format
 msgid "Figure. Confusion matrix (main model: %(model)s, IoU = %(iou)s)."
 msgstr "Figura. Matriz de confusión (modelo principal: %(model)s, IoU = %(iou)s)."
 
-#: src/polyx/gui/report/sections.py:525
+#: src/polyx/gui/report/sections.py:523
 #, python-format
 msgid "<p><strong>Best performance: %(alias)s</strong>, with F1 %(f1)s at threshold %(threshold)s (P %(p)s · R %(r)s).</p>"
 msgstr "<p><strong>Mejor desempeño: %(alias)s</strong>, con F1 %(f1)s al umbral %(threshold)s (P %(p)s · R %(r)s).</p>"
 
-#: src/polyx/gui/report/sections.py:614
+#: src/polyx/gui/report/sections.py:612
 #, python-format
 msgid "<p><b>Best localisation F1:</b> %(alias)s (%(f1)s) — finding the particle, without requiring the polymer to be right. The with-class verdict is further up.</p>"
 msgstr "<p><b>Mejor F1 de localización:</b> %(alias)s (%(f1)s) — encontrar la partícula, sin exigir que acierte el polímero. El veredicto con clase está más arriba.</p>"
 
-#: src/polyx/gui/report/sections.py:884
+#: src/polyx/gui/report/sections.py:882
 msgid "<p>Each block shows, on the left, the model's detections (<em>bounding boxes</em> drawn by YOLO with their class and confidence) and, on the right, the real control labels (<em>ground truth</em>). This side-by-side view lets you judge visually where the model got it right or wrong.</p>"
 msgstr "<p>Cada bloque muestra, a la izquierda, las detecciones del modelo (<em>bounding boxes</em> dibujadas por YOLO con su clase y confianza) y, a la derecha, las etiquetas reales de control (<em>Ground Truth</em>). Esta vista lado a lado permite evaluar visualmente dónde acertó o falló el modelo.</p>"
 
-#: src/polyx/gui/report/sections.py:907
+#: src/polyx/gui/report/sections.py:905
 msgid "Figure. Distribution of detections per class."
 msgstr "Figura. Distribución de detecciones por clase."
 
-#: src/polyx/gui/report/sections.py:909
+#: src/polyx/gui/report/sections.py:907
 msgid "Figure. Confidence histogram."
 msgstr "Figura. Histograma de confianza."
 
-#: src/polyx/gui/report/sections.py:911
+#: src/polyx/gui/report/sections.py:909
 msgid "Figure. Size distribution (equivalent diameter in μm)."
 msgstr "Figura. Distribución de tamaños (diámetro equivalente en μm)."
 
-#: src/polyx/gui/report/sections.py:942
+#: src/polyx/gui/report/sections.py:940
 msgid "(a single calibrated photograph, no CI)"
 msgstr "(una sola foto calibrada, sin IC)"
 
-#: src/polyx/gui/report/sections.py:964
+#: src/polyx/gui/report/sections.py:962
 msgid "no filter"
 msgstr "sin filtro"
 
-#: src/polyx/gui/report/sections.py:976
+#: src/polyx/gui/report/sections.py:974
 msgid "Minimum confidence to assign a polymer"
 msgstr "Confianza mínima para asignar polímero"
 
-#: src/polyx/gui/report/sections.py:979
+#: src/polyx/gui/report/sections.py:977
 msgid "Particles with no assignable polymer"
 msgstr "Partículas sin polímero asignable"
 
-#: src/polyx/gui/report/sections.py:1025
+#: src/polyx/gui/report/sections.py:1023
 #, python-format
 msgid "%(images)s images were processed with a total of %(detections)s detections."
 msgstr "Se procesaron %(images)s imágenes con un total de %(detections)s detecciones."
 
-#: src/polyx/gui/report/sections.py:1086
+#: src/polyx/gui/report/sections.py:1084
 msgid "measured on this photograph's Petri dish"
 msgstr "medida sobre la placa Petri de esta foto"
 
-#: src/polyx/gui/report/sections.py:1087
+#: src/polyx/gui/report/sections.py:1085
 msgid "inherited from the crop (calibration index)"
 msgstr "heredada del recorte (índice de calibración)"
 
-#: src/polyx/gui/report/sections.py:1088
+#: src/polyx/gui/report/sections.py:1086
 msgid "entered by hand in Parameters"
 msgstr "introducida a mano en Parámetros"
 
-#: src/polyx/gui/report/sections.py:1115
+#: src/polyx/gui/report/sections.py:1113
 msgid "<p>The length reference is the nominal outer diameter of the Petri dish. The radius in pixels comes from a least-squares circle fitted to the sampled ring edge in 720 directions, with outlier rejection; the Hough transform only supplies the approximate centre, because its radius can be off by 12&nbsp;% and that error would enter every reported size in full.</p>"
 msgstr "<p>El patrón de longitud es el diámetro externo nominal de la placa Petri. El radio en píxeles se obtiene ajustando un círculo por mínimos cuadrados al borde del anillo muestreado en 720 direcciones, con rechazo de atípicos; la transformada de Hough solo aporta el centro aproximado, porque su radio llega a errar un 12&nbsp;% y ese error entraría entero en todos los tamaños reportados.</p>"
 
-#: src/polyx/gui/report/sections.py:1127
+#: src/polyx/gui/report/sections.py:1125
 msgid "<p>The scale was entered by hand in Parameters. It is not traced to a length standard, so any variation in shooting distance between photographs goes uncorrected.</p>"
 msgstr "<p>La escala se introdujo a mano en Parámetros. No está trazada a un patrón de longitud, de modo que cualquier variación en la distancia de disparo entre fotos queda sin corregir.</p>"
 
-#: src/polyx/gui/report/sections.py:1131
+#: src/polyx/gui/report/sections.py:1129
 msgid "<p>The scale is inherited from the calibration index, which associates it with each crop or plate. It is a declared value, not one measured on the photograph.</p>"
 msgstr "<p>La escala se hereda del índice de calibración, que la asocia a cada recorte o placa. Es un valor declarado, no medido sobre la foto.</p>"
 
-#: src/polyx/gui/report/sections.py:1150
+#: src/polyx/gui/report/sections.py:1148
 msgid "<p><strong>No valid scales.</strong> Every calibration in this batch failed, so sizes cannot be reported.</p>"
 msgstr "<p><strong>No hay escalas válidas.</strong> Todas las calibraciones de este lote fallaron, por lo que no se pueden informar tamaños.</p>"
 
-#: src/polyx/gui/report/sections.py:1359
+#: src/polyx/gui/report/sections.py:1357
 msgid "Per-image counts"
 msgstr "Recuento por imagen"
 
-#: src/polyx/gui/report/sections.py:1361
+#: src/polyx/gui/report/sections.py:1359
 msgid "<th>Image</th><th>Total</th><th>Fibres</th><th>Particles</th>"
 msgstr "<th>Imagen</th><th>Total</th><th>Fibras</th><th>Partículas</th>"
 
-#: src/polyx/gui/report/sections.py:1362
+#: src/polyx/gui/report/sections.py:1360
 msgid "<th>Median length<br>(µm)</th><th>Largest<br>(µm)</th>"
 msgstr "<th>Largo mediano<br>(µm)</th><th>Mayor<br>(µm)</th>"
 
-#: src/polyx/gui/report/sections.py:1375
+#: src/polyx/gui/report/sections.py:1373
 msgid "<strong>No image has a scale</strong>"
 msgstr "<strong>Ninguna imagen tiene escala</strong>"
 
-#: src/polyx/gui/report/sections.py:1406
+#: src/polyx/gui/report/sections.py:1404
 msgid "How length is measured"
 msgstr "Cómo se mide el largo"
 
-#: src/polyx/gui/report/sections.py:1407
+#: src/polyx/gui/report/sections.py:1405
 msgid "<p>Every magnitude is measured on <strong>each particle's mask</strong>, not on the detector's box. The box of an elongated particle is almost empty and depends on how it happened to land: a fibre lying diagonally has a square box, so measuring on the box would report it as if it were not a fibre, and with the wrong size. The mask is obtained by thresholding each crop halfway between the background level —the median of the ring surrounding the box— and the particle's own —the 90th percentile inside it—.</p>"
 msgstr "<p>Las magnitudes se miden sobre la <strong>máscara de cada partícula</strong>, no sobre la caja del detector. La caja de una partícula alargada está casi vacía y depende de cómo haya caído: una fibra tumbada en diagonal tiene caja cuadrada, de modo que medir sobre la caja la reportaría como si no fuera fibra, y con una talla equivocada. La máscara se obtiene umbralizando cada recorte a medio camino entre el nivel del fondo —la mediana del anillo que rodea la caja— y el de la partícula —el percentil 90 dentro de ella—.</p>"
 
-#: src/polyx/gui/report/sections.py:1409
+#: src/polyx/gui/report/sections.py:1407
 msgid "<p><strong>The general criterion is the longest straight line that fits inside the particle</strong>, that is the greatest distance between two points of its outline: the <em>maximum Feret diameter</em>. For a particle of irregular but unbent shape, that line is its size, and it has two properties that make it reliable: it does not depend on the orientation the particle happened to land in, and a jagged edge does not disturb it.</p>"
 msgstr "<p><strong>El criterio general es la línea recta más larga que cabe en la partícula</strong>, es decir la mayor distancia entre dos puntos de su contorno: el <em>diámetro de Feret máximo</em>. Para una partícula de forma irregular pero no doblada, esa recta es su talla, y tiene dos propiedades que la hacen fiable: no depende de la orientación con que la partícula haya caído, y un borde dentado no la altera.</p>"
 
-#: src/polyx/gui/report/sections.py:1411
+#: src/polyx/gui/report/sections.py:1409
 #, python-format
 msgid "<p><strong>That straight line stops working when the particle is contorted.</strong> In a bent fibre the distance between its ends is the chord, not its length: on a half-circle arc it falls 35&nbsp;% short. For those cases the <em>geodesic diameter</em> is measured, which is the longest path that fits <strong>inside</strong> the particle. Since it cannot leave the mask, that path follows the curve and returns the distance travelled.</p>"
 msgstr "<p><strong>Esa recta deja de servir cuando la partícula está contorsionada.</strong> En una fibra doblada la distancia entre sus extremos es la cuerda, no su longitud: en un arco de media circunferencia se queda un 35&nbsp;% corta. Para esos casos se mide el <em>diámetro geodésico</em>, que es el camino más largo que cabe <strong>dentro</strong> de la partícula. Al no poder salirse de la máscara, ese camino rodea la curva y devuelve la longitud recorrida.</p>"
 
-#: src/polyx/gui/report/sections.py:1414
+#: src/polyx/gui/report/sections.py:1412
 msgid "<th>Particle shape</th><th>What is reported as length</th>"
 msgstr "<th>Forma de la partícula</th><th>Qué se reporta como largo</th>"
 
-#: src/polyx/gui/report/sections.py:1415
+#: src/polyx/gui/report/sections.py:1413
 msgid "<td>Compact or irregular, but not bent</td><td>Maximum Feret (the longest straight line)</td>"
 msgstr "<td>Compacta o irregular, pero no doblada</td><td>Feret máximo (la recta más larga)</td>"
 
-#: src/polyx/gui/report/sections.py:1416
+#: src/polyx/gui/report/sections.py:1414
 msgid "<td>Elongated and contorted (fibre)</td><td>Geodesic diameter (follows the curve)</td>"
 msgstr "<td>Alargada y contorsionada (fibra)</td><td>Diámetro geodésico (sigue la curva)</td>"
 
-#: src/polyx/gui/report/sections.py:1419
+#: src/polyx/gui/report/sections.py:1417
 msgid "<p>The distinction is made by <strong>thickness</strong>: the geodesic is used only if the length exceeds at least four times the particle's maximum inscribed thickness. The reason is that in a thick particle any concavity forces the geodesic path to skirt around it instead of crossing it, and the number is then inflated; in a thin fibre that cannot happen.</p>"
 msgstr "<p>La distinción se hace por el <strong>grosor</strong>: solo se usa el geodésico si el largo supera al menos cuatro veces el grosor máximo inscrito de la partícula. La razón es que en una partícula gruesa cualquier concavidad obliga al camino geodésico a bordearla en vez de atravesarla, y entonces el número se infla; en una fibra delgada eso no puede ocurrir.</p>"
 
-#: src/polyx/gui/report/sections.py:1421
+#: src/polyx/gui/report/sections.py:1419
 #, python-format
 msgid "<p>Checked against shapes of known size —straight bars, bars rotated 45&nbsp;°, arcs of 60, 120 and 180&nbsp;°, a circle and a bar with a jagged edge— the length measured this way gives a <strong>median error of 0.8&nbsp;% and 4.7&nbsp;% in the worst case</strong>.</p>"
 msgstr "<p>Contrastado con formas de talla conocida —rectas, rectas giradas 45&nbsp;°, arcos de 60, 120 y 180&nbsp;°, un círculo y una recta de borde dentado— el largo así medido da un <strong>error mediano del 0,8&nbsp;% y del 4,7&nbsp;% en el peor caso</strong>.</p>"
 
-#: src/polyx/gui/report/sections.py:1425
+#: src/polyx/gui/report/sections.py:1423
 #, python-format
 msgid "<p><em>Touching particles.</em> Two particles in contact form a single blob, and measuring them together would add their sizes up. They are separated by <em>watershed</em> on the distance transform: the centre of each one sits far from the background while the neck joining them sits close, so the cut falls on the neck. Against circles of known size it separates them up to 27&nbsp;% overlap of the diameter, without splitting any particle that is a single piece.</p>"
 msgstr "<p><em>Partículas en contacto.</em> Dos partículas que se tocan forman una sola mancha, y medirlas juntas sumaría sus tallas. Se separan por <em>watershed</em> sobre la transformada de distancia: el centro de cada una queda lejos del fondo y el cuello que las une queda cerca, de modo que el corte cae por el cuello. Sobre círculos de talla conocida las separa hasta un 27&nbsp;% de solapamiento del diámetro, sin partir ninguna partícula de una sola pieza.</p>"
 
-#: src/polyx/gui/report/sections.py:1427
+#: src/polyx/gui/report/sections.py:1425
 #, python-format
 msgid "<p><em>Known limitations.</em> Two particles overlapping by more than 40&nbsp;% of their diameter are still measured as one: past that point there is no neck left to cut along. And in a tightly coiled fibre the geodesic path cuts the corner at each bend, underestimating the length by up to 19&nbsp;% in the tightest case tested.</p>"
 msgstr "<p><em>Limitaciones conocidas.</em> Dos partículas solapadas más allá de un 40&nbsp;% de su diámetro se siguen midiendo como una sola: a esa altura ya no hay un cuello por el que cortar. Y en una fibra muy enroscada el camino geodésico ataja por el interior de cada codo, subestimando la longitud hasta un 19&nbsp;% en el caso más cerrado que se ensayó.</p>"
 
-#: src/polyx/gui/report/sections.py:1429
+#: src/polyx/gui/report/sections.py:1427
 #, python-format
 msgid "<p>In %(n)s particles the particle could not be separated from the background; their size comes from the box and is not comparable with the rest.</p>"
 msgstr "<p>En %(n)s partículas no se pudo separar la partícula del fondo; su talla proviene de la caja y no es comparable con el resto.</p>"
 
-#: src/polyx/gui/report/sections.py:1656
+#: src/polyx/gui/report/sections.py:1654
 msgid "the number of particles"
 msgstr "el número de partículas"
 
-#: src/polyx/gui/report/sections.py:1703
+#: src/polyx/gui/report/sections.py:1701
 msgid "<th>Station</th><th>Interval</th><th>Dishes</th><th>Particles</th><th>With size</th><th>Median (µm)</th><th>Largest (µm)</th>"
 msgstr "<th>Estación</th><th>Tramo</th><th>Placas</th><th>Partículas</th><th>Con talla</th><th>Mediana (µm)</th><th>Mayor (µm)</th>"
 
-#: src/polyx/gui/report/sections.py:1735
-msgid "<p>Compares size across the folders of the analysed batch, each folder as a separate group. Useful when each folder is a sampling site, a station or a condition.</p>"
-msgstr "<p>Compara la talla entre las carpetas del lote analizado: cada carpeta como un grupo distinto. Útil cuando cada carpeta es un sitio de muestreo, una estación o una condición.</p>"
+#: src/polyx/gui/report/sections.py:1768
+msgid "<p>No significance test is applied: the independent sampling unit and the repeat-capture structure of these photographs are not recorded, so individual particles cannot be treated as independent observations.</p>"
+msgstr "<p>No se aplica ninguna prueba de significación: no están registradas la unidad de muestreo independiente ni la estructura de capturas repetidas de estas fotografías, así que las partículas individuales no pueden tratarse como observaciones independientes.</p>"
 
-#: src/polyx/gui/report/sections.py:1756
+#: src/polyx/gui/report/sections.py:1785
 msgid "photograph"
 msgstr "foto"
 
-#: src/polyx/gui/report/sections.py:116
+#: src/polyx/gui/report/sections.py:114
 msgid "Training metadata unavailable"
 msgstr "Metadatos de entrenamiento no disponibles"
 
-#: src/polyx/gui/report/sections.py:274
+#: src/polyx/gui/report/sections.py:272
 msgid "By station"
 msgstr "Por estación"
 
-#: src/polyx/gui/report/sections.py:298
+#: src/polyx/gui/report/sections.py:296
 msgid "<p><strong>Read it as a count, not as an evaluation.</strong> The model's column does not subtract false positives nor match box to box: it is how many particles of each polymer it reported. Agreeing on the total does not imply getting each particle right; that is what the error analysis is for.</p>"
 msgstr "<p><strong>Léase como conteo, no como evaluación.</strong> La columna del modelo no descuenta falsos positivos ni empareja caja a caja: es cuántas partículas de cada polímero reportó. Coincidir en el total no implica haber acertado partícula por partícula; para eso está el análisis de errores.</p>"
 
-#: src/polyx/gui/report/sections.py:388
+#: src/polyx/gui/report/sections.py:386
 #, python-format
 msgid "%(missing)s of the images with ground truth are not in the matrix: the folder does not record which box was paired with which, so counting them would apply a different rule than the run did."
 msgstr "%(missing)s de las imágenes con anotación de referencia no están en la matriz: la carpeta no registra qué caja se emparejó con cuál, así que contarlas aplicaría un criterio distinto del que usó la corrida."
 
-#: src/polyx/gui/report/sections.py:416
+#: src/polyx/gui/report/sections.py:414
 #, python-format
 msgid "No row for %(classes)s: it appears neither in the manual annotation nor among this batch's predictions, so there is no metric to report. The model is trained for that class all the same."
 msgstr "Sin fila para %(classes)s: no aparece ni en la anotación manual ni entre las predicciones de este lote, de modo que no hay métrica que informar. El modelo sí está entrenado para esa clase."
 
-#: src/polyx/gui/report/sections.py:537
+#: src/polyx/gui/report/sections.py:535
 #, python-format
 msgid "<p>The gap against %(other)s is <strong>%(d)s</strong> of F1. With a single training run per architecture, a small difference does not tell the network design apart from initialisation luck: it would take repeating with different seeds to claim one is better.</p>"
 msgstr "<p>La diferencia con %(other)s es de <strong>%(d)s</strong> de F1. Con un solo entrenamiento por arquitectura, una diferencia pequeña no distingue el diseño de la red del azar de inicialización: haría falta repetir con distintas semillas para afirmar que una es superior.</p>"
 
-#: src/polyx/gui/report/sections.py:568
+#: src/polyx/gui/report/sections.py:566
 msgid "dets"
 msgstr "dets"
 
-#: src/polyx/gui/report/sections.py:620
+#: src/polyx/gui/report/sections.py:618
 msgid "Without ground truth no winner can be declared: a model with more detections may be getting them right or making them up. Load annotations to obtain F1 per model."
 msgstr "Sin ground truth no se puede declarar un ganador: un modelo con más detecciones puede estar acertando o inventando. Carga anotaciones para obtener F1 por modelo."
 
-#: src/polyx/gui/report/sections.py:743
+#: src/polyx/gui/report/sections.py:741
 msgid "<p>Each model's detections image by image. The total can be dominated by a few dense photographs, so it is worth looking at the detail before choosing a model.</p>"
 msgstr "<p>Detecciones de cada modelo imagen por imagen. El total puede estar dominado por unas pocas fotos densas, así que conviene mirar el detalle antes de elegir modelo.</p>"
 
-#: src/polyx/gui/report/sections.py:753
+#: src/polyx/gui/report/sections.py:751
 msgid "Only one model was run, so there is no comparison. Load a second model in the Models tab to compare them over the same images."
 msgstr "Solo se ejecutó un modelo, así que no hay comparación. Carga un segundo modelo en la pestaña Modelos para compararlos sobre las mismas imágenes."
 
-#: src/polyx/gui/report/sections.py:807
+#: src/polyx/gui/report/sections.py:805
 #, python-format
 msgid "%(n)s detection by YOLO"
 msgid_plural "%(n)s detections by YOLO"
 msgstr[0] "%(n)s detección por YOLO"
 msgstr[1] "%(n)s detecciones por YOLO"
 
-#: src/polyx/gui/report/sections.py:835
+#: src/polyx/gui/report/sections.py:833
 msgid "No ground truth for this image"
 msgstr "Sin Ground Truth para esta imagen"
 
-#: src/polyx/gui/report/sections.py:822 src/polyx/gui/report/sections.py:836
+#: src/polyx/gui/report/sections.py:820 src/polyx/gui/report/sections.py:834
 msgid "Ground Truth (control)"
 msgstr "Ground Truth (control)"
 
-#: src/polyx/gui/report/sections.py:853
+#: src/polyx/gui/report/sections.py:851
 #, python-format
 msgid "model: %(model)s"
 msgstr "modelo: %(model)s"
 
-#: src/polyx/gui/report/sections.py:1097
+#: src/polyx/gui/report/sections.py:1095
 #, python-format
 msgid "<p><strong>The scale is not shared by the whole batch:</strong> it varies %(var)s× between the nearest and the farthest photograph. That is why each image is converted with its own factor; using a single one for all of them would give sizes off by as much as %(pct)s%%.</p>"
 msgstr "<p><strong>La escala no es común a todo el lote:</strong> varía %(var)s× entre la foto más cercana y la más lejana. Por eso cada imagen se convierte con su propio factor; usar uno solo para todas daría tamaños con hasta un %(pct)s%% de error.</p>"
 
-#: src/polyx/gui/report/sections.py:1135
+#: src/polyx/gui/report/sections.py:1133
 msgid "<th>Source of the scale</th><th>Images</th>"
 msgstr "<th>Procedencia de la escala</th><th>Imágenes</th>"
 
-#: src/polyx/gui/report/sections.py:1137
+#: src/polyx/gui/report/sections.py:1135
 msgid "<th>µm per pixel</th><th>Value</th>"
 msgstr "<th>µm por píxel</th><th>Valor</th>"
 
-#: src/polyx/gui/report/sections.py:1138 src/polyx/gui/report/sections.py:1281
+#: src/polyx/gui/report/sections.py:1136 src/polyx/gui/report/sections.py:1279
 msgid "<td>minimum</td>"
 msgstr "<td>mínimo</td>"
 
-#: src/polyx/gui/report/sections.py:1139 src/polyx/gui/report/sections.py:1283
+#: src/polyx/gui/report/sections.py:1137 src/polyx/gui/report/sections.py:1281
 msgid "<td>median</td>"
 msgstr "<td>mediana</td>"
 
-#: src/polyx/gui/report/sections.py:1140 src/polyx/gui/report/sections.py:1285
+#: src/polyx/gui/report/sections.py:1138 src/polyx/gui/report/sections.py:1283
 msgid "<td>maximum</td>"
 msgstr "<td>máximo</td>"
 
-#: src/polyx/gui/report/sections.py:1246
+#: src/polyx/gui/report/sections.py:1244
 msgid "<th>Morphotype</th><th>How many</th><th>%</th>"
 msgstr "<th>Morfotipo</th><th>Cuántas</th><th>%</th>"
 
-#: src/polyx/gui/report/sections.py:1247
+#: src/polyx/gui/report/sections.py:1245
 msgid "<td>Fibre (aspect ratio ≥ 3)</td>"
 msgstr "<td>Fibra (relación de aspecto ≥ 3)</td>"
 
-#: src/polyx/gui/report/sections.py:1248
+#: src/polyx/gui/report/sections.py:1246
 msgid "<td>Particle (non-fibrous)</td>"
 msgstr "<td>Partícula (no fibrosa)</td>"
 
-#: src/polyx/gui/report/sections.py:1271
+#: src/polyx/gui/report/sections.py:1269
 msgid "Largest and smallest particle"
 msgstr "Partícula mayor y menor"
 
-#: src/polyx/gui/report/sections.py:1273
+#: src/polyx/gui/report/sections.py:1271
 msgid "<th></th><th>Class</th><th>Length</th><th>Width</th><th>Area</th><th>Aspect</th><th>Curvature</th><th>Morphotype</th><th>Image</th>"
 msgstr "<th></th><th>Clase</th><th>Largo</th><th>Ancho</th><th>Área</th><th>Aspecto</th><th>Curvatura</th><th>Morfotipo</th><th>Imagen</th>"
 
-#: src/polyx/gui/report/sections.py:1280
+#: src/polyx/gui/report/sections.py:1278
 msgid "<th>Statistic</th><th>Length (µm)</th>"
 msgstr "<th>Estadístico</th><th>Largo (µm)</th>"
 
-#: src/polyx/gui/report/sections.py:1282
+#: src/polyx/gui/report/sections.py:1280
 msgid "<td>10th percentile</td>"
 msgstr "<td>percentil 10</td>"
 
-#: src/polyx/gui/report/sections.py:1284
+#: src/polyx/gui/report/sections.py:1282
 msgid "<td>90th percentile</td>"
 msgstr "<td>percentil 90</td>"
 
-#: src/polyx/gui/report/sections.py:1377
+#: src/polyx/gui/report/sections.py:1375
 #, python-format
 msgid "<strong>%(n)s of %(total)s images have no scale</strong> (%(which)s)"
 msgstr "<strong>%(n)s de %(total)s imágenes no tienen escala</strong> (%(which)s)"
 
-#: src/polyx/gui/report/sections.py:1423
+#: src/polyx/gui/report/sections.py:1421
 #, python-format
 msgid "<p><strong>%(n)s particles (%(pct)s %%) are contorted</strong>, meaning that their length exceeds their straight-line extent by more than 15&nbsp;%%.</p>"
 msgstr "<p><strong>%(n)s partículas (%(pct)s %%) están contorsionadas</strong>, entendiendo por tal que su largo supera en más de un 15&nbsp;%% su extensión en línea recta.</p>"
 
-#: src/polyx/gui/report/sections.py:1562
+#: src/polyx/gui/report/sections.py:1560
 #, python-format
 msgid "The <strong>%(fibres)s fibre and the %(others)s largest particles</strong> are shown"
 msgid_plural "The <strong>%(fibres)s fibres and the %(others)s largest particles</strong> are shown"
 msgstr[0] "Se muestran la <strong>%(fibres)s fibra y las %(others)s partículas más grandes</strong>"
 msgstr[1] "Se muestran las <strong>%(fibres)s fibras y las %(others)s partículas más grandes</strong>"
 
-#: src/polyx/gui/report/sections.py:1568
+#: src/polyx/gui/report/sections.py:1566
 #, python-format
 msgid "The <strong>%(others)s largest particles</strong> are shown. No fibre was detected in this batch, so the sample includes none"
 msgstr "Se muestran las <strong>%(others)s partículas más grandes</strong>. En este lote no se detectó ninguna fibra, así que la muestra no incluye ninguna"
 
-#: src/polyx/gui/report/sections.py:1580
+#: src/polyx/gui/report/sections.py:1578
 msgid ". The split is deliberate: fibres are the case where the geodesic method comes into play —and they are a minority, so a sample taken at random might show none— and the largest of each type is what any claim about maximum size rests on. <strong>It is not a representative sample of the batch</strong>, but the selection that lets the method be checked where it can fail most.</p>"
 msgstr ". El reparto es deliberado: las fibras son el caso donde actúa el método geodésico —y son minoría, de modo que una muestra tomada al azar podría no enseñar ninguna—, y la mayor de cada tipo es la que sostiene cualquier afirmación sobre talla máxima. <strong>No es una muestra representativa del lote</strong>, sino la selección que permite comprobar el método donde más puede fallar.</p>"
 
-#: src/polyx/gui/report/sections.py:1662
+#: src/polyx/gui/report/sections.py:1660
 msgid "the median size"
 msgstr "la talla mediana"
 
-#: src/polyx/gui/report/sections.py:1695
+#: src/polyx/gui/report/sections.py:1693
 msgid "<p>The interval is the <strong>depth</strong> the sediment was taken from and, unlike an arbitrary folder, it is <em>ordered</em>. That makes it possible to ask about a trend —whether there are more particles deeper down, or whether the deeper ones are larger— and not merely whether the groups differ.</p>"
 msgstr "<p>El tramo es la <strong>profundidad</strong> a la que se tomó el sedimento, y a diferencia de una carpeta cualquiera está <em>ordenado</em>. Eso permite preguntar por una tendencia —si hay más partículas abajo que arriba, o si las de abajo son más grandes— y no solo si los grupos difieren entre sí.</p>"
 
-#: src/polyx/gui/report/sections.py:1755
+#: src/polyx/gui/report/sections.py:1771
+msgid "<th>Folder</th><th>Photographs with size</th><th>Particles with size</th><th>Median (µm)</th><th>Interquartile range (µm)</th>"
+msgstr "<th>Carpeta</th><th>Fotos con talla</th><th>Partículas con talla</th><th>Mediana (µm)</th><th>Rango intercuartílico (µm)</th>"
+
+#: src/polyx/gui/report/sections.py:1784
 #, python-format
 msgid "Size per photograph — %(folder)s"
 msgstr "Talla por foto — %(folder)s"
 
-#: src/polyx/gui/report/sections.py:1776
+#: src/polyx/gui/report/sections.py:1796
 #, python-format
 msgid " The %(n)s folders with the most particles are shown, out of the %(total)s that have more than one photograph."
 msgstr " Se muestran las %(n)s carpetas con más partículas de las %(total)s que tienen más de una foto."
 
-#: src/polyx/gui/report/sections.py:127
+#: src/polyx/gui/report/sections.py:1809
+msgid "<p>No significance test is applied here either: the independent sampling unit and the repeat-capture structure of these photographs are not recorded, so individual particles cannot be treated as independent observations.</p>"
+msgstr "<p>No se aplica ninguna prueba de significación aquí tampoco: no están registradas la unidad de muestreo independiente ni la estructura de capturas repetidas de estas fotografías, así que las partículas individuales no pueden tratarse como observaciones independientes.</p>"
+
+#: src/polyx/gui/report/sections.py:125
 msgid "Training of each model"
 msgstr "Entrenamiento de cada modelo"
 
-#: src/polyx/gui/report/sections.py:260
+#: src/polyx/gui/report/sections.py:258
 msgid "By depth interval"
 msgstr "Por tramo de profundidad"
 
-#: src/polyx/gui/report/sections.py:283
+#: src/polyx/gui/report/sections.py:281
 #, python-format
 msgid "%(n)s image does not follow the <code>interval.core</code> naming and is left out of the grouped tables; it is still in the per-image table."
 msgid_plural "%(n)s images do not follow the <code>interval.core</code> naming and are left out of the grouped tables; they are still in the per-image table."
 msgstr[0] "%(n)s imagen no sigue la nomenclatura <code>tramo.testigo</code> y queda fuera de las tablas agrupadas; sí está en la tabla por imagen."
 msgstr[1] "%(n)s imágenes no siguen la nomenclatura <code>tramo.testigo</code> y quedan fuera de las tablas agrupadas; sí están en la tabla por imagen."
 
-#: src/polyx/gui/report/sections.py:294
+#: src/polyx/gui/report/sections.py:292
 #, python-format
 msgid "<p>Particles counted in each sample, broken down by polymer. The <em>manual</em> column is the human annotation (ground truth) and the <em>model</em> column is every detection made by <strong>%(alias)s</strong>%(suffix)s</p>"
 msgstr "<p>Partículas contadas en cada muestra, desglosadas por polímero. La columna <em>manual</em> es la anotación humana (Ground Truth) y la columna <em>modelo</em> son todas las detecciones de <strong>%(alias)s</strong>%(suffix)s</p>"
 
-#: src/polyx/gui/report/sections.py:573
+#: src/polyx/gui/report/sections.py:571
 msgid "True Positives/False Positives/False Negatives (localisation)"
 msgstr "Verdaderos Positivos/Falsos Positivos/Falsos Negativos (localización)"
 
-#: src/polyx/gui/report/sections.py:700
+#: src/polyx/gui/report/sections.py:698
 msgid "Figure. F1 per class. A model can win overall and lose on the polymer that matters."
 msgstr "Figura. F1 por clase. Un modelo puede ganar en el agregado y perder en el polímero que interesa."
 
-#: src/polyx/gui/report/sections.py:805
+#: src/polyx/gui/report/sections.py:803
 msgid "Model prediction"
 msgstr "Predicción del modelo"
 
-#: src/polyx/gui/report/sections.py:824
+#: src/polyx/gui/report/sections.py:822
 #, python-format
 msgid "%(count)s real label"
 msgid_plural "%(count)s real labels"
 msgstr[0] "%(count)s etiqueta real"
 msgstr[1] "%(count)s etiquetas reales"
 
-#: src/polyx/gui/report/sections.py:877
+#: src/polyx/gui/report/sections.py:875
 #, python-format
 msgid "The first %(n)s images are shown, each with every model; %(omitted)s were left out of the gallery to keep the file manageable. The metrics in the earlier sections do cover all of them."
 msgstr "Se muestran las primeras %(n)s imágenes, cada una con todos los modelos; %(omitted)s quedaron fuera de la galería para que el archivo siga siendo manejable. Las métricas de las secciones anteriores sí incluyen todas."
 
-#: src/polyx/gui/report/sections.py:1021
+#: src/polyx/gui/report/sections.py:1019
 #, python-format
 msgid "Optical calibration was %(um)s μm/pixel. "
 msgstr "La calibración óptica fue de %(um)s μm/píxel. "
 
-#: src/polyx/gui/report/sections.py:1107
+#: src/polyx/gui/report/sections.py:1105
 msgid "<td>mean ± 95% CI</td>"
 msgstr "<td>media ± IC 95%</td>"
 
-#: src/polyx/gui/report/sections.py:1163
+#: src/polyx/gui/report/sections.py:1161
 msgid "Issues during calibration:"
 msgstr "Incidencias durante la calibración:"
 
-#: src/polyx/gui/report/sections.py:1219
+#: src/polyx/gui/report/sections.py:1217
 #, python-format
 msgid "<strong>%(n)s of %(total)s particles (%(pct)s&nbsp;%%) have a size that needs checking</strong>: when segmenting them, the mask ran well beyond the detector's box, almost always because the threshold caught a neighbouring particle or a bright patch of background. In those cases the mask is <em>clipped to the box</em>, so the reported size is not inflated; what it may be is <em>short</em>, if the particle really did continue beyond the box. They are marked with ⚠ on their cards."
 msgstr "<strong>%(n)s de %(total)s partículas (%(pct)s&nbsp;%%) tienen una talla que pide comprobación</strong>: al segmentarlas, la máscara se salía bastante más allá de la caja del detector, casi siempre porque el umbral enganchó una partícula vecina o una zona brillante del fondo. En esos casos la máscara se <em>recorta a la caja</em>, de modo que la talla reportada no está inflada; lo que puede es quedarse <em>corta</em>, si la partícula seguía de verdad más allá de la caja. Van marcadas con ⚠ en sus fichas."
 
-#: src/polyx/gui/report/sections.py:1233
+#: src/polyx/gui/report/sections.py:1231
 #, python-format
 msgid "<strong>%(n)s detection falls on the dish's rim</strong> —beyond %(pct)s %% of the fitted radius— and is left out of this section: the rim is a bright band the detector mistakes for material, and being huge it would displace the real particles at the large end. It is still counted in the counting section."
 msgid_plural "<strong>%(n)s detections fall on the dish's rim</strong> —beyond %(pct)s %% of the fitted radius— and are left out of this section: the rim is a bright band the detector mistakes for material, and being huge it would displace the real particles at the large end. They are still counted in the counting section."
 msgstr[0] "<strong>%(n)s detección cae sobre el anillo de la placa</strong> —más allá del %(pct)s %% del radio ajustado— y queda fuera de esta sección: el aro es una banda brillante que el detector confunde con material, y como sale enorme desplazaría a las partículas de verdad del extremo grande. Sigue contada en la sección de conteo."
 msgstr[1] "<strong>%(n)s detecciones caen sobre el anillo de la placa</strong> —más allá del %(pct)s %% del radio ajustado— y quedan fuera de esta sección: el aro es una banda brillante que el detector confunde con material, y como sale enorme desplazaría a las partículas de verdad del extremo grande. Siguen contadas en la sección de conteo."
 
-#: src/polyx/gui/report/sections.py:1274
+#: src/polyx/gui/report/sections.py:1272
 msgid "Largest"
 msgstr "Mayor"
 
-#: src/polyx/gui/report/sections.py:1275
+#: src/polyx/gui/report/sections.py:1273
 msgid "Smallest"
 msgstr "Menor"
 
-#: src/polyx/gui/report/sections.py:1313
+#: src/polyx/gui/report/sections.py:1311
 msgid "<table class='data'><tr><th>Class</th><th>n</th><th>smallest<br>(µm)</th><th>median<br>(µm)</th><th>largest<br>(µm)</th><th>Fibers</th></tr>"
 msgstr "<table class='data'><tr><th>Clase</th><th>n</th><th>menor<br>(µm)</th><th>mediana<br>(µm)</th><th>mayor<br>(µm)</th><th>Fibras</th></tr>"
 
-#: src/polyx/gui/report/sections.py:1390
+#: src/polyx/gui/report/sections.py:1388
 msgid "<p>To get one, in <em>Parameters</em>: tick <strong>«Measure the Petri dish»</strong> —each photograph then gets its own scale from the dish's rim, which is the most reliable route— or type a <strong>µm/pixel</strong> value"
 msgstr "<p>Para obtenerlo, en <em>Parámetros</em>: activa <strong>«Medir la placa Petri»</strong> —cada foto obtiene su propia escala del anillo de la placa, que es lo más fiable— o escribe un valor de <strong>µm/píxel</strong>"
 
-#: src/polyx/gui/report/sections.py:1396
+#: src/polyx/gui/report/sections.py:1394
 msgid ". If it is already on, then in those particular photographs the dish's rim was not found: check that it is fully inside the frame."
 msgstr ". Si ya está activo, en esas fotos concretas no se encontró el anillo de la placa: revisa que se vea entero en el encuadre."
 
-#: src/polyx/gui/report/sections.py:1439
+#: src/polyx/gui/report/sections.py:1437
 msgid "An example: the largest particle, measured"
 msgstr "Un ejemplo: la partícula mayor, medida"
 
-#: src/polyx/gui/report/sections.py:1443
+#: src/polyx/gui/report/sections.py:1441
 msgid "An example: the smallest particle, measured"
 msgstr "Un ejemplo: la partícula menor, medida"
 
-#: src/polyx/gui/report/sections.py:1517
+#: src/polyx/gui/report/sections.py:1515
 #, python-format
 msgid "measured by %(method)s"
 msgstr "medido por %(method)s"
 
-#: src/polyx/gui/report/sections.py:1538
+#: src/polyx/gui/report/sections.py:1536
 msgid "the mask ran outside the box and was clipped to it"
 msgstr "la máscara se salía de la caja y se recortó a ella"
 
-#: src/polyx/gui/report/sections.py:1785
-#, python-format
-msgid "<p>Compares size across the individual photographs of one folder: for instance, whether size changes with depth or with the sampling moment within the same site.%(note)s</p>"
-msgstr "<p>Compara la talla entre las fotos individuales de una misma carpeta: por ejemplo, si el tamaño cambia con la profundidad o el momento de muestreo dentro de un mismo sitio.%(note)s</p>"
+#: src/polyx/gui/report/sections.py:1764
+msgid "<p>Describes the size distribution across the folders of the analysed batch, each folder as a separate group. Useful when each folder is a sampling site, a station or a condition.</p>"
+msgstr "<p>Describe la distribución de tallas entre las carpetas del lote analizado: cada carpeta como un grupo distinto. Útil cuando cada carpeta es un sitio de muestreo, una estación o una condición.</p>"
 
-#: src/polyx/gui/report/sections.py:688
+#: src/polyx/gui/report/sections.py:686
 #, python-format
 msgid "Figure. Precision, recall and F1 of each model at threshold %(threshold)s, under both criteria. The gap between panels is the confusion between polymers."
 msgstr "Figura. Precisión, Recall y F1 de cada modelo al umbral %(threshold)s, en los dos criterios. La distancia entre paneles es la confusión entre polímeros."
 
-#: src/polyx/gui/report/sections.py:721
+#: src/polyx/gui/report/sections.py:719
 msgid "Figure. Detections per image of one model against the other; the diagonal is exact agreement. Symmetric-log scale, because almost every dish has few particles and a handful have hundreds."
 msgstr "Figura. Detecciones por imagen de un modelo frente al otro; la diagonal es el acuerdo exacto. Escala simétrica-logarítmica, porque casi todas las placas tienen pocas partículas y unas pocas cientos."
 
-#: src/polyx/gui/report/sections.py:735
+#: src/polyx/gui/report/sections.py:733
 #, python-format
 msgid "Figure. F1 (with class) against the confidence threshold; the star marks each model's maximum. The curve starts at %(threshold)s, the threshold it was run with: below that the detections were never computed."
 msgstr "Figura. F1 (con clase) frente al umbral de confianza; la estrella marca el máximo de cada modelo. La curva arranca en %(threshold)s, el umbral con que se ejecutó: por debajo las detecciones no se calcularon."
 
-#: src/polyx/gui/report/sections.py:1002
+#: src/polyx/gui/report/sections.py:1000
 #, python-format
 msgid "Automated detection was carried out with the YOLO model «%(models)s» (Ultralytics %(ul)s) at an input resolution of %(imgsz)s px, confidence threshold %(conf)s and non-maximum suppression at IoU %(iou)s. "
 msgstr "La detección automatizada se realizó con el modelo YOLO «%(models)s» (Ultralytics %(ul)s) a una resolución de entrada de %(imgsz)s px, umbral de confianza %(conf)s y supresión de no-máximos con IoU %(iou)s. "
 
-#: src/polyx/gui/report/sections.py:1013
+#: src/polyx/gui/report/sections.py:1011
 #, python-format
 msgid "Error metrics were computed against independent manual annotation, matching predictions and labels at %(rule)s ≥ %(iou)s. "
 msgstr "Las métricas de error se calcularon contra anotación manual independiente, emparejando predicciones y etiquetas con %(rule)s ≥ %(iou)s. "
 
-#: src/polyx/gui/report/sections.py:1120
+#: src/polyx/gui/report/sections.py:1118
 #, python-format
 msgid "<strong>Uncertainty of the scale, and in which direction.</strong> The rim of the dish has a wall about <strong>%(pared)g&nbsp;mm</strong> thick (measured on the photographs of this study: the inner edge falls at 0.960 of the fitted radius and the outer edge at 1.000). The nominal diameter of a Petri dish is ambiguous at that level: it may refer to the <em>outer</em> diameter or to the <em>usable inner</em> one. Here the <strong>outer</strong> is taken, since that is the edge the circle is fitted to. If the nominal figure referred to the inner edge, the correct scale would be <strong>%(sesgo)g&nbsp;%% larger</strong> and every size in this report would be <strong>underestimated</strong> by that amount. The bias can only run in that direction, because the outer edge is the larger of the two possible ones."
 msgstr "<strong>Incertidumbre de la escala, y en qué dirección.</strong> El anillo de la placa tiene una pared de unos <strong>%(pared)g&nbsp;mm</strong> (medido sobre las fotos de este estudio: el borde interno cae en 0,960 del radio ajustado y el externo en 1,000). El diámetro nominal de una placa Petri es ambiguo a ese nivel: puede referirse al diámetro <em>externo</em> o al <em>útil interior</em>. Aquí se toma el <strong>externo</strong>, que es el borde al que ajusta el círculo. Si el nominal se refiriera al interior, la escala correcta sería un <strong>%(sesgo)g&nbsp;%% mayor</strong> y todas las tallas de este informe estarían <strong>subestimadas</strong> en esa cifra. El sesgo solo puede ir en ese sentido, porque el externo es el mayor de los dos bordes posibles."
 
-#: src/polyx/gui/report/sections.py:1387
+#: src/polyx/gui/report/sections.py:1385
 msgid ", which is why their length shows as «—». The particles <em>were</em> measured —the counts and the shape columns are correct— but a measurement in pixels cannot be turned into micrometres without knowing how many µm each pixel is.</p>"
 msgstr ", y por eso su largo aparece como «—». Las partículas <em>sí</em> se midieron —el conteo y la forma de la tabla son correctos—, pero una medida en píxeles no se puede pasar a micrómetros sin saber cuántos µm mide cada píxel.</p>"
 
-#: src/polyx/gui/report/sections.py:1513
+#: src/polyx/gui/report/sections.py:1511
 #, python-format
 msgid "width %(width)s µm"
 msgstr "ancho %(width)s µm"
 
-#: src/polyx/gui/report/sections.py:1516
+#: src/polyx/gui/report/sections.py:1514
 #, python-format
 msgid "aspect %(aspect)s"
 msgstr "aspecto %(aspect)s"
 
-#: src/polyx/gui/report/sections.py:1523
+#: src/polyx/gui/report/sections.py:1521
 #, python-format
 msgid "%(pct)s %% of the line outside the outline"
 msgstr "%(pct)s %% de la recta fuera del contorno"
 
-#: src/polyx/gui/report/sections.py:1764
+#: src/polyx/gui/report/sections.py:1790
 #, python-format
 msgid "(%(n)s photographs)"
 msgstr "(%(n)s fotos)"
 
-#: src/polyx/gui/report/sections.py:1784
-msgid "Size by photo, within each folder"
-msgstr "Talla por foto, dentro de cada carpeta"
+#: src/polyx/gui/report/sections.py:1805
+#, python-format
+msgid "<p>Describes size across the individual photographs of one folder: for instance, whether size changes with depth or with the sampling moment within the same site.%(note)s</p>"
+msgstr "<p>Describe la talla entre las fotos individuales de una misma carpeta: por ejemplo, si el tamaño cambia con la profundidad o el momento de muestreo dentro de un mismo sitio.%(note)s</p>"
 
-#: src/polyx/gui/report/sections.py:999
+#: src/polyx/gui/report/sections.py:997
 msgid "Summary of the settings used:"
 msgstr "Resumen de la configuración empleada:"
 
-#: src/polyx/gui/report/sections.py:1312
+#: src/polyx/gui/report/sections.py:1310
 msgid "Size by polymer type"
 msgstr "Talla por tipo de plástico"
 
-#: src/polyx/gui/report/sections.py:1572
+#: src/polyx/gui/report/sections.py:1570
 msgid "<p>Each particle with the number it carries in the annotated image, its crop and the measurement drawn <strong>on it</strong>: in yellow the Feret line, in magenta the geodesic path, whichever of the two decided its size. The green outline is the mask that was measured. On the left the particle without marks, so you can judge whether the outline follows it.</p>"
 msgstr "<p>Cada partícula con el número que lleva en la imagen anotada, su recorte y la medida dibujada <strong>sobre ella</strong>: en amarillo la recta de Feret, en magenta el camino geodésico, según cuál de las dos haya decidido su talla. El contorno verde es la máscara que se midió. A la izquierda va la partícula sin marcas, para poder juzgar si el contorno la sigue.</p>"
 
-#: src/polyx/gui/report/sections.py:1575
+#: src/polyx/gui/report/sections.py:1573
 msgid "<p>On a <strong>concave</strong> particle the yellow line crosses outside the outline, and that is correct: Feret is the separation of two caliper jaws, not a path through the particle. So that this is visible, the stretch that falls outside is <strong>dashed</strong>. The path that does stay inside is the geodesic, in magenta, used when the particle is thin and bent.</p>"
 msgstr "<p>En una partícula <strong>cóncava</strong> la recta amarilla cruza por fuera del contorno, y eso es correcto: Feret es la separación de dos mordazas de calibre, no un camino por dentro de la partícula. Para que se vea, el tramo que cae fuera va <strong>a trazos</strong>. El camino que sí va por dentro es el geodésico, en magenta, y se usa cuando la partícula es delgada y está doblada.</p>"
+
+#: src/polyx/gui/report/sections.py:1804
+msgid "Size by photo, within each folder"
+msgstr "Talla por foto, dentro de cada carpeta"
 
 #: src/polyx/gui/trainer/hw.py:331
 msgid "Neither torch nor nvidia-smi/rocm-smi finds a compatible GPU (CUDA/ROCm)."
@@ -6500,6 +6499,18 @@ msgstr "protocol.split está fijado en '%(split)s' y no puede buscarse: la cohor
 
 #~ msgid "image %(image)s has a label at a location the two readers do not agree on; place its box labels at %(expected)s using the conventional layout"
 #~ msgstr "la imagen %(image)s tiene una etiqueta en una ubicación en la que los dos lectores no coinciden; coloque sus etiquetas de caja en %(expected)s usando el diseño convencional"
+
+#~ msgid "Not enough data for a statistical test (more than one observation per group is required)."
+#~ msgstr "Sin datos suficientes para una prueba estadística (hace falta más de una observación por grupo)."
+
+#~ msgid "<strong>significant difference</strong>"
+#~ msgstr "<strong>diferencia significativa</strong>"
+
+#~ msgid "no significant difference"
+#~ msgstr "sin diferencia significativa"
+
+#~ msgid "Kruskal-Wallis across the %(n)s groups: %(phrase)s (H=%(h)s, df=%(df)s, p=%(p)s). It does not say WHICH group differs from which, only that not all of them share the same size distribution."
+#~ msgstr "Kruskal-Wallis entre los %(n)s grupos: %(phrase)s (H=%(h)s, gl=%(df)s, p=%(p)s). No dice CUÁL grupo difiere de cuál, solo que no todos comparten la misma distribución de talla."
 
 #~ msgid "<p>Validation settings and metrics each weight was trained with, read from the <code>.pt</code> file itself.</p>"
 #~ msgstr "<p>Configuración y métricas de validación con que se entrenó cada peso, leídas del propio archivo <code>.pt</code>.</p>"

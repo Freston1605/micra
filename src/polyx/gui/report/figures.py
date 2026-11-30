@@ -303,12 +303,11 @@ def _fig_sizes_by_section(lengths_per_class: dict[str, list[float]]) -> str:
 # ANY batch is which folder each photo came from, so the contrast is
 # generalized to that: by folder, and by photo within each folder.
 #
-# The test (Kruskal-Wallis) is implemented here by hand, without scipy: scipy is not
-# a declared project dependency -- it arrives indirectly with ultralytics, and
-# relying on it would break the installation the day ultralytics stops
-# shipping it (the same reason morfologia.py avoids scipy). The H statistic
-# and the p value were verified against scipy.stats.kruskal on a hundred
-# random cases, with and without ties, and they match to machine precision.
+# The plot is descriptive: the batch records neither the independent sampling
+# unit nor the repeat-capture structure, so a test over individual particles
+# would count repeated photographs as independent observations
+# (pseudoreplication). The caller owns the sentence that says so; this helper
+# only draws the boxes and annotates each group's size.
 
 
 def _fig_boxplot_groups(
@@ -316,7 +315,7 @@ def _fig_boxplot_groups(
 ) -> str:
     """Boxplot of size by group (folder, or photo inside a folder).
 
-    Truncated to the ``max_grupos`` with the most particles: a boxplot
+    Truncated to the ``max_groups`` with the most particles: a boxplot
     with more than a dozen boxes becomes illegible before it contributes
     anything, and the groups with few particles say the least anyway.
     """
@@ -349,11 +348,17 @@ def _fig_boxplot_groups(
     title_complete = title + (
         _(" (the %(n)s with the most particles)") % {"n": max_groups} if truncated else ""
     )
-    ax.set_title(title_complete, fontsize=10)
+    # Folder and photo names can contain Matplotlib math delimiters.
+    ax.set_title(title_complete, fontsize=10, parse_math=False)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", which="both", alpha=0.2)
     rota = len(items) > 5
-    plt.setp(ax.get_xticklabels(), rotation=30 if rota else 0, ha="right" if rota else "center")
+    plt.setp(
+        ax.get_xticklabels(),
+        rotation=30 if rota else 0,
+        ha="right" if rota else "center",
+        parse_math=False,
+    )
     fig.tight_layout()
     return _fig_to_b64(fig)
 
