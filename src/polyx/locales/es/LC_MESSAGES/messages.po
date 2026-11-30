@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:27-0300\n"
+"POT-Creation-Date: 2026-11-30 15:28-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1086,39 +1086,39 @@ msgstr "Falsos Negativos"
 msgid "Misclassified"
 msgstr "Mal Clasificados"
 
-#: src/polyx/gui/launcher.py:202 src/polyx/gui/launcher.py:277
+#: src/polyx/gui/launcher.py:210 src/polyx/gui/launcher.py:299
 msgid "Open  →"
 msgstr "Abrir  →"
 
-#: src/polyx/gui/launcher.py:271
+#: src/polyx/gui/launcher.py:293
 msgid "Opening…"
 msgstr "Abriendo…"
 
-#: src/polyx/gui/launcher.py:356 src/polyx/gui/preferencias.py:144 src/polyx/gui/preferencias.py:168
+#: src/polyx/gui/launcher.py:397 src/polyx/gui/preferencias.py:144 src/polyx/gui/preferencias.py:168
 msgid "Preferences"
 msgstr "Preferencias"
 
-#: src/polyx/gui/launcher.py:358
+#: src/polyx/gui/launcher.py:399
 msgid "Theme, language and motion"
 msgstr "Tema, idioma y movimiento"
 
-#: src/polyx/gui/launcher.py:385
+#: src/polyx/gui/launcher.py:426
 msgid "● ANALYSIS PLATFORM"
 msgstr "● PLATAFORMA DE ANÁLISIS"
 
-#: src/polyx/gui/launcher.py:394 src/polyx/gui/launcher.py:569
+#: src/polyx/gui/launcher.py:435 src/polyx/gui/launcher.py:625
 msgid "MICRA"
 msgstr "MICRA"
 
-#: src/polyx/gui/launcher.py:396
+#: src/polyx/gui/launcher.py:437
 msgid "analytics"
 msgstr "analytics"
 
-#: src/polyx/gui/launcher.py:403
+#: src/polyx/gui/launcher.py:444
 msgid "Detection and classification platform for microplastics"
 msgstr "Plataforma de detección y clasificación de microplásticos"
 
-#: src/polyx/gui/launcher.py:408
+#: src/polyx/gui/launcher.py:449
 msgid ""
 "Automated detection of PET, PP and LDPE by Nile Red fluorescence (254 nm) and machine learning. "
 "Training, labeling, detection and reporting in a single workflow."
@@ -1126,50 +1126,50 @@ msgstr ""
 "Detección automatizada de PET, PP y LDPE por fluorescencia Nile Red (254 nm) e inteligencia "
 "artificial. Entrenamiento, etiquetado, detección y reporte en un mismo flujo."
 
-#: src/polyx/gui/launcher.py:418
+#: src/polyx/gui/launcher.py:459
 msgid "Designed and developed by <b>Cristofher Ferrada</b> · PhD (c) in Chemistry, 2026"
 msgstr "Diseñado y desarrollado por <b>Cristofher Ferrada</b> · Dr (c) en Química, 2026"
 
-#: src/polyx/gui/launcher.py:442
+#: src/polyx/gui/launcher.py:483
 msgid "MODULES"
 msgstr "MÓDULOS"
 
 #: src/polyx/gui/detector/window.py:164 src/polyx/gui/labeler/window.py:332
 #: src/polyx/gui/labeler/window.py:359 src/polyx/gui/labeler/window.py:671
-#: src/polyx/gui/launcher.py:517 src/polyx/gui/trainer/window.py:172
+#: src/polyx/gui/launcher.py:558 src/polyx/gui/trainer/window.py:172
 #: src/polyx/gui/viewer/window.py:620
 msgid "● Ready"
 msgstr "● Listo"
 
-#: src/polyx/gui/launcher.py:525
+#: src/polyx/gui/launcher.py:566
 msgid "README"
 msgstr "LÉAME"
 
-#: src/polyx/gui/launcher.py:346
+#: src/polyx/gui/launcher.py:387
 msgid "Microplastics analytics suite"
 msgstr "Suite de análisis de microplásticos"
 
-#: src/polyx/gui/launcher.py:431
+#: src/polyx/gui/launcher.py:472
 msgid "Polymers"
 msgstr "Polímeros"
 
-#: src/polyx/gui/launcher.py:432
+#: src/polyx/gui/launcher.py:473
 msgid "Nile Red fluorescence"
 msgstr "fluorescencia Nile Red"
 
-#: src/polyx/gui/launcher.py:434
+#: src/polyx/gui/launcher.py:475
 msgid "measurement"
 msgstr "medición"
 
-#: src/polyx/gui/launcher.py:434
+#: src/polyx/gui/launcher.py:475
 msgid "per-pixel calibration"
 msgstr "calibración por píxel"
 
-#: src/polyx/gui/launcher.py:455
+#: src/polyx/gui/launcher.py:496
 msgid "Detector"
 msgstr "Detector"
 
-#: src/polyx/gui/launcher.py:456
+#: src/polyx/gui/launcher.py:497
 msgid ""
 "Analyzes images with a trained .pt model. Produces annotated output, a CSV of centroids and "
 "diameters, global metrics and an HTML detection report."
@@ -1177,11 +1177,11 @@ msgstr ""
 "Analiza imágenes con un modelo .pt entrenado. Genera salidas anotadas, CSV con centroides y "
 "diámetros, métricas globales e informe HTML de detección."
 
-#: src/polyx/gui/launcher.py:470
+#: src/polyx/gui/launcher.py:511
 msgid "Trainer"
 msgstr "Entrenador"
 
-#: src/polyx/gui/launcher.py:471
+#: src/polyx/gui/launcher.py:512
 msgid ""
 "Trains YOLO v8 / v11 models. Live curves, automatic quality recommendations and comparison "
 "against earlier runs."
@@ -1189,11 +1189,11 @@ msgstr ""
 "Entrena modelos YOLO v8 / v11. Curvas en vivo, recomendaciones automáticas de calidad y "
 "comparación con runs anteriores."
 
-#: src/polyx/gui/labeler/window.py:133 src/polyx/gui/launcher.py:485
+#: src/polyx/gui/labeler/window.py:133 src/polyx/gui/launcher.py:526
 msgid "Labeler"
 msgstr "Etiquetador"
 
-#: src/polyx/gui/launcher.py:486
+#: src/polyx/gui/launcher.py:527
 #, python-format
 msgid ""
 "Annotates images in YOLO format. Supports pre-annotation with an existing model plus keyboard "
@@ -1202,11 +1202,11 @@ msgstr ""
 "Anota imágenes en formato YOLO. Soporta pre-anotación con un modelo existente y atajos de "
 "teclado, ahorra ~80 % del tiempo manual."
 
-#: src/polyx/gui/launcher.py:500 src/polyx/gui/viewer/window.py:264
+#: src/polyx/gui/launcher.py:541 src/polyx/gui/viewer/window.py:264
 msgid "Viewer"
 msgstr "Visor"
 
-#: src/polyx/gui/launcher.py:501
+#: src/polyx/gui/launcher.py:542
 msgid ""
 "Inspects one image at a time with interactive μm/pixel calibration (line or circle) and precise "
 "per-particle measurement."
@@ -1214,20 +1214,20 @@ msgstr ""
 "Inspección de una imagen a la vez con calibración interactiva μm/píxel (línea o círculo) y "
 "medición precisa por partícula."
 
-#: src/polyx/gui/launcher.py:521
+#: src/polyx/gui/launcher.py:562
 #, python-format
 msgid "© Cristofher Ferrada · MICRA v%(version)s"
 msgstr "© Cristofher Ferrada · MICRA v%(version)s"
 
-#: src/polyx/gui/launcher.py:566
+#: src/polyx/gui/launcher.py:622
 msgid "README.md not found"
 msgstr "README.md no encontrado"
 
-#: src/polyx/gui/launcher.py:192
+#: src/polyx/gui/launcher.py:200
 msgid "MODULE"
 msgstr "MÓDULO"
 
-#: src/polyx/gui/launcher.py:559
+#: src/polyx/gui/launcher.py:609
 #, python-format
 msgid "Could not open the module %(module)s"
 msgstr "No se pudo abrir el módulo %(module)s"
