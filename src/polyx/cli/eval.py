@@ -15,6 +15,13 @@ from polyx.core.i18n import _
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Evaluates one model on a dataset split and writes the metrics to ``--output``.
+
+    The engine's log lines are printed as they arrive. Afterwards the file is
+    written and the four box and mask mAP figures are printed, ``Unavailable``
+    for a model without that head. Any exception from the evaluation is printed
+    on stderr and returns 1 instead of raising through the CLI.
+    """
     p = argparse.ArgumentParser(description=_("Evaluate a MICRA YOLO model (headless)"))
     p.add_argument("--weights", required=True)
     p.add_argument("--data", required=True, dest="data_yaml")

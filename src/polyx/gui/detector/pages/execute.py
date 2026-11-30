@@ -73,6 +73,18 @@ class _PreviewSlot(QFrame):
 
 
 class RunPage(DetectorPage):
+    """Step 5 page: starts and stops a detection run and follows it live.
+
+    Start refuses a second run, warns when no model or no image is selected,
+    labels the three preview slots with the active models' display names and
+    hands a new :class:`DetectorRunner` to a thread. The runner's signals drive
+    the progress bar and the previews, and each of the three endings (finished,
+    aborted, failed) re-enables Start and reports through the matching state
+    signal. Stop only sets the abort flag, so the run ends at the next image
+    boundary. The tiling warning is recomputed when the page is entered, not
+    while a run is going.
+    """
+
     STEP_N = 5
     STEP_TITLE = lazy("Run")
     STEP_DESCRIPTION = lazy(

@@ -15,6 +15,12 @@ from polyx.core.training import train as run_training
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Trains one model from parsed arguments and prints the best checkpoint.
+
+    Log lines and a per-epoch metrics summary are printed as the training
+    reports them. Any exception is printed on stderr and returns 1, so a missing
+    dataset or an unusable device does not raise a traceback through the CLI.
+    """
     p = argparse.ArgumentParser(description=_("Train a MICRA YOLO model (headless)"))
     p.add_argument("--weights", required=True)
     p.add_argument("--data", required=True, dest="data_yaml")

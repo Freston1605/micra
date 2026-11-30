@@ -86,6 +86,12 @@ class DetectorState(QObject):
 
     # ── helpers ──
     def active_models(self) -> list[ModelSlot]:
+        """The model slots that carry a weights path, in Models-tab order.
+
+        A slot without a path is an empty position the user never filled, so it
+        is left out; the surviving slots keep their relative order, which is the
+        dense index the results and the run record are keyed by.
+        """
         return [s for s in self.model_slots if s.path is not None]
 
     def record_run_models(self, slots: list[ModelSlot]) -> None:
@@ -156,20 +162,50 @@ class DetectorState(QObject):
         return False
 
     def is_running(self) -> bool:
+        """Checks whether a detection run is in progress.
+
+        The pages read this to refuse a second run, to swap the Start button for
+        the stop one and to decide whether a window close may go ahead. The
+        flag is owned by the Execute page, which sets it around the runner.
+        """
         return self._running
 
     def set_running(self, v: bool):
+        """Records whether a detection run is in progress.
+
+        The Execute page sets it to ``True`` before starting the runner and back
+        to ``False`` on each of the signals that end a run. It only stores the
+        flag; it does not touch the results or the abort flag.
+        """
         self._running = v
 
     def request_abort(self):
+        """Asks the next run check to stop, without ending the run by itself.
+
+        The Execute page calls this from the stop button. The flag stays set
+        until ``consume_abort`` reads it, so a click that lands between two
+        image checks is not lost.
+        """
         self._abort = True
 
     def consume_abort(self) -> bool:
+        """Returns whether an abort was requested and clears the flag.
+
+        The runner passes this method to the engine as ``should_abort``, which
+        calls it between images; reading and clearing in one step means the
+        request is honoured exactly once and a later run does not inherit it.
+        """
         a = self._abort
         self._abort = False
         return a
 
     def reset_results(self):
+        """Forgets the results, the run record and the review verdicts of the last run.
+
+        The runner calls it before starting a new run so the pages cannot show
+        leftovers from a previous one. The abort flag and the running flag are
+        left alone: both belong to the run lifecycle rather than to its output.
+        """
         self.results = {}
         self.run_result = None
         self.model_snapshot = []

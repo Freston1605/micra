@@ -31,6 +31,19 @@ from ._base import DetectorPage
 
 
 class ReportPage(DetectorPage):
+    """Step 9 page: builds the self-contained HTML report, its PDF and the labelled photos.
+
+    The sections are chosen with checkboxes and the scope with radio buttons:
+    the whole job, the photos ticked in the gallery, or both, which writes one
+    complete file and one ``_seleccion`` file. Generate writes the HTML into the
+    run folder, asking for a destination only when that folder is gone, and
+    opens each file it wrote; Export to PDF renders the same document through
+    QtWebEngine. The third card copies every analysed photo at its original
+    resolution with the boxes drawn on, one subfolder per kind so hundreds of
+    files stay apart. The page collects the choices and reports the outcome;
+    the rendering belongs to ``polyx.gui.report_html``.
+    """
+
     STEP_N = 9
     STEP_TITLE = lazy("Detection report")
     STEP_DESCRIPTION = lazy(
