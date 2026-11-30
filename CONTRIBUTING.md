@@ -309,6 +309,29 @@ of the source and fails when they disagree, which is how a forgotten wrapper
 is caught in the pull request that introduced it. Never edit the `.pot` by
 hand — regenerate it with `extract`.
 
+### Merging two branches that both touch the catalogs
+
+Every branch regenerates `messages.pot` and the Spanish catalog, so a merge
+between two of them conflicts on those files in text position. A driver merges
+them by message identity instead, and regenerates the template from source.
+Enable it once per clone:
+
+```bash
+python tools/i18n/cli.py install-merge-driver
+```
+
+That writes `merge.catalog-union.driver` and `merge.catalog-union.name` into
+this clone's local git config; `.gitattributes` binds the two catalog paths to
+it. Running it twice is harmless, and a fresh clone has to run it again —
+the setting is local, not committed.
+
+During a merge the driver keeps an entry that only one side added, takes a
+translation when the other side left it empty, and regenerates `messages.pot`
+from the already-merged sources. When both sides translated the same message
+differently it stops with exit status 1 and leaves the union in the file, so
+the difference is still yours to settle — the driver does not pick a winner
+between two competing translations.
+
 To see which strings were never extracted, generate the pseudo-locale and run
 the application with it:
 

@@ -29,3 +29,11 @@
 *.pdf      binary
 *.zip      binary
 *.rar      binary
+
+# ── Gettext catalogs ──
+# Merging two branches that both regenerate the catalogs conflicts on every
+# entry. The driver merges translations by message identity and regenerates the
+# template from source. Each clone opts in once with
+#     python tools/i18n/cli.py install-merge-driver
+src/polyx/locales/messages.pot                merge=catalog-union
+src/polyx/locales/es/LC_MESSAGES/messages.po  merge=catalog-union

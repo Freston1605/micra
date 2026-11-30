@@ -16,6 +16,7 @@ standard-library only, so pre-commit can run it in its isolated environment.
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,10 +39,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     subparsers.add_parser("audit", help="fail on any catalog drift")
     subparsers.add_parser("pseudo", help="generate the development pseudo-locale")
+    subparsers.add_parser(
+        "install-merge-driver",
+        help="register the git merge driver for the catalogs in this clone",
+    )
     args = parser.parse_args(argv)
 
     if args.command == "audit":
         return _audit(ROOT)
+    if args.command == "install-merge-driver":
+        return install_merge_driver(ROOT)
     if args.command == "extract":
         from tools.i18n import catalog
 
@@ -75,6 +82,37 @@ def _audit(root: Path) -> int:
         print(f"{len(findings)} translation finding(s)", file=sys.stderr)
         return 1
     print("translation audit clean")
+    return 0
+
+
+def install_merge_driver(root: Path) -> int:
+    """Register the catalog merge driver in this clone's local git config.
+
+    Idempotent: running it again rewrites the same two values. The driver
+    command names this interpreter and an absolute script path, because git
+    runs it from whichever directory the merge happens in.
+    """
+    script = root / "tools" / "i18n" / "merge_catalog.py"
+    if not script.is_file():
+        print(f"missing merge driver: {script}", file=sys.stderr)
+        return 1
+    command = f'"{sys.executable}" "{script}" %O %A %B'
+    for key, value in (
+        ("merge.catalog-union.driver", command),
+        ("merge.catalog-union.name", "Gettext catalog merge driver"),
+    ):
+        result = subprocess.run(
+            ["git", "config", "--local", key, value],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            print(result.stderr.strip() or f"git config {key} failed", file=sys.stderr)
+            return 1
+    print("merge.catalog-union.driver =", command)
+    print("merge.catalog-union.name   = Gettext catalog merge driver")
     return 0
 
 
