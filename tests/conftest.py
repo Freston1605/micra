@@ -100,6 +100,7 @@ def split_dataset(
     suffix: str = ".png",
     classes: bool = False,
     data_yaml: bool = False,
+    distinct_folds: bool = False,
 ) -> Path:
     """Build a conventional dataset (``images/<split>`` beside ``labels/<split>``).
 
@@ -111,13 +112,15 @@ def split_dataset(
     Returns the dataset root.
     """
     root.mkdir(parents=True, exist_ok=True)
-    for split, images in splits.items():
+    for index, (split, images) in enumerate(splits.items()):
         images_dir = root / "images" / split
         labels_dir = root / "labels" / split
         images_dir.mkdir(parents=True, exist_ok=True)
         labels_dir.mkdir(parents=True, exist_ok=True)
         for stem, label_text in images.items():
-            write_image(images_dir / f"{stem}{suffix}", suffix=suffix)
+            write_image(
+                images_dir / f"{stem}{suffix}", suffix=suffix, value=index if distinct_folds else 0
+            )
             if label_text is not None:
                 (labels_dir / f"{stem}.txt").write_text(label_text, encoding="utf-8")
 
@@ -156,7 +159,7 @@ def box_dataset(
     }
     if test is not None:
         splits["test"] = test
-    split_dataset(root, splits, data_yaml=True)
+    split_dataset(root, splits, data_yaml=True, distinct_folds=True)
     return root / "data.yaml"
 
 
@@ -182,11 +185,11 @@ def build_tiny_dataset(root: Path) -> Path:
         names=("PET", "PP", "LDPE"),
         data_yaml=True,
     )
-    for split in ("train", "val"):
+    for value, split in enumerate(("train", "val")):
         for image in (root / "images" / split).glob("*.png"):
             # Use the COCO mask fixture's 64x48 pixels byte-for-byte, so a
             # campaign can verify image content, not just names.
-            write_image(image, width=64, height=48)
+            write_image(image, width=64, height=48, value=value)
     return root / "data.yaml"
 
 
