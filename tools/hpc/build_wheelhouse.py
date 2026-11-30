@@ -9,7 +9,7 @@ those two packages.
 The CUDA runtime below them is replaced with them. The lockfile pins the
 default-index tree (torch 2.13 asks for CUDA 13), while the cu126 wheels
 declare CUDA 12.6 exactly; carrying both pins is a resolution conflict. The
-builder therefore drops every ``cuda-*``/``nvidia-*`` pin from the default
+builder therefore drops the explicitly listed runtime pins from the default
 list and resolves that tree from the cu126 wheel's own metadata, with the rest
 of the lockfile passed as a constraint file so numpy and friends cannot drift.
 
@@ -40,6 +40,7 @@ import argparse
 import re
 import subprocess
 import sys
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -135,11 +136,56 @@ def split_requirements(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if not line or line.startswith(("#", "-")):
             continue
         match = _NAME.match(line)
-        name = match.group(0).lower() if match else ""
+        name = _normalize_name(match.group(0)) if match else ""
         if name in REPLACED_PACKAGES or name in CUDA_RUNTIME_PACKAGES:
             continue
         default.append(line)
     return tuple(default), CUDA_PACKAGES
+
+
+def _normalize_name(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _check_lock_replacements(lockfile: Path) -> None:
+    """Check resolved dependency edges without selecting markers or extras."""
+    with lockfile.open("rb") as stream:
+        packages = tomllib.load(stream)["package"]
+
+    framework_versions = dict(pin.split("==", 1) for pin in CUDA_PACKAGES)
+    locked_versions: dict[str, set[str]] = {}
+    for record in packages:
+        name = _normalize_name(record["name"])
+        if name in REPLACED_PACKAGES:
+            locked_versions.setdefault(name, set()).add(record["version"])
+
+    conflicts: set[tuple[str, str]] = set()
+    for record in packages:
+        consumer = _normalize_name(record["name"])
+        if consumer in REPLACED_PACKAGES or consumer in CUDA_RUNTIME_PACKAGES:
+            continue
+        edges = list(record.get("dependencies", ()))
+        for extra_edges in record.get("optional-dependencies", {}).values():
+            edges.extend(extra_edges)
+        for edge in edges:
+            name = _normalize_name(edge["name"])
+            if name in CUDA_RUNTIME_PACKAGES:
+                conflicts.add((name, consumer))
+            elif name in framework_versions:
+                replacement = framework_versions[name]
+                version = edge.get("version")
+                versions = {version} if version is not None else locked_versions.get(name, set())
+                # A public version pin admits the CUDA local build of that
+                # version. An explicit local version must match exactly.
+                compatible = {replacement, replacement.partition("+")[0]}
+                if not versions or versions - compatible or edge.get("extra"):
+                    conflicts.add((name, consumer))
+
+    if conflicts:
+        details = "\n".join(
+            f"  {name} is required by {consumer}" for name, consumer in sorted(conflicts)
+        )
+        raise ValueError(f"CUDA replacement conflicts with locked dependencies:\n{details}")
 
 
 def make_plan(
@@ -360,11 +406,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        _check_lock_replacements(ROOT / "uv.lock")
         requirements_text = _export_lockfile()
-    except (OSError, RuntimeError) as exc:
-        print(f"cannot read uv.lock: {exc}", file=sys.stderr)
+        plan = make_plan(requirements_text, args.wheelhouse)
+    except (OSError, RuntimeError, ValueError, KeyError) as exc:
+        print(f"cannot plan wheelhouse from uv.lock: {exc}", file=sys.stderr)
         return 1
-    plan = make_plan(requirements_text, args.wheelhouse)
 
     if args.dry_run:
         for step in plan.steps:

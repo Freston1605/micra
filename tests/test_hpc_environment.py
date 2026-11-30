@@ -441,6 +441,82 @@ def test_a_new_cuda_package_keeps_its_lockfile_pin() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("external_edges", "package"),
+    [
+        ('dependencies = [{ name = "CUDA_Toolkit" }]', "cuda-toolkit"),
+        (
+            (
+                "[package.optional-dependencies]\n"
+                'gpu = [{ name = "NVIDIA.CUBLAS", marker = "sys_platform == \'linux\'" }]'
+            ),
+            "nvidia-cublas",
+        ),
+        ('dependencies = [{ name = "torch", version = "2.12.0" }]', "torch"),
+        ('dependencies = [{ name = "torch" }]', None),
+    ],
+)
+def test_wheelhouse_checks_external_consumers_before_building(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    external_edges: str,
+    package: str | None,
+) -> None:
+    from tools.hpc import build_wheelhouse
+
+    (tmp_path / "uv.lock").write_text(
+        """
+version = 1
+
+[[package]]
+name = "torch"
+version = "2.13.0"
+dependencies = [{ name = "cuda-toolkit", extra = ["cublas"] }]
+
+[[package]]
+name = "cuda-toolkit"
+version = "13.0.3.0"
+[package.optional-dependencies]
+cublas = [{ name = "nvidia-cublas" }]
+
+[[package]]
+name = "nvidia-cublas"
+version = "13.1.1.3"
+
+[[package]]
+name = "retained-helper"
+version = "1.0"
+"""
+        + external_edges,
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(build_wheelhouse, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        build_wheelhouse,
+        "_export_lockfile",
+        lambda: (
+            "torch==2.13.0\ncuda-toolkit==13.0.3.0\nnvidia-cublas==13.1.1.3\nretained-helper==1.0\n"
+        ),
+    )
+    wheelhouse = tmp_path / "wheelhouse"
+
+    def unexpected_step(*_args: object) -> int:
+        pytest.fail("the conflicting plan reached execution")
+
+    monkeypatch.setattr(build_wheelhouse, "_apply_step", unexpected_step)
+    args = ["--wheelhouse", str(wheelhouse)]
+    if package is None:
+        assert build_wheelhouse.main([*args, "--dry-run"]) == 0
+        assert "default pins: 1" in capsys.readouterr().out
+    else:
+        assert build_wheelhouse.main(args) == 1
+        error = capsys.readouterr().err
+        assert package in error
+        assert "retained-helper" in error
+    assert not wheelhouse.exists()
+
+
 def test_framework_pins_must_be_exact_builds_of_the_index() -> None:
     """A pin and an index that disagree fail the plan, not a 4 GB download."""
     from tools.hpc import build_wheelhouse
