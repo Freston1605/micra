@@ -1,31 +1,29 @@
 #!/usr/bin/env python3
-"""Git merge driver for the gettext catalogs.
+"""Git merge drivers for the gettext catalogs.
 
 Every branch regenerates ``messages.pot`` and the Spanish catalog, so any two
 branches that touch translations conflict on those files. Resolving by picking
 a side throws translations away; resolving by hand costs a long manual step on
 every merge.
 
-git invokes this program as::
+git invokes a driver as ``<command> %O %A %B`` — common ancestor, ours, theirs
+— and keeps the merged result in ``%A``. Note that git passes *temporary* paths
+there, not the names in the working tree, so the driver is told which kind of
+catalog it has on the command line instead of guessing from the file name:
 
-    merge_catalog.py %O %A %B
+``--template %O %A %B``
+    The template is generated from the source tree, so the only correct
+    resolution is to regenerate it. The driver runs ``extract`` in the checkout
+    and copies the result over ``%A``.
 
-where the arguments are the common ancestor, our version and their version.
-The merged result is written to ``%A``.
-
-The two catalogs need different treatment:
-
-* ``messages.pot`` is generated from the source tree, so the only correct
-  resolution is to regenerate it. The driver runs ``extract`` in the checkout
-  that contains ``%A``; if that fails it leaves our side in place and says so,
-  because the gate's translation audit would catch a stale template anyway.
-* A translation catalog is merged by message identity — ``msgid`` plus
-  ``msgctxt`` when present — rather than by position, so an entry that only one
-  side touched survives on both.
+``%O %A %B``
+    A translation catalog is unioned by message identity — ``msgid`` plus
+    ``msgctxt`` when present — rather than by position, so an entry that only
+    one side touched survives on both.
 
 Exit status:
     0  merged (a printed warning means the template could not be regenerated)
-    1  two sides translated the same message differently; ``%A`` holds the
+    1  two sides translated the same message differently: ``%A`` holds the
        union and git marks the file conflicted for a human to settle
     2  usage or parse error; ``%A`` is left byte-identical
 """
@@ -39,8 +37,9 @@ from pathlib import Path
 from babel.messages.catalog import Catalog, Message
 from babel.messages.pofile import read_po, write_po
 
-TEMPLATE_NAME = "messages.pot"
-USAGE = "usage: merge_catalog.py BASE OURS THEIRS"
+TEMPLATE_FLAG = "--template"
+TEMPLATE_PATH = Path("src/polyx/locales/messages.pot")
+USAGE = "usage: merge_catalog.py [--template] BASE OURS THEIRS"
 
 
 def _identity(message: Message) -> tuple[str | None, object]:
@@ -53,22 +52,22 @@ def _index(catalog: Catalog) -> dict[tuple[str | None, object], Message]:
     return {_identity(message): message for message in catalog if message.id}
 
 
-def _project_root(path: Path) -> Path | None:
-    """The checkout that owns ``path``, found by its marker files."""
-    for parent in path.resolve().parents:
-        if (parent / "pyproject.toml").is_file() and (
-            parent / "tools" / "i18n" / "cli.py"
+def _checkout_root() -> Path | None:
+    """The checkout whose catalogs are being merged, found from the cwd."""
+    for candidate in (Path.cwd(), *Path.cwd().parents):
+        if (candidate / "pyproject.toml").is_file() and (
+            candidate / "tools" / "i18n" / "cli.py"
         ).is_file():
-            return parent
+            return candidate
     return None
 
 
-def _regenerate_template(template: Path) -> bool:
-    """Rewrite ``template`` from the merged source tree; report success."""
-    root = _project_root(template)
+def _regenerate_template(ours: Path) -> int:
+    """Rebuild the template from the merged sources and copy it over ``%A``."""
+    root = _checkout_root()
     if root is None:
-        print(f"merge_catalog: cannot find the checkout for {template}", file=sys.stderr)
-        return False
+        print("merge_catalog: cannot find the checkout to regenerate from", file=sys.stderr)
+        return 0  # keep our side; the translation audit will report it
     result = subprocess.run(
         [sys.executable, str(root / "tools" / "i18n" / "cli.py"), "extract"],
         cwd=root,
@@ -79,12 +78,10 @@ def _regenerate_template(template: Path) -> bool:
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip().splitlines()
         message = detail[-1] if detail else f"exit status {result.returncode}"
-        print(
-            f"merge_catalog: could not regenerate {template.name}: {message}",
-            file=sys.stderr,
-        )
-        return False
-    return True
+        print(f"merge_catalog: could not regenerate the template: {message}", file=sys.stderr)
+        return 0
+    ours.write_bytes((root / TEMPLATE_PATH).read_bytes())
+    return 0
 
 
 def _merge_translations(ours: Path, theirs: Path) -> int:
@@ -142,19 +139,12 @@ def _merge_translations(ours: Path, theirs: Path) -> int:
     return 0
 
 
-def merge(ours: Path, theirs: Path) -> int:
-    """Resolve one conflicted catalog into ``ours``."""
-    if ours.name == TEMPLATE_NAME:
-        if not _regenerate_template(ours):
-            # Keep our side; the translation audit will report the stale template.
-            return 0
-        return 0
-    return _merge_translations(ours, theirs)
-
-
 def main(argv: list[str] | None = None) -> int:
     """Entry point for git and for the tests."""
-    args = sys.argv[1:] if argv is None else argv
+    args = list(sys.argv[1:] if argv is None else argv)
+    template = bool(args) and args[0] == TEMPLATE_FLAG
+    if template:
+        args = args[1:]
     if len(args) != 3:
         print(USAGE, file=sys.stderr)
         return 2
@@ -162,7 +152,9 @@ def main(argv: list[str] | None = None) -> int:
     if not ours.is_file() or not theirs.is_file():
         print(USAGE, file=sys.stderr)
         return 2
-    return merge(ours, theirs)
+    if template:
+        return _regenerate_template(ours)
+    return _merge_translations(ours, theirs)
 
 
 if __name__ == "__main__":

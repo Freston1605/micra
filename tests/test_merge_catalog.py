@@ -46,14 +46,15 @@ def _titles(path: Path) -> dict[str, list[str]]:
     return {message.id: list(message.flags) for message in catalog if message.id}
 
 
-def _run(base: Path, ours: Path, theirs: Path) -> subprocess.CompletedProcess:
-    """Invoke the driver exactly as git does."""
-    return subprocess.run(
-        [sys.executable, str(DRIVER), str(base), str(ours), str(theirs)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+def _run(
+    base: Path, ours: Path, theirs: Path, *, template: bool = False
+) -> subprocess.CompletedProcess:
+    """Invoke the driver exactly as git does, with git's temporary paths."""
+    arguments = [sys.executable, str(DRIVER)]
+    if template:
+        arguments.append("--template")
+    arguments += [str(base), str(ours), str(theirs)]
+    return subprocess.run(arguments, capture_output=True, text=True, check=False)
 
 
 @pytest.fixture
@@ -110,26 +111,36 @@ def test_different_translations_stop_for_a_human(tmp_path: Path) -> None:
     assert _strings(ours)["Clash"] == "Uno"
 
 
-def test_the_template_keeps_our_side_when_it_cannot_be_regenerated(tmp_path: Path) -> None:
-    """A `.pot` is regenerated from source; with no checkout, ours is kept."""
-    base = tmp_path / "base.pot"
-    ours = tmp_path / "messages.pot"
-    theirs = tmp_path / "theirs.pot"
-    base.write_text('msgid ""\nmsgstr ""\n\nmsgid "Common"\nmsgstr ""\n', encoding="utf-8")
-    ours.write_text(
-        'msgid ""\nmsgstr ""\n\nmsgid "Common"\nmsgstr ""\n\nmsgid "Ours"\nmsgstr ""\n',
+def test_the_template_is_regenerated_from_the_merged_sources(tmp_path: Path) -> None:
+    """`--template` rebuilds from source instead of unioning entries."""
+    root = tmp_path / "checkout"
+    (root / "tools" / "i18n").mkdir(parents=True)
+    (root / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
+    (root / "tools" / "i18n" / "cli.py").write_text(
+        "import sys\n"
+        "from pathlib import Path\n"
+        "target = Path('src/polyx/locales/messages.pot')\n"
+        "target.parent.mkdir(parents=True, exist_ok=True)\n"
+        "target.write_text('msgid \"\"\\nmsgstr \"\"\\n\\nmsgid \"From source\"\\nmsgstr \"\"\\n')\n",
         encoding="utf-8",
     )
-    theirs.write_text(
-        'msgid ""\nmsgstr ""\n\nmsgid "Theirs"\nmsgstr ""\n\nmsgid "Common"\nmsgstr ""\n',
-        encoding="utf-8",
+    ours = root / "merged.pot"
+    theirs = root / "theirs.pot"
+    ours.write_text('msgid ""\nmsgstr ""\n\nmsgid "Ours"\nmsgstr ""\n', encoding="utf-8")
+    theirs.write_text('msgid ""\nmsgstr ""\n\nmsgid "Theirs"\nmsgstr ""\n', encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, str(DRIVER), "--template", str(ours), str(ours), str(theirs)],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
     )
-    before = ours.read_bytes()
-    result = _run(base, ours, theirs)
-    assert result.returncode == 0
-    # No pyproject.toml above the fixture, so regeneration is impossible and
-    # the driver keeps our template rather than inventing content.
-    assert ours.read_bytes() == before
+
+    assert result.returncode == 0, result.stderr
+    merged = ours.read_text(encoding="utf-8")
+    assert "From source" in merged
+    assert "Ours" not in merged and "Theirs" not in merged
 
 
 def test_a_malformed_catalog_exits_two_and_leaves_ours_alone(tmp_path: Path) -> None:

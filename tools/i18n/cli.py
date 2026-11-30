@@ -86,21 +86,24 @@ def _audit(root: Path) -> int:
 
 
 def install_merge_driver(root: Path) -> int:
-    """Register the catalog merge driver in this clone's local git config.
+    """Register the two catalog merge drivers in this clone's local config.
 
-    Idempotent: running it again rewrites the same two values. The driver
-    command names this interpreter and an absolute script path, because git
-    runs it from whichever directory the merge happens in.
+    Idempotent: running it again rewrites the same values. Each driver command
+    names this interpreter and an absolute script path, because git runs it from
+    the repository root with temporary file names.
     """
     script = root / "tools" / "i18n" / "merge_catalog.py"
     if not script.is_file():
         print(f"missing merge driver: {script}", file=sys.stderr)
         return 1
-    command = f'"{sys.executable}" "{script}" %O %A %B'
-    for key, value in (
-        ("merge.catalog-union.driver", command),
+    base = f'"{sys.executable}" "{script}"'
+    settings = (
+        ("merge.catalog-template.name", "Gettext template regeneration driver"),
+        ("merge.catalog-template.driver", f"{base} --template %O %A %B"),
         ("merge.catalog-union.name", "Gettext catalog merge driver"),
-    ):
+        ("merge.catalog-union.driver", f"{base} %O %A %B"),
+    )
+    for key, value in settings:
         result = subprocess.run(
             ["git", "config", "--local", key, value],
             cwd=root,
@@ -111,8 +114,7 @@ def install_merge_driver(root: Path) -> int:
         if result.returncode != 0:
             print(result.stderr.strip() or f"git config {key} failed", file=sys.stderr)
             return 1
-    print("merge.catalog-union.driver =", command)
-    print("merge.catalog-union.name   = Gettext catalog merge driver")
+        print(f"{key} = {value}")
     return 0
 
 
