@@ -286,10 +286,22 @@ def set_run_id(run_id: str) -> None:
 
 
 def run_id_current() -> str | None:
+    """Returns the run identifier set on this thread, or ``None`` outside a run.
+
+    The value is thread-local: a worker thread starts without one even while the
+    thread that spawned it is inside a run, which is why a pool that wants its
+    events correlated has to call :func:`set_run_id` itself.
+    """
     return getattr(_run_local, "run_id", None)
 
 
 def clear_run_id() -> None:
+    """Drops this thread's run identifier so later events carry none.
+
+    It affects the calling thread only; the other threads keep whatever they
+    were given. After it, serialised records omit the ``run_id`` value they
+    used to inherit from the thread.
+    """
     _run_local.run_id = None
 
 
