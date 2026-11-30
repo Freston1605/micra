@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import yaml
@@ -28,6 +28,7 @@ from polyx.core.paths import find_images
 #: The split keys a YOLO declaration may carry. A split that is not declared is
 #: absent, not empty: ``DatasetDeclaration.split`` returns ``None`` for it.
 SPLIT_NAMES = ("train", "val", "test")
+_UNDECLARED = object()
 
 
 class SplitKind(StrEnum):
@@ -133,6 +134,7 @@ class DatasetDeclaration:
     declared_nc: int | None
     is_real_domain: bool
     _splits: dict[str, SplitDeclaration] = field(repr=False, compare=False)
+    _plate_groups: object = field(default=_UNDECLARED, repr=False)
 
     @classmethod
     def load(cls, path: str | Path) -> DatasetDeclaration:
@@ -227,6 +229,28 @@ class DatasetDeclaration:
             declared_nc=_declared_nc(data.get("nc")),
             is_real_domain=declares_real_domain(data),
             _splits=splits,
+            _plate_groups=data.get("plate_groups", _UNDECLARED),
+        )
+
+    @property
+    def plate_groups(self) -> Path | None:
+        """Resolve an optional plate CSV against the root when a consumer uses it."""
+        value = self._plate_groups
+        if value is _UNDECLARED:
+            return None
+        if isinstance(value, str) and value.strip() and "\\" not in value and "\0" not in value:
+            relative = Path(value)
+            if not PureWindowsPath(value).anchor and ".." not in relative.parts:
+                candidate = self.root / relative
+                try:
+                    if candidate.resolve().is_relative_to(self.root.resolve()):
+                        return candidate
+                except (OSError, RuntimeError):
+                    pass
+        raise CodedFailure(
+            "dataset.invalid_plate_groups",
+            N_("%(path)s must declare plate_groups as a relative path inside the dataset root"),
+            path=str(self.path),
         )
 
     def split(self, name: str) -> SplitDeclaration | None:
@@ -264,6 +288,8 @@ def write_declaration(declaration: DatasetDeclaration, path: str | Path | None =
     payload["nc"] = declaration.class_count
     if declaration.is_real_domain:
         payload["domain"] = "real"
+    if (plate_groups := declaration.plate_groups) is not None:
+        payload["plate_groups"] = plate_groups.relative_to(declaration.root).as_posix()
     destination = Path(path) if path is not None else declaration.path
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(

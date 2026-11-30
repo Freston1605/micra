@@ -81,6 +81,11 @@ for ticket #199, not a claim made here.
 
 ## Offline wheelhouse
 
+The CUDA download regression test runs the builder's generated `pip download`
+command against two local package indexes. Metadata-only fixture wheels
+exercise the exact framework builds, the declared CUDA runtime and a shared
+lockfile pin with a newer candidate available.
+
 `tools/hpc/build_wheelhouse.py` exports the pinned requirements from `uv.lock`,
 downloads every wheel once on a networked machine, builds the project's own
 wheel here, and writes a `SHA256SUMS` manifest plus a ready-to-use
@@ -102,6 +107,16 @@ conflict. The builder therefore drops the CUDA tree *by name* — a new
 exported lockfile as constraints, and lets their own metadata select the
 runtime. Those wheels land in the same directory and are covered by the same
 `SHA256SUMS`; the offline install resolves them from there.
+
+Before exporting, the builder checks the resolved default and optional
+dependency edges in every lock record. If a package outside the replacement
+set depends on a removed CUDA runtime pin, the builder names the runtime and
+its consumer and stops before writing to the wheelhouse. A framework edge may
+use the cu126 build of the same public version, or name that exact local build,
+provided the edge requests no extras. The check includes marker branches and
+optional groups conservatively, even when inactive for the build. It checks
+the existing lock graph by package name and framework version. The download
+resolver handles wheel metadata and compatibility.
 
 Before the manifest is written, `verify_cuda_runtime` reads the downloaded
 file names and fails the build if the framework is not the `+cu126` build or

@@ -14,10 +14,12 @@ hashes are produced with the project's existing SHA-256 helper.
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 from polyx.core.data import (
@@ -26,11 +28,16 @@ from polyx.core.data import (
     SplitKind,
     declares_real_domain,
 )
-from polyx.core.i18n import N_
+from polyx.core.i18n import N_, _
 from polyx.core.labels import BBox, find_label_file, read_training_boxes
 from polyx.core.paths import IMAGE_EXTS
 from polyx.core.provenance import sha256_file
-from polyx.core.quality.dataset_audit import DatasetAudit, audit_resolved_boxes, coco_image_split
+from polyx.core.quality.dataset_audit import (
+    LEVEL_WARN,
+    DatasetAudit,
+    audit_resolved_boxes,
+    coco_image_split,
+)
 from polyx.pipeline.errors import PipelineError
 
 
@@ -67,6 +74,7 @@ class ResolvedBoxDataset:
     splits: dict[str, tuple[BoxImage, ...]]
     split_paths: dict[str, Path | None]
     hashes: dict[str, str]
+    plate_groups_checked: bool = False
 
     def eligible_images(self, split: str) -> tuple[BoxImage, ...]:
         """The images with a label file that the evaluator's ground truth enumerates."""
@@ -88,7 +96,14 @@ class ResolvedBoxDataset:
             )
             for split, images in self.splits.items()
         }
-        return audit_resolved_boxes(list(self.class_names.values()), self.split_paths, records)
+        audit = audit_resolved_boxes(list(self.class_names.values()), self.split_paths, records)
+        if not self.plate_groups_checked:
+            audit.add(
+                LEVEL_WARN,
+                _("Plate disjointness is unknown because no plate_groups map was declared"),
+                code="plate_disjointness_unknown",
+            )
+        return audit
 
     def ground_truth(self, split: str) -> dict[str, Any]:
         """The evaluator's COCO instance view over eligible images, numbered from zero.
@@ -198,6 +213,74 @@ def _resolve_box_image(image: Path, names: dict[int, str]) -> BoxImage:
     return BoxImage(image, (width, height), label, boxes, hashlib.sha256(contents).hexdigest())
 
 
+def _validate_plate_groups(path: Path, root: Path, splits: dict[str, tuple[BoxImage, ...]]) -> str:
+    """Validate explicit membership and hash the same CSV bytes we parse."""
+    root = root.resolve()
+    groups: dict[Path, str] = {}
+    fold_by_group: dict[str, str] = {}
+    images = {
+        image.path.parent.resolve() / image.path.name: (split, image.sha256)
+        for split, members in splits.items()
+        for image in members
+    }
+    try:
+        contents = path.read_bytes()
+        rows = csv.DictReader(io.StringIO(contents.decode("utf-8-sig"), newline=""), strict=True)
+        headers = rows.fieldnames or []
+        if len(headers) != len(set(headers)) or not {"image_path", "plate_group"} <= set(headers):
+            raise ValueError("missing or duplicate columns")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("wrong number of columns")
+            entry = row["image_path"]
+            group = row["plate_group"].strip()
+            relative = Path(entry)
+            if (
+                not entry.strip()
+                or "\\" in entry
+                or "\0" in entry
+                or PureWindowsPath(entry).anchor
+                or ".." in relative.parts
+            ):
+                raise ValueError("invalid relative image path")
+            entry_path = root / relative
+            image = entry_path.parent.resolve() / entry_path.name
+            if not image.resolve().is_relative_to(root) or image not in images or image in groups:
+                raise ValueError("escaping, unexpected or repeated image path")
+            split, digest = images[image]
+            if (
+                not group
+                or row.get("group_source", "").strip().casefold() == "filename"
+                or row.get("split", "").strip() not in ("", split)
+                or row.get("image_sha256", "").strip().lower() not in ("", digest)
+            ):
+                raise ValueError("unknown or inconsistent membership")
+            groups[image] = group
+        if groups.keys() != images.keys():
+            raise ValueError("missing image membership")
+    except (OSError, RuntimeError, ValueError, csv.Error) as exc:
+        raise PipelineError(
+            "dataset.invalid_plate_groups",
+            N_(
+                "%(path)s must be a valid plate_groups CSV with explicit membership for every fold image"
+            ),
+            path=str(path),
+        ) from exc
+
+    for image, group in groups.items():
+        split, _digest = images[image]
+        first = fold_by_group.setdefault(group, split)
+        if first != split:
+            raise PipelineError(
+                "dataset.plate_group_in_two_splits",
+                N_("plate group %(group)s is declared in both the %(first)s and %(second)s splits"),
+                group=group,
+                first=first,
+                second=split,
+            )
+    return hashlib.sha256(contents).hexdigest()
+
+
 def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
     """Resolve, validate and fingerprint the actual inputs of a headless box execution.
 
@@ -208,6 +291,7 @@ def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
 
     data_yaml = data_yaml.resolve()
     declaration = DatasetDeclaration.load(data_yaml)
+    plate_groups = declaration.plate_groups
     names = declaration.names
     if not names or list(names) != list(range(len(names))):
         raise PipelineError(
@@ -222,6 +306,7 @@ def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
     resolved: dict[Path, BoxImage] = {}
     #: The split that claims each image. A second claim is a fold leak, not a cache hit.
     owner: dict[Path, str] = {}
+    byte_owner: dict[str, str] = {}
 
     def hash_key(path: Path, split: str, directory: Path) -> str:
         """A stable, machine-independent key: the dataset-relative path, or the split's own."""
@@ -250,6 +335,18 @@ def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
                 for path in _image_members(files):
                     if path not in resolved:
                         sample = _resolve_box_image(path, names)
+                        first = byte_owner.setdefault(sample.sha256, name)
+                        if first != name:
+                            raise PipelineError(
+                                "dataset.image_bytes_in_two_splits",
+                                N_(
+                                    "%(path)s in the %(second)s split has identical bytes "
+                                    "to an image in the %(first)s split"
+                                ),
+                                path=str(path),
+                                first=first,
+                                second=name,
+                            )
                         resolved[path] = sample
                         owner[path] = name
                         hashes[hash_key(path, name, directory)] = sample.sha256
@@ -278,8 +375,17 @@ def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
                 path=str(data_yaml),
             )
         splits[name] = tuple(images)
+    if plate_groups is not None:
+        # A NUL cannot occur in a filesystem path, so this cannot shadow a file hash.
+        hashes["\0plate_groups"] = _validate_plate_groups(plate_groups, declaration.root, splits)
     return ResolvedBoxDataset(
-        data_yaml, declaration.is_real_domain, names, splits, split_paths, hashes
+        data_yaml,
+        declaration.is_real_domain,
+        names,
+        splits,
+        split_paths,
+        hashes,
+        plate_groups_checked=plate_groups is not None,
     )
 
 
