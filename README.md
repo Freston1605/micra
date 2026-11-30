@@ -110,6 +110,10 @@ Linux; `POLYX_HOME` overrides).
   a **side-by-side prediction vs ground truth gallery**. Gallery images are
   re-encoded and capped in number so the file stays openable in a browser; the
   metrics still cover every image
+- The full report's Methods section shows training settings when the completed
+  headless run's local record matches the selected checkpoint path and SHA-256.
+  Other models are marked “Training metadata unavailable”. Report rendering
+  uses the checkpoint bytes only to verify the digest
 - **PDF export** of the report in one click, ready to email
 - **Selectable report sections**: thirteen tick boxes and three presets (Full ·
   Short summary · Methodological). Unticking renumbers the sections **on its

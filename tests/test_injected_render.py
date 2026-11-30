@@ -18,10 +18,11 @@ seam the application uses) with EVERY section, and checks that:
      the sum does not close and the test fails.
 
 The two reference injections separate sinks without ambiguity (P001): the
-model ALIAS carries ``alert(1)`` and appears in 5 sinks (header, methods
-table, calibration figure text, count table and comparison caption); the FILE
-NAME carries ``alert(2)`` and appears in 5 sinks (count table, per-image
-section h3, 2 rows of the particle card and 1 row of the size table). The name
+model ALIAS carries ``alert(1)`` and appears in 6 sinks (header, methods
+table, per-model training metadata unavailable row, calibration figure text,
+count table and comparison caption). The FILE NAME carries ``alert(2)`` and
+appears in 5 sinks (count table, per-image section h3, 2 rows of the particle
+card and 1 row of the size table). The name
 deliberately has no ``/``: ``pathlib`` would split it into components and the
 opening ``<`` would be lost from ``Path.name`` (P001).
 
@@ -64,6 +65,11 @@ NOMBRE_ESCAPADO: str = _hesc(NOMBRE_FOTO_HOSTIL, quote=False)
 SUMIDEROS_ALIAS: list[tuple[str, str, int]] = [
     ("encabezado (linea de modelos)", f"{ALIAS_ESCAPADO}</p>", 1),
     ("tabla de metodos (modelos cargados)", f"<td>{ALIAS_ESCAPADO}</td></tr>", 1),
+    (
+        "training provenance (unavailable metadata row)",
+        f"<tr><td>{ALIAS_ESCAPADO}</td><td colspan='5'>Training metadata unavailable</td></tr>",
+        1,
+    ),
     ("texto de la figura de calibracion", f"\u00ab{ALIAS_ESCAPADO}\u00bb", 1),
     ("tabla de conteo (fila por modelo)", f"<td>{ALIAS_ESCAPADO}</td><td class='r'>", 1),
     ("caption de comparacion", f"<strong>{ALIAS_ESCAPADO}</strong>", 1),

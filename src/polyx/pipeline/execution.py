@@ -17,7 +17,7 @@ from typing import Any
 
 from polyx.core.i18n import N_
 from polyx.core.paths import ROOT
-from polyx.core.provenance import commit_git
+from polyx.core.provenance import commit_git, sha256_file
 from polyx.pipeline.adapters import build_adapter
 from polyx.pipeline.artifacts import (
     ArtifactLayout,
@@ -86,6 +86,7 @@ def _completion_record(
         "selected_epoch": selected_epoch,
         "selection": selection,
         "checkpoint": str(checkpoint),
+        "checkpoint_sha256": sha256_file(checkpoint),
         "epochs_completed": epochs_completed,
     }
 
