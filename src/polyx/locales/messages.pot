@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 18:35-0300\n"
+"POT-Creation-Date: 2026-11-29 21:56-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -498,27 +498,32 @@ msgstr ""
 msgid "the dataset audit refused training: %(problems)s"
 msgstr ""
 
-#: src/polyx/core/data/yolo.py:355 src/polyx/core/data/yolo.py:363 src/polyx/core/data/yolo.py:372
+#: src/polyx/core/data/yolo.py:381 src/polyx/core/data/yolo.py:389 src/polyx/core/data/yolo.py:398
 #, python-format
 msgid "%(path)s must declare 'names' as a list or a mapping of class IDs to names"
 msgstr ""
 
-#: src/polyx/core/data/yolo.py:170
+#: src/polyx/core/data/yolo.py:252
+#, python-format
+msgid "%(path)s must declare plate_groups as a relative path inside the dataset root"
+msgstr ""
+
+#: src/polyx/core/data/yolo.py:172
 #, python-format
 msgid "%(path)s must contain a YAML mapping"
 msgstr ""
 
-#: src/polyx/core/data/yolo.py:96
+#: src/polyx/core/data/yolo.py:97
 #, python-format
 msgid "cannot read the split list %(path)s: %(error)s"
 msgstr ""
 
-#: src/polyx/core/data/yolo.py:146 src/polyx/gui/trainer/state.py:433
+#: src/polyx/core/data/yolo.py:148 src/polyx/gui/trainer/state.py:433
 #, python-format
 msgid "data.yaml not found: %(path)s"
 msgstr ""
 
-#: src/polyx/core/data/yolo.py:152 src/polyx/core/data/yolo.py:161
+#: src/polyx/core/data/yolo.py:154 src/polyx/core/data/yolo.py:163
 #, python-format
 msgid "could not read data.yaml %(path)s: %(error)s"
 msgstr ""
@@ -6218,83 +6223,102 @@ msgid ""
 "the held-out test cohort must never decide which checkpoint, family or trial is kept"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:150
+#: src/polyx/pipeline/dataset.py:165
 #, python-format
 msgid "unsupported headless box image format: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:215
+#: src/polyx/pipeline/dataset.py:299
 #, python-format
 msgid "%(path)s must declare consecutive box class IDs starting at zero"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:309
+#: src/polyx/pipeline/dataset.py:415
 #, python-format
 msgid "%(path)s must declare domain: real (or validation_domain: real) for a benchmark campaign"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:318
+#: src/polyx/pipeline/dataset.py:424
 #, python-format
 msgid "%(path)s must declare info.domain: real for a benchmark campaign"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:353
+#: src/polyx/pipeline/dataset.py:459
 #, python-format
 msgid "the cohorts differ between %(boxes)s and %(masks)s: only-box=%(only_box)s only-mask=%(only_mask)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:390
+#: src/polyx/pipeline/dataset.py:496
 #, python-format
 msgid "the benchmark split %(split)s has no images in either dataset"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:173
+#: src/polyx/pipeline/dataset.py:103
+msgid "Plate disjointness is unknown because no plate_groups map was declared"
+msgstr ""
+
+#: src/polyx/pipeline/dataset.py:188
 #, python-format
 msgid "%(path)s must contain readable five-column boxes with a known class and normalized coordinates"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:192
+#: src/polyx/pipeline/dataset.py:207
 #, python-format
 msgid "cannot use %(path)s as a training image: it must be readable and at least 10 pixels on each side"
 msgstr ""
 
+#: src/polyx/pipeline/dataset.py:264
+#, python-format
+msgid "%(path)s must be a valid plate_groups CSV with explicit membership for every fold image"
+msgstr ""
+
 #: src/polyx/pipeline/dataset.py:276
+#, python-format
+msgid "plate group %(group)s is declared in both the %(first)s and %(second)s splits"
+msgstr ""
+
+#: src/polyx/pipeline/dataset.py:373
 #, python-format
 msgid "evaluation split %(split)s in %(path)s needs a directory with images"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:368
+#: src/polyx/pipeline/dataset.py:474
 #, python-format
 msgid ""
 "image %(name)s is in the %(box_fold)s fold of the box dataset and the %(mask_fold)s fold of the "
 "mask dataset"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:379
+#: src/polyx/pipeline/dataset.py:485
 #, python-format
 msgid "image %(name)s has different content in the box and mask datasets (%(box_hash)s != %(mask_hash)s)"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:243
+#: src/polyx/pipeline/dataset.py:328
 #, python-format
 msgid "box split %(split)s must name an image directory, not a file: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:329
+#: src/polyx/pipeline/dataset.py:435
 #, python-format
 msgid ""
 "the box dataset reuses the image name %(name)s across folds; basenames must be unique for a "
 "cohort comparison"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:341
+#: src/polyx/pipeline/dataset.py:447
 #, python-format
 msgid ""
 "the mask dataset reuses the image name %(name)s across folds; basenames must be unique for a "
 "cohort comparison"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:264
+#: src/polyx/pipeline/dataset.py:342
+#, python-format
+msgid "%(path)s in the %(second)s split has identical bytes to an image in the %(first)s split"
+msgstr ""
+
+#: src/polyx/pipeline/dataset.py:361
 #, python-format
 msgid ""
 "%(path)s is declared in both the %(first)s and the %(second)s splits; an image can belong to one"
