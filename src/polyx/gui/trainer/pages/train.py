@@ -135,6 +135,15 @@ class _LiveCurves(QFrame):
 
 
 class TrainPage(TrainerPage):
+    """Shows the training page and gates the start of a run.
+
+    Start runs the full pre-flight validation first and lists every problem in
+    one dialog instead of letting Ultralytics fail mid-run; only then does it
+    reset the history and the KPI cards, flip the state to running and hand the
+    work to a runner thread. Stop only raises the abort flag, which the runner
+    checks at an epoch boundary, so no half-written checkpoint is left behind.
+    """
+
     PAGE_ICON = "ejecutar"
     PAGE_TITLE = lazy("Train")
     PAGE_DESCRIPTION = lazy(

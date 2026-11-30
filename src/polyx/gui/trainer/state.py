@@ -111,6 +111,13 @@ AUG_LEVELS = {
 # ────────────────────────────────────────────────────────────────────
 @dataclass
 class ModelConfig:
+    """Holds the model choice: family, size, task, preset name and custom weights.
+
+    `compare_families` asks for both architectures to be trained with the same
+    configuration, which is what makes a metric difference attributable to the
+    architecture and not to the hyperparameters.
+    """
+
     family: str = "v8"  # `"v8"` or `"v11"`
     size: str = "m"  # n / s / m / l / x
     task: str = "detect"  # `"detect"` or `"segment"`
@@ -150,6 +157,12 @@ class ModelConfig:
 
 @dataclass
 class DatasetConfig:
+    """Holds the loaded dataset: the data.yaml path, split counts and class names.
+
+    The counts are for display only. Training reads the YAML itself, so a stale
+    count cannot change what Ultralytics sees.
+    """
+
     yaml_path: Path | None = None
     train_count: int = 0
     val_count: int = 0
@@ -159,6 +172,15 @@ class DatasetConfig:
 
 @dataclass
 class TrainParams:
+    """Holds the hyperparameters handed to Ultralytics for one run.
+
+    `choose_by_real_domain` asks for the checkpoint to be selected again on the
+    real sediment of the validation split after training, because `best.pt`
+    follows the global mAP and a mixed dataset is dominated by laboratory
+    plates. `device` starts at the best device the platform offers, never at
+    the CUDA index that does not exist on a Mac.
+    """
+
     imgsz: int = 1280  # default HIGH (practical max) per user requirement
     epochs: int = 150
     batch: int = 8
@@ -188,6 +210,13 @@ class TrainParams:
 
 @dataclass
 class AugParams:
+    """Holds the seven augmentation strengths and the level they came from.
+
+    The level is only a label: each strength is stored on its own, so editing
+    one slider leaves the others untouched, and a strength of zero disables
+    that transformation.
+    """
+
     level: str = N_("Medium")
     hsv_h: float = 0.015
     hsv_s: float = 0.7
@@ -201,6 +230,13 @@ class AugParams:
 # ────────────────────────────────────────────────────────────────────
 @dataclass
 class EpochMetrics:
+    """Holds the metrics of one finished epoch, as the training callback read them.
+
+    Losses, precision, recall, both mAP variants and the learning rate are
+    copied out of the Ultralytics trainer so the history keeps plain numbers
+    after the trainer object is gone.
+    """
+
     epoch: int
     box_loss: float = 0.0
     cls_loss: float = 0.0
@@ -247,20 +283,51 @@ class TrainerState(QObject):
         self.run_dir: Path | None = None
 
     def is_running(self) -> bool:
+        """Checks whether a training run is in progress.
+
+        The flag is set by the page that starts the runner and cleared by the
+        slot that receives the run's terminal signal, so it is what the pages
+        consult before starting a second run or rebuilding themselves.
+        """
         return self._running
 
     def set_running(self, v: bool):
+        """Records whether a training run is in progress.
+
+        Called with True right before the runner thread starts and with False
+        in every terminal slot, so a page rebuild triggered by a language
+        change can tell a live run from a finished one.
+        """
         self._running = v
 
     def request_abort(self):
+        """Asks the running training to stop at the next epoch boundary.
+
+        Only sets a flag. The runner consumes it inside the epoch callback and
+        stops there, because Ultralytics has no clean interruption and cutting
+        between epochs leaves no half-written checkpoint.
+        """
         self._abort = True
 
     def consume_abort(self) -> bool:
+        """Returns whether a stop was requested and clears the flag in the same step.
+
+        Consuming rather than reading keeps one request from stopping every
+        later architecture of a comparison run: the flag applies once, to the
+        model that is training when it is read.
+        """
         a = self._abort
         self._abort = False
         return a
 
     def apply_preset(self, name: str):
+        """Copies a named preset into the parameters and the augmentation.
+
+        Unknown names and the `Custom` marker are ignored, so selecting that
+        entry in the combo changes nothing. The augmentation level is applied
+        through `AUG_LEVELS`, then the three change signals are emitted, which
+        is how the other pages learn that their widgets are stale.
+        """
         if name not in PRESETS or name == N_("Custom"):
             return
         d = PRESETS[name]

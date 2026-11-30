@@ -202,6 +202,14 @@ class _ReportWorker(QThread):
 
 
 class ReportPage(TrainerPage):
+    """Shows the report page: builds a self-contained HTML report for one run.
+
+    The run combo is refilled from `runs_train/` on every refresh and preselects
+    the run the Trainer just finished. Generating runs in a worker thread and
+    writes the HTML next to the run's own files unless another path is picked;
+    the curves are inlined as base64 so the file survives being moved or mailed.
+    """
+
     PAGE_ICON = "reporte"
     PAGE_TITLE = lazy("Training report")
     PAGE_DESCRIPTION = lazy(

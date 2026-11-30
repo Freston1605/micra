@@ -64,6 +64,15 @@ class _ExportWorker(QThread):
 
 
 class ExportPage(TrainerPage):
+    """Shows the export page: converts a trained `.pt` into another deployment format.
+
+    The weights field is prefilled with `best.pt` from the last run when that
+    file exists. The chosen format is handed to Ultralytics as its short code,
+    and the description under the combo is translated at display time because
+    the format table also fixes the code, which is never translated. An
+    unreadable image size falls back to 640 instead of refusing the export.
+    """
+
     PAGE_ICON = "exportar"
     PAGE_TITLE = lazy("Export model")
     PAGE_DESCRIPTION = lazy(
