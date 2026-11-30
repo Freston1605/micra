@@ -124,11 +124,22 @@ class MicroscopePanel(QWidget):
 
     # ── Lifecycle ──────────────────────────────────────────────────
     def showEvent(self, e):
+        """Starts the frame timer when the panel becomes visible.
+
+        Only with animations on: with motion switched off the panel paints a single
+        composed frame with the sweep finished, so a running timer would repaint
+        the same picture thirty times a second.
+        """
         super().showEvent(e)
         if T.animations():
             self._timer.start()
 
     def hideEvent(self, e):
+        """Stops the frame timer when the panel leaves the screen.
+
+        A covered panel that keeps repainting drains battery and CPU without being
+        seen; the animation resumes from the current phase when it is shown again.
+        """
         # A covered panel that keeps repainting drains battery without being seen.
         self._timer.stop()
         super().hideEvent(e)
@@ -174,6 +185,18 @@ class MicroscopePanel(QWidget):
 
     # ── Drawing ─────────────────────────────────────────────────────
     def paintEvent(self, e):
+        """Paints the whole field in one pass: objective, particles, sweep, boxes, scale.
+
+        The field is the largest square the panel fits with an 18 px margin, and
+        everything after the background is clipped to that circle so drift cannot
+        leak past the ring. Particles are drawn back plane first, the sweep only
+        during its segment of the cycle, and each detection box appears as the
+        sweep reaches its height; labels are placed largest first and any that would
+        overlap one already placed is dropped. The scale bar sits inside the circle
+        on a translucent plate because at this radius a corner position falls
+        outside the ring. It runs about thirty times a second, so it allocates
+        per frame only what the drawing needs.
+        """
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.TextAntialiasing)

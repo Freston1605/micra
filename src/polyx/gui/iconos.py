@@ -542,6 +542,12 @@ def pixmap(name_2: str, tam: int, color: str, thickness: float = 1.9) -> QPixmap
 
 
 def icon(name_2: str, tam: int, color: str, thickness: float = 1.9) -> QIcon:
+    """Returns the drawing ``name_2`` as a `QIcon` sized for buttons and the window.
+
+    Wraps :func:`pixmap`, so an unknown name yields a fully transparent icon rather
+    than an error and a button keeps its geometry. ``thickness`` is in grid units,
+    which keeps the stroke weight proportional at every size Qt asks the icon for.
+    """
     return QIcon(pixmap(name_2, tam, color, thickness))
 
 

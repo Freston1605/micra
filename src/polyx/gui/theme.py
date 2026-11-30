@@ -240,6 +240,14 @@ from polyx.core.annotate import CLASS_COLOR_HEX, FALLBACK_COLOR_HEX  # noqa: E40
 
 
 def class_qcolor(name: str) -> QColor:
+    """Returns the polymer-class colour of ``name`` as a `QColor`.
+
+    The table is domain data from ``polyx.core.annotate`` and not a theme token, so
+    PET, PP and LDPE keep the same colour in every theme and two captures of the
+    same analysis stay on one scale. An unknown name resolves to the fallback
+    colour: a stale class label in a saved file paints grey instead of raising
+    while a box is being drawn.
+    """
     return QColor(CLASS_COLOR_HEX.get(name, FALLBACK_COLOR_HEX))
 
 
@@ -284,6 +292,14 @@ def animations() -> bool:
 
 
 def set_animations(active: bool) -> None:
+    """Turns interface motion on or off, saves the choice and notifies subscribers.
+
+    The flag is stored next to the theme because it is the same decision about how
+    the program looks, and the callback signature is the theme one, so a window
+    that already rebuilds on a theme change handles both. Exceptions from a
+    subscriber are swallowed: a window destroyed mid-switch must not leave the
+    toggle half applied.
+    """
     global _animations  # noqa: PLW0603
     _animations = bool(active)
     _save()
@@ -299,6 +315,12 @@ def _save() -> None:
 
 
 def is_dark() -> bool:
+    """Reports whether the active theme is one of the dark palettes.
+
+    Membership in ``DARK`` is what the callers ask instead of comparing theme
+    names: shadows, halos and highlight opacities need a different value on a dark
+    surface, and the set is the one place that decides which themes count as dark.
+    """
     return _theme in DARK
 
 
@@ -603,6 +625,12 @@ def mingle(a: str, b: str, t: float) -> str:
 
 
 def with_alpha(color: str, alpha: int) -> QColor:
+    """Returns ``color`` as a `QColor` with ``alpha`` clamped to the 0-255 range.
+
+    Painters use it for every translucent stroke and fill — halos, detection boxes,
+    the sweep band, the scale plate — where the value is computed from a phase
+    fraction and can therefore leave the valid range by rounding.
+    """
     c = QColor(color)
     c.setAlpha(max(0, min(255, alpha)))
     return c
@@ -668,6 +696,14 @@ def set_theme(name_2: str) -> None:
 
 
 def when_changing(function: Callable[[str], None]) -> None:
+    """Registers ``function`` to run after every theme or animation change.
+
+    The callback receives the active theme name and runs once per change, after
+    the tokens and ``GLOBAL_QSS`` have been republished, so it can rebuild a
+    window against the new palette. Registration is append-only with no dedupe
+    and no unsubscribe: a caller that registers the same callable twice gets two
+    calls per change.
+    """
     _subscribers.append(function)
 
 

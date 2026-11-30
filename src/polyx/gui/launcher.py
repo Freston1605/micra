@@ -128,6 +128,14 @@ def _spawn_module(dotted: str) -> bool:
 # Top KPI chips (`3 / POLÍMEROS / PET·PP·LDPE`)
 # ──────────────────────────────────────────────────────────────────────
 class StatChip(QFrame):
+    """Renders one hero figure as a chip: big value, capitalised label and footnote.
+
+    The card keeps the ``BG`` surface and ``RULE`` border so the four chips read as
+    one row, while only the big figure takes ``color``; the label is upper-cased and
+    letter-spaced to sit above the footnote as a caption. ``sub`` wraps because the
+    unit text grows when translated.
+    """
+
     def __init__(self, big: str, label: str, sub: str, color: str):
         super().__init__()
         self.setStyleSheet(
@@ -242,19 +250,33 @@ class ModuleCard(QFrame):
         )
 
     def enterEvent(self, ev):
+        """Switches the card to its hover look when the pointer enters it.
+
+        The whole card is the click area, so the entire surface takes the accent
+        border and the faint accent tint built by ``_qss(active_2=True)``; without
+        it a clickable card gave no signal of being clickable.
+        """
         # Without this, a whole clickable card gave no signal of being clickable.
         self.setStyleSheet(self._qss(active_2=True))
         super().enterEvent(ev)
 
     def leaveEvent(self, ev):
+        """Returns the card to the resting border and surface once the pointer leaves."""
         self.setStyleSheet(self._qss(active_2=False))
         super().leaveEvent(ev)
 
     def focusInEvent(self, ev):
+        """Gives the card the same accent border as hover when it takes keyboard focus.
+
+        ``StrongFocus`` puts the card in the Tab walk, and a focus ring on a frame
+        with a custom stylesheet is invisible in some platforms, so the shared
+        active look is what tells a keyboard user where they are.
+        """
         self.setStyleSheet(self._qss(active_2=True))
         super().focusInEvent(ev)
 
     def focusOutEvent(self, ev):
+        """Drops the card back to the resting look when keyboard focus moves away."""
         self.setStyleSheet(self._qss(active_2=False))
         super().focusOutEvent(ev)
 
@@ -277,11 +299,22 @@ class ModuleCard(QFrame):
         self._btn_open.setText(_("Open  →"))
 
     def mousePressEvent(self, ev):
+        """Opens the module on a left click anywhere over the card.
+
+        Only the left button is intercepted: a right click or a middle click goes
+        to the base class so the card does not behave differently under the
+        platform's context-menu conventions.
+        """
         if ev.button() == Qt.LeftButton:
             self._open()
         super().mousePressEvent(ev)
 
     def keyPressEvent(self, ev):
+        """Opens the module on Return, Enter or Space and passes every other key on.
+
+        The card is focusable, so a keyboard user should not have to Tab twice —
+        once to the card and once to its button — to reach the same action.
+        """
         if ev.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
             self._open()
             return
@@ -292,6 +325,14 @@ class ModuleCard(QFrame):
 # Main Launcher window
 # ──────────────────────────────────────────────────────────────────────
 class LauncherWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
+    """Main menu: hero block, four module cards and the way into preferences.
+
+    Every card opens its module as a separate process, so a Trainer importing
+    torch never freezes this window. Colors and text are embedded in each
+    widget's stylesheet at build time, which is why ``_build_ui`` can be called
+    again on a theme or language change instead of repainting in place.
+    """
+
     def __init__(self):
         super().__init__()
         i18n_qt.activate()
@@ -537,15 +578,24 @@ class LauncherWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
     # ── Launchers ──────────────────────────────────────────────
     def open_detector(self):
+        """Starts the Detector module, bound to ``Alt+1`` on the card and the shortcut.
+
+        The failure path is the toast raised by ``_launch_module``: a missing module
+        or a process that refuses to start leaves this window open with a message
+        instead of an exception.
+        """
         self._launch_module("polyx.gui.detector")
 
     def open_trainer(self):
+        """Starts the Trainer module, also reachable with ``Alt+2``."""
         self._launch_module("polyx.gui.trainer")
 
     def open_labeler(self):
+        """Starts the Labeler module, also reachable with ``Alt+3``."""
         self._launch_module("polyx.gui.labeler")
 
     def open_viewer(self):
+        """Starts the Viewer module, also reachable with ``Alt+4``."""
         self._launch_module("polyx.gui.viewer")
 
     def _launch_module(self, dotted: str, fallback: str = ""):
@@ -559,6 +609,12 @@ class LauncherWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
             self._toast(fallback or _("Could not open the module %(module)s") % {"module": dotted})
 
     def open_readme(self):
+        """Hands ``README.md`` at the project root to the system's default handler.
+
+        A source checkout carries the file and an installed build may not, so a
+        missing README reports itself in a message box instead of opening a file
+        dialog on nothing.
+        """
         readme = ROOT / "README.md"
         if readme.exists():
             open_in_system(str(readme))
@@ -570,6 +626,13 @@ class LauncherWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
 
 def main():
+    """Opens the launcher window and runs the Qt event loop until it closes.
+
+    The identity is set before the first ``show()`` because the taskbar button is
+    created with whatever identity exists at that moment, and the boot trace is
+    written before the window so ``app.jsonl`` records a version even for a launch
+    that fails later. ``_register_boot`` swallows its own errors on purpose.
+    """
     app = QApplication.instance() or QApplication(sys.argv)
     # Before the first `show()`: the taskbar button is created
     # with whatever identity exists at that moment.
