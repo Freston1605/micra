@@ -45,6 +45,15 @@ def _slider_row(
 
 
 class AugmentationPage(TrainerPage):
+    """Shows the augmentation page: a level preset plus the seven manual sliders.
+
+    Choosing a level copies that level's strengths into `state.aug` and emits
+    `aug_changed`. Moving a slider writes only the touched attribute and leaves
+    the combo on the level it came from, so an edited preset no longer matches
+    the level it names. The page redraws itself from the state when another
+    page applies a preset.
+    """
+
     PAGE_ICON = "augmentacion"
     PAGE_TITLE = lazy("Data augmentation")
     PAGE_DESCRIPTION = lazy(

@@ -14,6 +14,15 @@ from polyx.core.i18n import _
 
 @dataclass
 class GPUInfo:
+    """Holds what the hardware probe learned about one GPU.
+
+    The fields go beyond the device string: the backend flags separate CUDA,
+    ROCm and the Apple Metal path, which report VRAM differently, and
+    `gpu_sin_torch` marks the case where a card exists but the installed
+    PyTorch build cannot use it. That case is the most common failure and the
+    one the Trainer used to report as no GPU at all.
+    """
+
     available: bool
     name: str = ""
     vram_total_gb: float = 0.0
@@ -600,6 +609,11 @@ def recommend_config(request: RecommendRequest) -> Recommendation:
 
 
 def humanize_gb(x: float) -> str:
+    """Formats a size in gigabytes for display, with one decimal below ten.
+
+    Ten or more loses the decimal so the label stays short in the hardware
+    panels, where whole gigabytes are the useful resolution.
+    """
     if x >= 10:
         return f"{x:.0f} GB"
     return f"{x:.1f} GB"

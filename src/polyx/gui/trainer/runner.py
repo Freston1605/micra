@@ -128,6 +128,17 @@ class TrainerRunner(QThread):
         return effective_device
 
     def run(self):
+        """Trains the configured model or models and reports progress through signals.
+
+        One family is trained, or both in sequence when the comparison is
+        enabled; custom weights cancel the comparison because the `.pt` already
+        fixes the architecture. Each epoch emits its metrics, updates the
+        best-mAP bookkeeping and honours a pending abort at the epoch boundary.
+        After training the checkpoint is selected again on the real domain
+        unless that is disabled, and a failure there keeps `best.pt` rather than
+        discarding an hours-long run. The last weight path is emitted as
+        finished, or the run ends as aborted when the user asked to stop.
+        """
         _t0 = __import__("time").perf_counter()
         try:
             import torch

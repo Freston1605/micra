@@ -57,6 +57,15 @@ class _EvalWorker(QThread):
 
 
 class EvaluatePage(TrainerPage):
+    """Shows the validation page: Ultralytics `val` on any `.pt` and a `data.yaml`.
+
+    The dataset field starts with the YAML already loaded in the Trainer, so
+    the common case is picking the weights and starting. The run happens in a
+    worker thread; the log and the KPI cards are filled from the metrics it
+    returns, and the mask cards stay empty when the validator reports no mask
+    metrics. An unreadable image size falls back to 640.
+    """
+
     PAGE_ICON = "evaluar"
     PAGE_TITLE = lazy("Evaluate")
     PAGE_DESCRIPTION = lazy(
