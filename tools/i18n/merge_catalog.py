@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Git merge drivers for the gettext catalogs.
+"""Git merge driver for the translation catalogs.
 
 Every branch regenerates ``messages.pot`` and the Spanish catalog, so any two
 branches that touch translations conflict on those files. Resolving by picking
@@ -7,22 +7,20 @@ a side throws translations away; resolving by hand costs a long manual step on
 every merge.
 
 git invokes a driver as ``<command> %O %A %B`` — common ancestor, ours, theirs
-— and keeps the merged result in ``%A``. Note that git passes *temporary* paths
-there, not the names in the working tree, so the driver is told which kind of
-catalog it has on the command line instead of guessing from the file name:
+— and keeps the merged result in ``%A``. The paths git passes are temporary
+files, not the names in the working tree, which is why the driver describes a
+behaviour rather than guessing from a file name.
 
-``--template %O %A %B``
-    The template is generated from the source tree, so the only correct
-    resolution is to regenerate it. The driver runs ``extract`` in the checkout
-    and copies the result over ``%A``.
-
-``%O %A %B``
-    A translation catalog is unioned by message identity — ``msgid`` plus
-    ``msgctxt`` when present — rather than by position, so an entry that only
-    one side touched survives on both.
+This program merges a *translation* catalog: it unions the two sides by message
+identity — ``msgid`` plus ``msgctxt`` when present — instead of by position, so
+an entry that only one side touched survives on both. The generated template is
+not merged here: it is regenerated from source by the ``post-merge`` hook that
+``install-merge-driver`` writes, because git runs a merge driver before the
+other side's files are in the working tree and any regeneration at that moment
+would describe a half-merged tree.
 
 Exit status:
-    0  merged (a printed warning means the template could not be regenerated)
+    0  merged
     1  two sides translated the same message differently: ``%A`` holds the
        union and git marks the file conflicted for a human to settle
     2  usage or parse error; ``%A`` is left byte-identical
@@ -30,16 +28,13 @@ Exit status:
 
 from __future__ import annotations
 
-import subprocess
 import sys
 from pathlib import Path
 
 from babel.messages.catalog import Catalog, Message
 from babel.messages.pofile import read_po, write_po
 
-TEMPLATE_FLAG = "--template"
-TEMPLATE_PATH = Path("src/polyx/locales/messages.pot")
-USAGE = "usage: merge_catalog.py [--template] BASE OURS THEIRS"
+USAGE = "usage: merge_catalog.py BASE OURS THEIRS"
 
 
 def _identity(message: Message) -> tuple[str | None, object]:
@@ -52,40 +47,8 @@ def _index(catalog: Catalog) -> dict[tuple[str | None, object], Message]:
     return {_identity(message): message for message in catalog if message.id}
 
 
-def _checkout_root() -> Path | None:
-    """The checkout whose catalogs are being merged, found from the cwd."""
-    for candidate in (Path.cwd(), *Path.cwd().parents):
-        if (candidate / "pyproject.toml").is_file() and (
-            candidate / "tools" / "i18n" / "cli.py"
-        ).is_file():
-            return candidate
-    return None
-
-
-def _regenerate_template(ours: Path) -> int:
-    """Rebuild the template from the merged sources and copy it over ``%A``."""
-    root = _checkout_root()
-    if root is None:
-        print("merge_catalog: cannot find the checkout to regenerate from", file=sys.stderr)
-        return 0  # keep our side; the translation audit will report it
-    result = subprocess.run(
-        [sys.executable, str(root / "tools" / "i18n" / "cli.py"), "extract"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip().splitlines()
-        message = detail[-1] if detail else f"exit status {result.returncode}"
-        print(f"merge_catalog: could not regenerate the template: {message}", file=sys.stderr)
-        return 0
-    ours.write_bytes((root / TEMPLATE_PATH).read_bytes())
-    return 0
-
-
-def _merge_translations(ours: Path, theirs: Path) -> int:
-    """Union two translation catalogs into ``ours`` by message identity."""
+def merge(ours: Path, theirs: Path) -> int:
+    """Union the two catalogs into ``ours``; return the exit status."""
     try:
         with ours.open("rb") as stream:
             catalog = read_po(stream)
@@ -142,9 +105,6 @@ def _merge_translations(ours: Path, theirs: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Entry point for git and for the tests."""
     args = list(sys.argv[1:] if argv is None else argv)
-    template = bool(args) and args[0] == TEMPLATE_FLAG
-    if template:
-        args = args[1:]
     if len(args) != 3:
         print(USAGE, file=sys.stderr)
         return 2
@@ -152,9 +112,7 @@ def main(argv: list[str] | None = None) -> int:
     if not ours.is_file() or not theirs.is_file():
         print(USAGE, file=sys.stderr)
         return 2
-    if template:
-        return _regenerate_template(ours)
-    return _merge_translations(ours, theirs)
+    return merge(ours, theirs)
 
 
 if __name__ == "__main__":

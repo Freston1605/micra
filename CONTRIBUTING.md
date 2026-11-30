@@ -312,25 +312,30 @@ hand — regenerate it with `extract`.
 ### Merging two branches that both touch the catalogs
 
 Every branch regenerates `messages.pot` and the Spanish catalog, so a merge
-between two of them conflicts on those files in text position. A driver merges
-them by message identity instead, and regenerates the template from source.
-Enable it once per clone:
+between two of them conflicts on those files in text position. Two git merge
+drivers replace that with a merge by message identity. Enable them once per
+clone:
 
 ```bash
 python tools/i18n/cli.py install-merge-driver
 ```
 
-That writes `merge.catalog-union.driver` and `merge.catalog-union.name` into
-this clone's local git config; `.gitattributes` binds the two catalog paths to
-it. Running it twice is harmless, and a fresh clone has to run it again —
-the setting is local, not committed.
+That writes four `merge.*` settings into this clone's local git config, which
+`.gitattributes` binds to the two catalog paths, and installs a `post-merge`
+hook. Both are local: a fresh clone has to run the command again, and running
+it twice is harmless. An unrelated `post-merge` hook is left untouched with a
+warning rather than overwritten.
 
-During a merge the driver keeps an entry that only one side added, takes a
-translation when the other side left it empty, and regenerates `messages.pot`
-from the already-merged sources. When both sides translated the same message
-differently it stops with exit status 1 and leaves the union in the file, so
-the difference is still yours to settle — the driver does not pick a winner
-between two competing translations.
+During a merge, the translation catalog keeps an entry that only one side
+added, and takes a translation when the other side left it empty. When both
+sides translated the same message differently the driver exits 1 and leaves
+the union in the file, so the difference is still yours to settle — it does not
+pick a winner between two competing translations. The template is not merged
+entry by entry: it is generated, so the merge keeps our side and the
+`post-merge` hook rebuilds it with `extract` once the merged sources are in
+place. That is why the hook exists — git runs a merge driver before the other
+side's files are written, so regenerating there would describe a half-merged
+tree.
 
 To see which strings were never extracted, generate the pseudo-locale and run
 the application with it:

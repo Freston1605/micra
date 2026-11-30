@@ -46,15 +46,14 @@ def _titles(path: Path) -> dict[str, list[str]]:
     return {message.id: list(message.flags) for message in catalog if message.id}
 
 
-def _run(
-    base: Path, ours: Path, theirs: Path, *, template: bool = False
-) -> subprocess.CompletedProcess:
+def _run(base: Path, ours: Path, theirs: Path) -> subprocess.CompletedProcess:
     """Invoke the driver exactly as git does, with git's temporary paths."""
-    arguments = [sys.executable, str(DRIVER)]
-    if template:
-        arguments.append("--template")
-    arguments += [str(base), str(ours), str(theirs)]
-    return subprocess.run(arguments, capture_output=True, text=True, check=False)
+    return subprocess.run(
+        [sys.executable, str(DRIVER), str(base), str(ours), str(theirs)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
 
 
 @pytest.fixture
@@ -111,38 +110,6 @@ def test_different_translations_stop_for_a_human(tmp_path: Path) -> None:
     assert _strings(ours)["Clash"] == "Uno"
 
 
-def test_the_template_is_regenerated_from_the_merged_sources(tmp_path: Path) -> None:
-    """`--template` rebuilds from source instead of unioning entries."""
-    root = tmp_path / "checkout"
-    (root / "tools" / "i18n").mkdir(parents=True)
-    (root / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
-    (root / "tools" / "i18n" / "cli.py").write_text(
-        "import sys\n"
-        "from pathlib import Path\n"
-        "target = Path('src/polyx/locales/messages.pot')\n"
-        "target.parent.mkdir(parents=True, exist_ok=True)\n"
-        "target.write_text('msgid \"\"\\nmsgstr \"\"\\n\\nmsgid \"From source\"\\nmsgstr \"\"\\n')\n",
-        encoding="utf-8",
-    )
-    ours = root / "merged.pot"
-    theirs = root / "theirs.pot"
-    ours.write_text('msgid ""\nmsgstr ""\n\nmsgid "Ours"\nmsgstr ""\n', encoding="utf-8")
-    theirs.write_text('msgid ""\nmsgstr ""\n\nmsgid "Theirs"\nmsgstr ""\n', encoding="utf-8")
-
-    result = subprocess.run(
-        [sys.executable, str(DRIVER), "--template", str(ours), str(ours), str(theirs)],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-    assert result.returncode == 0, result.stderr
-    merged = ours.read_text(encoding="utf-8")
-    assert "From source" in merged
-    assert "Ours" not in merged and "Theirs" not in merged
-
-
 def test_a_malformed_catalog_exits_two_and_leaves_ours_alone(tmp_path: Path) -> None:
     base = _catalog(tmp_path / "base.po", {"Entry": "Entrada"})
     ours = _catalog(tmp_path / "ours.po", {"Entry": "Entrada"})
@@ -163,3 +130,49 @@ def test_isolated_driver_reports_a_missing_argument() -> None:
     )
     assert result.returncode == 2
     assert "usage" in result.stderr.lower()
+
+
+def test_install_registers_both_drivers_and_a_post_merge_hook(tmp_path: Path) -> None:
+    """The install command is what a fresh clone runs once."""
+    repo = tmp_path / "repo"
+    (repo / "tools" / "i18n").mkdir(parents=True)
+    (repo / "tools" / "i18n" / "merge_catalog.py").write_text("# driver\n", encoding="utf-8")
+    (repo / "tools" / "i18n" / "cli.py").write_text("# cli\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+
+    from tools.i18n import cli
+
+    assert cli.install_merge_driver(repo) == 0
+    config = subprocess.run(
+        ["git", "config", "--local", "--get-regexp", "^merge\\."],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "merge.catalog-union.driver" in config
+    assert "merge.catalog-template.driver true" in config
+
+    hook = repo / ".git" / "hooks" / "post-merge"
+    assert hook.is_file() and hook.stat().st_mode & 0o111
+    assert "extract" in hook.read_text(encoding="utf-8")
+
+    # Running it again is harmless and leaves the same hook in place.
+    assert cli.install_merge_driver(repo) == 0
+    assert hook.is_file()
+
+
+def test_install_leaves_a_foreign_post_merge_hook_alone(tmp_path: Path) -> None:
+    """Someone else's hook must not be overwritten silently."""
+    repo = tmp_path / "repo"
+    (repo / "tools" / "i18n").mkdir(parents=True)
+    (repo / "tools" / "i18n" / "merge_catalog.py").write_text("# driver\n", encoding="utf-8")
+    (repo / "tools" / "i18n" / "cli.py").write_text("# cli\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    hook = repo / ".git" / "hooks" / "post-merge"
+    hook.write_text("#!/bin/sh\necho mine\n", encoding="utf-8")
+
+    from tools.i18n import cli
+
+    assert cli.install_merge_driver(repo) == 0
+    assert "echo mine" in hook.read_text(encoding="utf-8")
