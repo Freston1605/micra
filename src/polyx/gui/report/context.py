@@ -27,8 +27,8 @@ class ReportContext:
     """Everything a section builder may read, computed once by the assembler.
 
     ``batch`` and ``lot`` are the named precomputes; ``shape_bodies`` is the
-    shape pass's two section bodies, produced once and shared by the ``forma``
-    and ``talla_carpetas`` builders. ``max_gallery`` and ``max_records`` are the
+    shape pass's two section bodies, produced once and shared by the ``shape``
+    and ``size_by_folder`` builders. ``max_gallery`` and ``max_records`` are the
     render caps, so a builder never has to know which keyword the caller used.
     """
 

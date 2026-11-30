@@ -118,7 +118,7 @@ src/                      # Source code (installable package)
         │   ├── context.py    # ReportContext: the named inputs a builder receives
         │   ├── figures.py    # matplotlib figures (Agg)
         │   ├── batch.py      # BatchMetrics + LotForms precomputes (pure, Qt-free)
-        │   ├── machine.py    # equipment table, checkpoint training info
+        │   ├── machine.py    # equipment table, verified training settings
         │   ├── markup.py     # HTML primitives, CSS, tables
         │   ├── samples.py    # sampling and ordering
         │   ├── particle.py   # particle card with mask overlay
@@ -180,6 +180,14 @@ data/                     # Labelled YOLO dataset (gitignored); split tools in t
 > ids and preset keys are stable **English** machine tokens (`summary`,
 > `methods`, …) and the id doubles as the HTML anchor; they are not
 > user-facing strings (spec #182, ADR-0005 superseded).
+
+The optional **Size by folder and by photo** section groups measured particles
+by the full source folder path and uses unique labels built from trailing
+folder names. It reports box plots, photograph and particle counts, medians
+and interquartile ranges by folder, plus box plots by photo within folders
+with multiple measured photographs. Folder and photo names appear as literal
+text in the plots. The comparisons are descriptive because
+the run does not record the independent sampling unit or repeat captures.
 
 ---
 
@@ -587,6 +595,17 @@ and `--full-report` never falls back to the compact report on that error.
 Without `--full-report` it writes the compact report from `run.json` and
 `detections.csv`.
 
+The full detection report's Methods section reads training settings only from
+the headless execution's local `completion.json` beside `checkpoints/`. The
+record must mark the execution complete and name the selected
+`checkpoints/best.pt` at its current path. Its `checkpoint_sha256` must
+match the file bytes and the detection run's recorded model digest when
+present. Older records without a digest, malformed records, moved runs with
+stale paths and models without matching metadata show “Training metadata
+unavailable”.
+The table reports configured settings and omits training validation metrics.
+Report rendering reads checkpoint bytes only to hash them.
+
 ### 🎯 Trainer (Module 3)
 **Purpose:** Train YOLO v8/v11 models from scratch or fine-tune.
 
@@ -785,10 +804,12 @@ training wrapper are untouched by this path.
   exists locally.
   Saved audit findings are stable codes plus parameters, never
   translated prose. `training_state.json` is published before the metrics it
-  accompanies and `completion.json` atomically last, after the final log line; a
-  final epoch with missing artifacts is published rather than retrained, using
-  the fit record the committed checkpoint carries. Before publishing, the kept
-  checkpoint is validated once more, so `metrics.json` and `best.pt` always
+  accompanies and `completion.json` atomically last, after the final log line.
+  The completion record includes the final checkpoint's `checkpoint_sha256`
+  for report provenance. A final epoch with missing artifacts is published
+  rather than retrained, using the fit record the committed checkpoint carries.
+  Before publishing, the kept checkpoint is validated once more, so
+  `metrics.json` and `best.pt` always
   describe the same weights — including after a resume whose remaining epochs
   never improved. A fresh run aimed at an existing execution directory is
   refused: `resume=true` continues it, a new directory starts clean. `PipelineError` carries a stable code, invariant

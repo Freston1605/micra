@@ -43,12 +43,8 @@ RotatingFileHandler a carpeta_logs() y sin POLYX_LOG_DIR la suite escribiria en
 el HOME real. Los estados de fixture no usan QObjects y no emiten eventos: no
 se pierde nada al silenciar.
 
-La tabla de hardware de _seccion_equipo (filas_eq k/v) sale de _equipo() (informe
-del sistema), no de entrada de usuario: sin inyeccion posible, su _esc es
-defensivo. El sink de ENTRENAMIENTO (alias + i['base'] + i['optimizador'], que
-LEEN del checkpoint .pt) si es de datos y se prueba aqui: como torch no esta
-instalado en la suite, la fuente se aislÃ³ en el monkeypatch del propio
-_entrenamiento_de; el sink probado es la interpolacion, no la lectura del .pt.
+The training table escapes the model alias and settings from the completion
+record. The escape test substitutes the settings reader to isolate rendering.
 """
 
 from __future__ import annotations
@@ -248,56 +244,38 @@ def test_seccion_conteo_con_nomenclatura_de_pauta_escapa_el_segmento_hostil(rh, 
 
 
 # ════════════════════════════════════════════════════════════════════════
-# D. _seccion_equipo — alias y datos del checkpoint .pt (_entrenamiento_de)
+# D. Training metadata table
 # ════════════════════════════════════════════════════════════════════════
 
 
-def test_seccion_equipo_escapa_el_alias_y_lo_que_viene_del_checkpoint(rh, tmp_path, monkeypatch):
-    """alert(1) en el alias del modelo y en base/optimizador del .pt.
-
-    La lectura del .pt neceseita torch (no instalado en la suite); el sink
-    probado es la interpolacion en la tabla de entrenamiento, no la lectura.
-    Con falso encontrado:
-      <tr><td>{alias}</td><td>{base}</td> --- <td>{optimizador}</td>
-    """
-    entrenamiento = {
-        "base": ALIAS_HOSTIL,
-        "imgsz": 640,
-        "batch": 8,
-        "epocas": 3,
-        "optimizador": ALIAS_HOSTIL,
-        "lr0": "—",
-        "amp": "—",
-        "precision": 0.9,
-        "recall": 0.8,
-        "map50": 0.7,
-        "map": 0.6,
-    }
-
-    monkeypatch.setattr("polyx.gui.report.machine._training_of", lambda peso: entrenamiento)
-
+def test_training_table_escapes_alias_family_and_optimizer(rh, monkeypatch):
     from polyx.core.detection_run import ModelInfo
 
-    slot = ModelInfo(alias=ALIAS_HOSTIL, path=Path("peso_falso.pt"))
+    metadata = {
+        "family": ALIAS_HOSTIL,
+        "image_size": 640,
+        "batch": 8,
+        "epochs": 3,
+        "optimizer": ALIAS_HOSTIL,
+    }
+    monkeypatch.setattr("polyx.gui.report.machine._training_of", lambda path, digest: metadata)
+
+    slot = ModelInfo(alias=ALIAS_HOSTIL, path=Path("placeholder.pt"))
     html = _section_team([slot])
 
-    assert ALIAS_HOSTIL not in html, "sink de entrenamiento con markup crudo"
-    # 3 apariciones: alias + base + optimizador (todas con la misma cadena):
-    assert html.count(ALIAS_ESCAPADO) == 3, (
-        "alias/base/optimizador del .pt deben salir escapados y sin mas"
-    )
+    assert ALIAS_HOSTIL not in html
+    assert html.count(ALIAS_ESCAPADO) == 3
     assert f"<tr><td>{ALIAS_ESCAPADO}</td><td>{ALIAS_ESCAPADO}</td>" in html
-    assert f"<td>{ALIAS_ESCAPADO}</td><td class='r'>0.9000" in html
 
 
-def test_seccion_equipo_sin_checkpoint_no_nombra_al_modelo():
-    """Sin datos de .pt el sink de entrenamiento no se emite en absoluto."""
+def test_training_table_escapes_alias_when_metadata_is_unavailable():
     from polyx.core.detection_run import ModelInfo
+    from polyx.core.i18n import _
 
-    slot = ModelInfo(alias=ALIAS_HOSTIL, path=Path("vacio.pt"))
+    slot = ModelInfo(alias=ALIAS_HOSTIL)
     html = _section_team([slot])
     assert ALIAS_HOSTIL not in html
-    assert ALIAS_ESCAPADO not in html
+    assert f"<td>{ALIAS_ESCAPADO}</td><td colspan='5'>{_('Training metadata unavailable')}" in html
 
 
 # ════════════════════════════════════════════════════════════════════════
@@ -332,10 +310,8 @@ def test_figura_calibracion_escapa_el_nombre_de_la_placa(rh, tmp_path):
 # ════════════════════════════════════════════════════════════════════════
 
 
-def test_metodos_declara_el_alias_escapado_en_los_tres_sitios(rh, tmp_path):
-    """Cabecera Models: + fila Modelos cargados + blockquote «{modelos}».
-
-    Conteo exacto = 3: cabecera global 1, methods_rows 1, methods_para 1."""
+def test_methods_escapes_the_alias_at_all_four_sites(rh, tmp_path):
+    """The report header, methods table, prose, and training row escape the alias."""
     from tests.report_fixtures import estado_hostil
 
     st = estado_hostil(directorio=tmp_path / "fotos")
@@ -346,7 +322,8 @@ def test_metodos_declara_el_alias_escapado_en_los_tres_sitios(rh, tmp_path):
     assert f"<strong>Models:</strong> {ALIAS_ESCAPADO}</p>" in html
     assert f"<td>{ALIAS_ESCAPADO}</td></tr>" in html
     assert f"YOLO model \u00ab{ALIAS_ESCAPADO}\u00bb" in html
-    assert html.count(ALIAS_ESCAPADO) == 3
+    assert f"<td>{ALIAS_ESCAPADO}</td><td colspan='5'>Training metadata unavailable" in html
+    assert html.count(ALIAS_ESCAPADO) == 4
 
 
 def test_forma_muestra_el_nombre_escapado_en_fichas_y_recuento(rh, tmp_path):

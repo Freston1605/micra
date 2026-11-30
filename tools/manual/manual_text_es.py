@@ -1317,9 +1317,12 @@ se rompa nada, y que se exporta a <b>PDF con un clic</b>.</p>
       real con el círculo ajustado y su diámetro dibujados encima.</dd>
 
   <dt>Talla por carpeta y por foto</dt>
-  <dd>Compara la distribución de tallas entre carpetas —cada carpeta como sitio de
-      muestreo, estación o condición— con diagramas de caja y una prueba de
-      <b>Kruskal-Wallis</b>.</dd>
+  <dd>Describe la distribución de tallas entre carpetas —cada carpeta como sitio de
+      muestreo, estación o condición— con diagramas de caja, tamaños de grupo y
+      dispersión. No aplica ninguna prueba de significación: no están registradas
+      la unidad de muestreo independiente ni la estructura de capturas repetidas,
+      así que una prueba sobre partículas individuales trataría capturas repetidas
+      como observaciones independientes.</dd>
 
   <dt>Perfil en profundidad del testigo</dt>
   <dd>Cuando las fotografías se llaman <code>tramo.testigo</code>, el tramo deja de

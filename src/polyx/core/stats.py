@@ -48,38 +48,12 @@ _TABLE_T95 = {
 _NAME_MORPHOTYPE = {"fibre": N_("Fibre"), "fragment": N_("Particle")}
 
 
-def _chi2_sf(h: float, df: int) -> float:
-    """P(X > h) of a chi-square with ``df`` degrees of freedom, without scipy.
-
-    Built from the recurrence of the upper incomplete gamma function
-    Q(a+1,x) = Q(a,x) + x^a e^-x / Gamma(a+1), stepping a in increments
-    of 0.5 up from the closed cases (erfc for odd df, exp for even df).
-    df here is always a small integer (number of groups - 1), so the
-    recurrence converges in a few steps.
-    """
-    if h <= 0 or df < 1:
-        return 1.0
-    xa = h / 2.0
-    if df % 2 == 1:
-        q = math.erfc(math.sqrt(xa))
-        a0, n = 0.5, (df - 1) // 2
-    else:
-        q = math.exp(-xa)
-        a0, n = 1.0, (df - 2) // 2
-    if n <= 0:
-        return min(1.0, max(0.0, q))
-    term = (xa**a0) * math.exp(-xa) / math.gamma(a0 + 1.0)
-    q += term
-    for k in range(1, n):
-        term *= xa / (a0 + k)
-        q += term
-    return min(1.0, max(0.0, q))
-
-
 # Two-tailed Student t table, 95% (alpha=0.05), for the confidence
-# interval of the batch mean scale. Same reason as _chi2_sf for not
-# using scipy.stats.t. Exact standard table values for df 1-30, plus
-# the usual reference points 40/60/120 for large batches.
+# interval of the batch mean scale. Same reason as the permutation p for
+# not depending on scipy: it arrives only indirectly with ultralytics, and
+# relying on it would break the installation the day that dependency stops
+# shipping it. Exact standard table values for df 1-30, plus the usual
+# reference points 40/60/120 for large batches.
 
 
 def _t_critical95(df: int) -> float:
@@ -133,55 +107,6 @@ def _average_ic95(values_2: list[float]) -> tuple[float, float, int] | None:
     std = float(a.std(ddof=1))
     margin = _t_critical95(n - 1) * std / math.sqrt(n)
     return average, margin, n
-
-
-def _kruskal_wallis(groups: list[np.ndarray]) -> tuple[float, float, int] | None:
-    """(H, p, degrees of freedom), or None without enough data.
-
-    Includes the standard correction for ties (common here: sizes are
-    rounded to one decimal). Without the correction, a batch with many
-    repeated values inflates H artificially.
-    """
-    groups = [np.asarray(g, dtype=float) for g in groups if len(g) > 0]
-    if len(groups) < 2:
-        return None
-    all_value_2 = np.concatenate(groups)
-    n_total = len(all_value_2)
-    if n_total < 3:
-        return None
-    ranges = _rankdata(all_value_2)
-    h = 0.0
-    idx = 0
-    for g in groups:
-        n_i = len(g)
-        r_i = ranges[idx : idx + n_i].sum()
-        h += (r_i * r_i) / n_i
-        idx += n_i
-    h = (12.0 / (n_total * (n_total + 1))) * h - 3 * (n_total + 1)
-    _unused, counts = np.unique(all_value_2, return_counts=True)
-    draw = np.sum(counts**3 - counts)
-    denom = n_total**3 - n_total
-    if denom > 0 and draw > 0:
-        c = 1.0 - draw / denom
-        if c > 0:
-            h = h / c
-    df = len(groups) - 1
-    p = _chi2_sf(h, df)
-    return h, p, df
-
-
-def _text_kruskal(result: tuple[float, float, int] | None, n_groups: int) -> str:
-    if result is None:
-        return _(
-            "Not enough data for a statistical test (more than one observation per group is required)."
-        )
-    h, p, df = result
-    phrase = (
-        _("<strong>significant difference</strong>") if p < 0.05 else _("no significant difference")
-    )
-    return _(
-        "Kruskal-Wallis across the %(n)s groups: %(phrase)s (H=%(h)s, df=%(df)s, p=%(p)s). It does not say WHICH group differs from which, only that not all of them share the same size distribution."
-    ) % {"n": n_groups, "phrase": phrase, "h": f"{h:.2f}", "df": df, "p": f"{p:.3g}"}
 
 
 def _spearman(x, y) -> float | None:

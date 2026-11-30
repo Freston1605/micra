@@ -1,7 +1,6 @@
 """Machine provenance for the report: equipment table and checkpoint training info.
 
-Both readers are pure I/O over the machine (OS, RAM, GPU) and over the model
-checkpoint, so both keep their heavy imports (``psutil``, ``torch``) lazy
+The hardware reader keeps its heavy imports (``psutil``, ``torch``) lazy
 inside the body: the import-laziness gate
 (``tests/test_report_deferred_imports.py``) requires that importing the
 report package does not pay for them.
@@ -14,10 +13,14 @@ equipment table to canonical rows
 
 from __future__ import annotations
 
+import json
 import platform
+import re
 from pathlib import Path
+from typing import Never
 
 from polyx.core.i18n import _
+from polyx.core.provenance import sha256_file
 
 
 def _team() -> list[tuple]:
@@ -54,34 +57,77 @@ def _team() -> list[tuple]:
     return rows_2
 
 
-def _training_of(weight: Path) -> dict | None:
-    """Reads from the checkpoint with which configuration and result the model
-    was trained.
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate key in completion record")
+        result[key] = value
+    return result
 
-    Ultralytics keeps ``train_args`` and ``train_metrics`` inside the .pt
-    itself, so the report can declare imgsz, batch, epochs and metrics
-    without requiring the run folder to still exist.
-    """
+
+def _reject_constant(token: str) -> Never:
+    raise ValueError(f"Invalid JSON constant: {token}")
+
+
+def _training_of(weight: Path, recorded_sha256: str) -> dict[str, str | int] | None:
+    """Read training settings from the completion record for these exact bytes."""
     try:
-        import torch
-
-        ck = torch.load(str(weight), map_location="cpu", weights_only=False)
-    except Exception:  # noqa: BLE001
+        weight = weight.resolve(strict=True)
+        if weight.name != "best.pt" or weight.parent.name != "checkpoints" or not weight.is_file():
+            return None
+        completion = weight.parent.parent / "completion.json"
+        if completion.is_symlink() or not completion.is_file():
+            return None
+        record = json.loads(
+            completion.read_text(encoding="utf-8"),
+            object_pairs_hook=_unique_object,
+            parse_constant=_reject_constant,
+        )
+    except (OSError, ValueError, RuntimeError):
         return None
-    args = ck.get("train_args") or {}
-    met = ck.get("train_metrics") or {}
-    if not args and not met:
+
+    if not isinstance(record, dict) or record.get("status") != "completed":
+        return None
+    checkpoint = record.get("checkpoint")
+    digest = record.get("checkpoint_sha256")
+    family = record.get("family")
+    protocol = record.get("protocol")
+    if (
+        not isinstance(checkpoint, str)
+        or Path(checkpoint) != weight
+        or not isinstance(digest, str)
+        or re.fullmatch(r"[0-9a-f]{64}", digest) is None
+        or (recorded_sha256 and digest != recorded_sha256)
+        or not isinstance(family, dict)
+        or not isinstance(protocol, dict)
+    ):
+        return None
+
+    name = family.get("name")
+    optimizer = protocol.get("optimizer")
+    image_size = protocol.get("image_size")
+    batch = protocol.get("batch")
+    epochs = protocol.get("epochs")
+    if (
+        not isinstance(name, str)
+        or not name.strip()
+        or not isinstance(optimizer, str)
+        or not optimizer.strip()
+        or any(type(value) is not int or value <= 0 for value in (image_size, batch, epochs))
+    ):
+        return None
+    try:
+        name.encode("utf-8")
+        optimizer.encode("utf-8")
+    except UnicodeEncodeError:
+        return None
+    if sha256_file(weight) != digest:
         return None
     return {
-        "base": args.get("model", "—"),
-        "imgsz": args.get("imgsz", "—"),
-        "batch": args.get("batch", "—"),
-        "epocas": args.get("epochs", "—"),
-        "optimizador": args.get("optimizer", "—"),
-        "lr0": args.get("lr0", "—"),
-        "amp": args.get("amp", "—"),
-        "precision": met.get("metrics/precision(B)"),
-        "recall": met.get("metrics/recall(B)"),
-        "map50": met.get("metrics/mAP50(B)"),
-        "map": met.get("metrics/mAP50-95(B)"),
+        "family": name,
+        "image_size": image_size,
+        "batch": batch,
+        "epochs": epochs,
+        "optimizer": optimizer,
     }
