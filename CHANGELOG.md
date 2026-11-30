@@ -198,6 +198,17 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   script — the `polyx-*` aliases included — remains.
 
 ### Fixed
+- **Size-by-folder comparisons no longer test for significance (#225).** The
+  report's "Size by folder and by photo" section grouped by the folder's trailing
+  name, so two folders called `site` under different parents pooled their
+  photographs into one group, and it ran Kruskal-Wallis over individual
+  particles, treating repeat captures as independent observations. Groups are
+  now identified by the full folder path, with unambiguous labels that hide
+  absolute machine paths, and the section reports box plots plus per-folder
+  photograph and particle counts, median and interquartile range. The
+  significance sentence is replaced by an explicit note that no test is
+  performed because the independent sampling unit and the repeat-capture
+  structure are not recorded.
 - **An absent label file is not a reviewed negative (#223).** The dataset audit
   now reports `images_without_labels` at error level in every resolved split,
   a declared `test` fold included, and the ground truth, validation paths and
