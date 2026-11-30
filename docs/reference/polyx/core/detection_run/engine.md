@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.engine
-description: The canonical, Qt-free detection run engine.
+description: "The canonical, Qt-free detection run engine."
 tags:
   - reference
 ---

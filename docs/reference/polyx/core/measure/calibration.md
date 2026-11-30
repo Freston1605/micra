@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.calibration
-description: Fixes the µm/px of a photo from a known real length.
+description: "Fixes the µm/px of a photo from a known real length."
 tags:
   - reference
 ---

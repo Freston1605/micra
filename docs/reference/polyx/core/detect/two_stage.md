@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.two_stage
-description: Two-stage detection: a detector proposes boxes, a segmenter refines them into masks.
+description: "Two-stage detection: a detector proposes boxes, a segmenter refines them into masks."
 tags:
   - reference
 ---

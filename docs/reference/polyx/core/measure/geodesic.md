@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.geodesic
-description: Geodesic distance inside a particle mask, used as its true path length.
+description: "Geodesic distance inside a particle mask, used as its true path length."
 tags:
   - reference
 ---

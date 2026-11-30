@@ -1,6 +1,6 @@
 ---
 title: polyx.core.quality
-description: Quality metrics and dataset audit.
+description: "Quality metrics and dataset audit."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.schema
-description: The canonical run folder schema and its Qt-free reader.
+description: "The canonical run folder schema and its Qt-free reader."
 tags:
   - reference
 ---

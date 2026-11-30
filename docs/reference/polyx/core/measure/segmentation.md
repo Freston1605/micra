@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.segmentation
-description: Segments one particle from a detector box, separating glued neighbours.
+description: "Segments one particle from a detector box, separating glued neighbours."
 tags:
   - reference
 ---

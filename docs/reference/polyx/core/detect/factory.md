@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.factory
-description: Detector factory — create detection backends by name.
+description: "Detector factory — create detection backends by name."
 tags:
   - reference
 ---

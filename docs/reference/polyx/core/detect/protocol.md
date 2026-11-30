@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.protocol
-description: Detection protocol — shared types for all detection backends.
+description: "Detection protocol — shared types for all detection backends."
 tags:
   - reference
 ---

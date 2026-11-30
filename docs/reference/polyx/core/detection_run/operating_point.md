@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.operating_point
-description: The operating point: one definition of precision, recall and F1.
+description: "The operating point: one definition of precision, recall and F1."
 tags:
   - reference
 ---
@@ -78,6 +78,7 @@ the two criteria, never an extra error added on top of them.
 Method of the class.
 
 ```python
+@classmethod
 def from_counts(cls, criterion: Criterion, threshold: float, *, tp: int, fp: int, fn: int, miscls: int) -> Score
 ```
 
@@ -104,6 +105,7 @@ once.
 Method of the class.
 
 ```python
+@classmethod
 def from_decision(cls, results: Iterable[ImageResult], criterion: Criterion, threshold: float) -> Score
 ```
 

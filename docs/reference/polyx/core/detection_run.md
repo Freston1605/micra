@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run
-description: Headless detection: the canonical run engine, its folder and run reader.
+description: "Headless detection: the canonical run engine, its folder and run reader."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.quality.dataset_audit
-description: Deep audit of a YOLO dataset before training.
+description: "Deep audit of a YOLO dataset before training."
 tags:
   - reference
 ---

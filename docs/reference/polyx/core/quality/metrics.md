@@ -1,6 +1,6 @@
 ---
 title: polyx.core.quality.metrics
-description: TP/FP/FN computation, confusion matrix and per-class P/R/F1 (COCO standard).
+description: "TP/FP/FN computation, confusion matrix and per-class P/R/F1 (COCO standard)."
 tags:
   - reference
 ---

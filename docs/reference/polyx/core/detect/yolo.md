@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.yolo
-description: Thin wrapper over Ultralytics YOLO for inference + YOLO-txt utilities.
+description: "Thin wrapper over Ultralytics YOLO for inference + YOLO-txt utilities."
 tags:
   - reference
 ---

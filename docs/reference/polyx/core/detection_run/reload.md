@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.reload
-description: Re-read the ground truth of a completed run through the engine's rules.
+description: "Re-read the ground truth of a completed run through the engine's rules."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.identity
-description: Stable model aliases and the interface label that represents them.
+description: "Stable model aliases and the interface label that represents them."
 tags:
   - reference
 ---

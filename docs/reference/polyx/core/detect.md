@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect
-description: Detection backends and shared protocol.
+description: "Detection backends and shared protocol."
 tags:
   - reference
 ---

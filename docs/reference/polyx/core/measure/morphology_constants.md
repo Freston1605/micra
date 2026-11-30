@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.morphology_constants
-description: Constants for the morphology measurement layer.
+description: "Constants for the morphology measurement layer."
 tags:
   - reference
 ---

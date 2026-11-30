@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.native
-description: Native threshold/connected-component detector (no ML dependencies).
+description: "Native threshold/connected-component detector (no ML dependencies)."
 tags:
   - reference
 ---

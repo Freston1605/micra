@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.tiling
-description: One tiling decision, one plan and one description.
+description: "One tiling decision, one plan and one description."
 tags:
   - reference
 ---
@@ -45,6 +45,7 @@ there are no legacy spellings and :meth:`parse` never translates one.
 Method of the class.
 
 ```python
+@classmethod
 def parse(cls, value: object) -> TilingMode
 ```
 
@@ -110,6 +111,7 @@ large enough to tile".
 Method of the class.
 
 ```python
+@classmethod
 def from_record(cls, record: Mapping[str, object] | None, mode: TilingMode | str) -> TilingDecision
 ```
 

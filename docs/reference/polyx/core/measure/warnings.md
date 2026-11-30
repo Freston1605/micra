@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.warnings
-description: Stable warning codes persisted in artifacts, with structured parameters.
+description: "Stable warning codes persisted in artifacts, with structured parameters."
 tags:
   - reference
 ---

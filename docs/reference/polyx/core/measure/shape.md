@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.shape
-description: Sizes and shapes a particle from its mask instead of its box.
+description: "Sizes and shapes a particle from its mask instead of its box."
 tags:
   - reference
 ---

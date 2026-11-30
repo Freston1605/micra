@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure.drawing
-description: Draws the measurement overlay: mask contour, Feret line or geodesic path.
+description: "Draws the measurement overlay: mask contour, Feret line or geodesic path."
 tags:
   - reference
 ---

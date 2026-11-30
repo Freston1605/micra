@@ -1,6 +1,6 @@
 ---
 title: polyx.core.measure
-description: Measurement layer — morphology and calibration.
+description: "Measurement layer — morphology and calibration."
 tags:
   - reference
 ---

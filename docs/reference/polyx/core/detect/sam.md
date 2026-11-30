@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detect.sam
-description: SAM2 segmenter — runtime backend for mask generation.
+description: "SAM2 segmenter — runtime backend for mask generation."
 tags:
   - reference
 ---

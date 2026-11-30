@@ -1,6 +1,6 @@
 ---
 title: polyx.core.quality.assignment
-description: When a detected particle can be assigned a polymer, and when it cannot.
+description: "When a detected particle can be assigned a polymer, and when it cannot."
 tags:
   - reference
 ---

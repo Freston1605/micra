@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.writer
-description: Write the canonical detection-run folder as results are produced.
+description: "Write the canonical detection-run folder as results are produced."
 tags:
   - reference
 ---

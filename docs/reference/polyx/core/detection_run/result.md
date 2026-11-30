@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.result
-description: Qt-free data shapes shared by the detection run engine and the GUI.
+description: "Qt-free data shapes shared by the detection run engine and the GUI."
 tags:
   - reference
 ---
@@ -37,6 +37,7 @@ an object, and old folders keep loading without a schema change.
 Method of the class.
 
 ```python
+@classmethod
 def parse(cls, value: object, default: RunStatus | None = None) -> RunStatus
 ```
 

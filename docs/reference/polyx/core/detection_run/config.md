@@ -1,6 +1,6 @@
 ---
 title: polyx.core.detection_run.config
-description: Configuration of one canonical detection run.
+description: "Configuration of one canonical detection run."
 tags:
   - reference
 ---
