@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.dominio
-description: Chooses the weight according to the real subset of the validation.
+description: "Chooses the weight according to the real subset of the validation."
 tags:
   - reference
 ---

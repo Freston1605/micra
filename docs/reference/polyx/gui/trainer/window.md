@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.window
-description: Main window of the Trainer. Sidebar with 9 items + pages on the right.
+description: "Main window of the Trainer. Sidebar with 9 items + pages on the right."
 tags:
   - reference
 ---

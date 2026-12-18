@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.dataset
-description: Page 2 — Dataset. Loads data.yaml, validates the structure, preview, auto-split.
+description: "Page 2 — Dataset. Loads data.yaml, validates the structure, preview, auto-split."
 tags:
   - reference
 ---

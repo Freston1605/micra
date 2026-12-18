@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.augmentation
-description: Page 4 — `Augmentation`. Presets (`Light`/`Medium`/`Strong`) + manual sliders.
+description: "Page 4 — `Augmentation`. Presets (`Light`/`Medium`/`Strong`) + manual sliders."
 tags:
   - reference
 ---

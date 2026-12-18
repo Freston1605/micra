@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.parameters
-description: Page 3 — `Parámetros`: training parameters.
+description: "Page 3 — `Parámetros`: training parameters."
 tags:
   - reference
 ---

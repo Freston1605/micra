@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.model
-description: Page 1 — `Modelo`. Quick preset + family (v8/v11) + size + custom weights.
+description: "Page 1 — `Modelo`. Quick preset + family (v8/v11) + size + custom weights."
 tags:
   - reference
 ---

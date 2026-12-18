@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.state
-description: Shared state of the Trainer across all the pages.
+description: "Shared state of the Trainer across all the pages."
 tags:
   - reference
 ---

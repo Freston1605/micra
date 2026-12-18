@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages._base
-description: Base page of the Trainer (header with icon+title, not a number).
+description: "Base page of the Trainer (header with icon+title, not a number)."
 tags:
   - reference
 ---

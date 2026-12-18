@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.compare
-description: Page 7 — `Comparar`. Table of all the previous runs with their metrics.
+description: "Page 7 — `Comparar`. Table of all the previous runs with their metrics."
 tags:
   - reference
 ---

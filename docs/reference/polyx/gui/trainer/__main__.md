@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.__main__
-description: Enables `python -m polyx.gui.trainer`.
+description: "Enables `python -m polyx.gui.trainer`."
 tags:
   - reference
 ---

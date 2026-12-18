@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.summary
-description: Page 9 — `Informe`: HTML report of the training.
+description: "Page 9 — `Informe`: HTML report of the training."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.export
-description: Page 8 — `Exportar`. Converts the model to ONNX, TensorRT, TFLite, CoreML.
+description: "Page 8 — `Exportar`. Converts the model to ONNX, TensorRT, TFLite, CoreML."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.hw
-description: Hardware detection and imgsz / batch recommendations.
+description: "Hardware detection and imgsz / batch recommendations."
 tags:
   - reference
 ---

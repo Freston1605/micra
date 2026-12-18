@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer
-description: Module 3 — Trainer. Trains YOLO v8/v11 models with live curves.
+description: "Module 3 — Trainer. Trains YOLO v8/v11 models with live curves."
 tags:
   - reference
 ---

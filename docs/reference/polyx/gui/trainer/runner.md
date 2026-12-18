@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.runner
-description: Background training thread with Ultralytics YOLO.
+description: "Background training thread with Ultralytics YOLO."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.train
-description: Page 5 — `Entrenar`. Control + tabs (`Métricas en vivo` · `Curvas` · `Log`).
+description: "Page 5 — `Entrenar`. Control + tabs (`Métricas en vivo` · `Curvas` · `Log`)."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages.evaluate
-description: Validation of a .pt model over a YOLO dataset.
+description: "Validation of a .pt model over a YOLO dataset."
 tags:
   - reference
 ---

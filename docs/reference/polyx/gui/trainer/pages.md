@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.trainer.pages
-description: Pages of the Trainer: one module per step of the training workflow.
+description: "Pages of the Trainer: one module per step of the training workflow."
 tags:
   - reference
 ---
