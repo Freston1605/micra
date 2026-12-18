@@ -87,10 +87,10 @@ def paintEvent(self, e)
 
 Paints the whole field in one pass: objective, particles, sweep, boxes, scale.
 
-The field is the largest square the panel fits with an 18 px margin, and
-everything after the background is clipped to that circle so drift cannot
-leak past the ring. Particles are drawn back plane first, the sweep only
-during its segment of the cycle, and each detection box appears as the
+The field is the largest square the panel fits with an 18 px total margin.
+The reticle, particles, sweep and boxes are clipped to that circle, so drift
+cannot leak past the ring. Particles are drawn back plane first, the sweep
+only during its segment of the cycle, and each detection box appears as the
 sweep reaches its height; labels are placed largest first and any that would
 overlap one already placed is dropped. The scale bar sits inside the circle
 on a translucent plate because at this radius a corner position falls

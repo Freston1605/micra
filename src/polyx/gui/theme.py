@@ -628,9 +628,9 @@ def mingle(a: str, b: str, t: float) -> str:
 def with_alpha(color: str, alpha: int) -> QColor:
     """Returns ``color`` as a `QColor` with ``alpha`` clamped to the 0-255 range.
 
-    Painters use it for every translucent stroke and fill — halos, detection boxes,
-    the sweep band, the scale plate — where the value is computed from a phase
-    fraction and can therefore leave the valid range by rounding.
+    The microscope panel uses it for the translucent strokes and fills whose alpha
+    it computes — among them the sweep band, detection boxes, labels and the scale
+    plate — so an out-of-range value is clamped before painting.
     """
     c = QColor(color)
     c.setAlpha(max(0, min(255, alpha)))
