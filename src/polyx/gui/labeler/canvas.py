@@ -150,6 +150,12 @@ class BboxCanvas(QWidget):
         )
 
     def resizeEvent(self, ev):
+        """Refits the image to the new widget size.
+
+        The keep-zoom preference is left untouched: only the scale and offset
+        change, so the next image of a similar size inherits this fitted
+        framing instead of the zoom the operator had set before.
+        """
         self._fit_to_window()
         super().resizeEvent(ev)
 
@@ -177,6 +183,13 @@ class BboxCanvas(QWidget):
 
     # ── Painting ─────────────────────────────────────────────
     def paintEvent(self, _ev):
+        """Draws the image, the boxes of the current editor and the live gesture.
+
+        Box coordinates come from the editor in image pixels and are mapped to
+        widget pixels with ``_i2w``. During a draw the last box of the editor
+        is the provisional one and is painted dashed; handles appear only for
+        the selection, and never while a draw is in progress.
+        """
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.fillRect(self.rect(), QColor(T.BG_SOFT))
@@ -263,6 +276,15 @@ class BboxCanvas(QWidget):
         return HANDLE_TOLERANCE_PX / self._scale
 
     def mousePressEvent(self, ev: QMouseEvent):
+        """Selects, starts a draw or a resize, arms a move, or starts a pan.
+
+        The middle button pans. A right click gives the box under the pointer
+        the active class, which the core records as one undo entry. A left
+        click outside every box begins a draw, a click on a handle begins a
+        resize, and a click inside a box only arms a move: the move starts
+        once the pointer travels, so selecting a box does not shift it by the
+        few pixels the press may drift.
+        """
         editor = self.state.current_editor
         if self._pixmap is None or editor is None:
             return
@@ -300,6 +322,14 @@ class BboxCanvas(QWidget):
             self.update()
 
     def mouseMoveEvent(self, ev: QMouseEvent):
+        """Pans, advances the active gesture, or updates the pointer cursor.
+
+        Gesture coordinates are image pixels, converted from the widget
+        position. An armed move becomes a real move only after the pointer
+        travels more than the drag threshold in widget pixels. With no gesture
+        running the cursor tells what a press would hit: a resize handle, a
+        movable box or empty space.
+        """
         pos = self._pos(ev)
         if self._panning and self._pan_start is not None:
             delta = pos - self._pan_start
@@ -334,6 +364,14 @@ class BboxCanvas(QWidget):
             self._update_cursor(img_pt)
 
     def mouseReleaseEvent(self, ev: QMouseEvent):
+        """Finishes the gesture in progress and reports its outcome.
+
+        The editor settles the geometry and says whether it committed. A
+        committed draw emits ``box_drawn``; a box refused for being too small
+        emits ``box_rejected`` with its side in pixels, so the window can
+        explain the disappearance instead of dropping the mark silently.
+        Releasing the middle button only ends the pan.
+        """
         if ev.button() == Qt.MiddleButton:
             self._panning = False
             return
@@ -379,6 +417,12 @@ class BboxCanvas(QWidget):
             self.setCursor(Qt.CrossCursor)
 
     def wheelEvent(self, ev: QWheelEvent):
+        """Zooms one 1.15 step per notch around the pointer, clamped to 0.05–50.
+
+        The image point under the cursor stays under it. The zoom counts as
+        the operator's own, so when ``keep_zoom`` is on the next image of a
+        similar size keeps this framing instead of being fitted again.
+        """
         if self._pixmap is None:
             return
         pos = self._pos(ev)
@@ -400,6 +444,13 @@ class BboxCanvas(QWidget):
 
     # ── Keyboard ─────────────────────────────────────────────
     def keyPressEvent(self, ev: QKeyEvent):
+        """Maps the editing keys and forwards every other key to the base class.
+
+        Delete or Backspace removes the selection, 1-9 pick a class, Space
+        declares the image reviewed and moves to the next one — the gesture
+        for the empty plates, which are the majority — F reframes, Ctrl+Z and
+        Ctrl+Y undo and redo, Ctrl+S saves, and the arrows navigate.
+        """
         key = ev.key()
         mod = ev.modifiers()
 
