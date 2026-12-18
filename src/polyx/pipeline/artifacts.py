@@ -32,14 +32,34 @@ class ArtifactLayout:
 
     @property
     def config(self) -> Path:
+        """The execution configuration the run was started with, paths included.
+
+        Written once, before the fit begins, so the declared inputs can be read
+        back without the source tree. The protocol inside it is written on its
+        own as ``resolved_protocol``.
+        """
         return self.root / "config.yaml"
 
     @property
     def resolved_protocol(self) -> Path:
+        """The training protocol alone, exactly as it was handed to the adapter.
+
+        The fields that decide the fit — epochs, batch, learning rate,
+        augmentation, seed and the validation split — split out of ``config``
+        so two runs can be compared without reading past the paths.
+        """
         return self.root / "resolved_protocol.yaml"
 
     @property
     def provenance(self) -> Path:
+        """The git commit, dataset hashes and dataset audit the execution used.
+
+        Published after the metrics, so the published numbers can be tied to
+        the bytes they were computed from. The hashes are the ones measured
+        when the dataset was prepared, not the ones an import manifest
+        recorded. The initialization weights are not here: they are recorded in
+        ``training_state.json`` and ``execution_identity.json``.
+        """
         return self.root / "provenance.json"
 
     @property
@@ -49,6 +69,12 @@ class ArtifactLayout:
 
     @property
     def training_state(self) -> Path:
+        """The published fit record: precision, device, verified weights and stop reason.
+
+        Written immediately before ``metrics`` during publication, so a crash
+        between the two leaves the fit facts readable instead of forcing them
+        to be inferred from a partial run.
+        """
         return self.root / "training_state.json"
 
     @property
@@ -63,26 +89,50 @@ class ArtifactLayout:
 
     @property
     def metrics(self) -> Path:
+        """The final metrics of the kept epoch, including the selection value.
+
+        Computed by re-validating the kept checkpoint rather than copied from
+        the last training epoch, so the numbers describe the weights that were
+        published.
+        """
         return self.root / "metrics.json"
 
     @property
     def report(self) -> Path:
+        """The Markdown report rendered from the published metrics and fit record.
+
+        A readable view of artifacts that already exist; the report adds no
+        measurement of its own.
+        """
         return self.root / "report.md"
 
     @property
     def logs_dir(self) -> Path:
+        """The directory the run's logs are written to; ``create`` makes it."""
         return self.root / "logs"
 
     @property
     def checkpoints(self) -> Path:
+        """The directory holding every checkpoint of the run; ``create`` makes it."""
         return self.root / "checkpoints"
 
     @property
     def training_log(self) -> Path:
+        """The append-only event log of the run, inside ``logs_dir``.
+
+        Lines are appended, never rewritten, so a resumed execution keeps the
+        record of the attempts before it.
+        """
         return self.logs_dir / "training.log"
 
     @property
     def best_checkpoint(self) -> Path:
+        """The kept weights, exported by the family after the kept epoch is re-validated.
+
+        The file is in the family's own format: the Ultralytics adapters write
+        their own checkpoint and Mask R-CNN a marked payload, so a later reader
+        loads it without the training code.
+        """
         return self.checkpoints / "best.pt"
 
     @property
