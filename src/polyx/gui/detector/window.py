@@ -80,6 +80,16 @@ class SidebarButton(QPushButton):
 
 # ────────────────────────────────────────────────────────────────────
 class DetectorWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
+    """Main window of the Detector: a nine-entry sidebar and the page stack it drives.
+
+    The window owns the shared :class:`DetectorState` and one instance of each
+    page, each wrapped in a scroll area. The sidebar group is exclusive, so one
+    page is always current, and the footer label mirrors the run signals:
+    running, finished, stopped and error, each in its own colour. Those
+    connections are made once, because a language change rebuilds the widgets
+    but not the window object.
+    """
+
     def __init__(self):
         super().__init__()
         i18n_qt.activate()

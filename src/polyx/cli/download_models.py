@@ -80,6 +80,14 @@ def download(url: str, dest: Path, *, expected_sha256: str) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Downloads the weights named by ``--model`` once the required arguments pass.
+
+    ``--url`` and ``--sha256`` are checked before any filesystem or network
+    work, and either missing prints its message on stderr and returns 2. An
+    existing destination is kept unless ``--force`` is given. A failed or
+    mismatched download prints the error and returns 1, leaving no ``.part``
+    file behind.
+    """
     parser = argparse.ArgumentParser(description=_("Download MICRA model weights"))
     parser.add_argument("--model", default=DEFAULT_NAME, help=_("output filename"))
     parser.add_argument("--url", default=None, help=_("download URL from the release or Zenodo"))
