@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer.window
-description: Main window of the Viewer — canvas (left) | control panel (right).
+description: "Main window of the Viewer — canvas (left) | control panel (right)."
 tags:
   - reference
 ---

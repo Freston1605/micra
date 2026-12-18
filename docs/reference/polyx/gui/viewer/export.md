@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer.export
-description: The Viewer's exported sizes — the measured particle, formatted.
+description: "The Viewer's exported sizes — the measured particle, formatted."
 tags:
   - reference
 ---

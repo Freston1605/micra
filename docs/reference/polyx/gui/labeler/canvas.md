@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.labeler.canvas
-description: Interactive canvas to draw and edit YOLO bounding boxes.
+description: "Interactive canvas to draw and edit YOLO bounding boxes."
 tags:
   - reference
 ---

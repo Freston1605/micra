@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.labeler.window
-description: Main window of the Labeller — 3 panels: list | canvas | classes.
+description: "Main window of the Labeller — 3 panels: list | canvas | classes."
 tags:
   - reference
 ---

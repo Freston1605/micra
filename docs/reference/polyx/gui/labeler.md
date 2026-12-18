@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.labeler
-description: Module 4 — YOLO Labeller.
+description: "Module 4 — YOLO Labeller."
 tags:
   - reference
 ---

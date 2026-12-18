@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer
-description: Module 5 — Viewer with μm/pixel calibration.
+description: "Module 5 — Viewer with μm/pixel calibration."
 tags:
   - reference
 ---

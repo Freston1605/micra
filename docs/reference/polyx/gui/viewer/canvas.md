@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer.canvas
-description: Viewer canvas — image + detection overlays + calibration modes.
+description: "Viewer canvas — image + detection overlays + calibration modes."
 tags:
   - reference
 ---

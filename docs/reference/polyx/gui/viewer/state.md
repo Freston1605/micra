@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer.state
-description: Viewer state — image, μm/px calibration, detections.
+description: "Viewer state — image, μm/px calibration, detections."
 tags:
   - reference
 ---

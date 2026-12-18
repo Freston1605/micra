@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.labeler.state
-description: Labeller state — images, annotations, review policy and persistence.
+description: "Labeller state — images, annotations, review policy and persistence."
 tags:
   - reference
 ---

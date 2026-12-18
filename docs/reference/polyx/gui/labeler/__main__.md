@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.labeler.__main__
-description: Entry point: python -m polyx.gui.labeler
+description: "Entry point: python -m polyx.gui.labeler"
 tags:
   - reference
 ---

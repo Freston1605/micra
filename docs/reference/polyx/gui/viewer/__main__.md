@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.viewer.__main__
-description: Entry point: python -m polyx.gui.viewer
+description: "Entry point: python -m polyx.gui.viewer"
 tags:
   - reference
 ---
