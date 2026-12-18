@@ -54,6 +54,16 @@ def _hint(text: str) -> QLabel:
 
 
 class ParametersPage(TrainerPage):
+    """Shows the training parameters, with a hint beside every field.
+
+    Each widget writes straight into `state.params` on change, and the first
+    manual edit switches the preset to `Custom` and emits `model_changed`. The
+    GPU panel is the only part that reads the hardware: it can set imgsz to the
+    largest value the card fits, suggest a batch for the remaining VRAM, or
+    apply the full order (imgsz, then batch, then AMP, workers and cache) in one
+    click.
+    """
+
     PAGE_ICON = "ajustes"
     PAGE_TITLE = lazy("Training parameters")
     PAGE_DESCRIPTION = lazy(

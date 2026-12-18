@@ -1,8 +1,9 @@
 """Page 9 — `Informe`: HTML report of the training.
 
-Generates a self-contained .html with curves, final metrics, parameters
-used and a gallery of the figures produced by Ultralytics (results.png,
-confusion_matrix, PR_curve, F1_curve, etc.).
+Generates a self-contained .html with the final metrics, the figures
+Ultralytics produced (results.png, confusion_matrix, PR_curve, F1_curve,
+etc.) and the references. It embeds no parameters table and no curves of its
+own: those live in the run folder the page reads.
 """
 
 from __future__ import annotations
@@ -202,6 +203,14 @@ class _ReportWorker(QThread):
 
 
 class ReportPage(TrainerPage):
+    """Shows the report page: builds a self-contained HTML report for one run.
+
+    The run combo is refilled from `runs_train/` on every refresh and preselects
+    the run the Trainer just finished. Generating runs in a worker thread and
+    writes the HTML next to the run's own files unless another path is picked;
+    the curves are inlined as base64 so the file survives being moved or mailed.
+    """
+
     PAGE_ICON = "reporte"
     PAGE_TITLE = lazy("Training report")
     PAGE_DESCRIPTION = lazy(
