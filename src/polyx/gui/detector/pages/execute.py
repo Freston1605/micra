@@ -93,7 +93,7 @@ class RunPage(DetectorPage):
     )
 
     def refresh(self):
-        """When entering the page, recompute what the tiling will do with the batch."""
+        """Recompute the tiling warning when the window refreshes the page for retranslation."""
         self._refresh_warning_tiling()
 
     def _refresh_warning_tiling(self):

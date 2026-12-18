@@ -49,6 +49,7 @@ Rebuilds the error table from the current filter values.
 Each row is taken from the match the run already computed instead of
 re-matching the boxes here: applying a different rule (box IoU on a run
 that matched masks, for instance) would list errors the run never
-counted. An image whose match carries no identity cannot be listed, so
-the page counts it separately and explains the gap above the table,
-rather than showing an empty table for a run that did find errors.
+counted. An image whose match carries no identity but records error counts
+cannot be listed, so the page counts it separately and explains the gap
+above the table, rather than showing an empty table for a run that did
+find errors.

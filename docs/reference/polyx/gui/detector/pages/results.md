@@ -48,9 +48,8 @@ Every figure is summed with ``Score.from_decision`` over the match the
 run already stored, so no box is compared twice and the table agrees
 with the cards. An empty batch leaves the cards and the scores at their
 dash instead of reporting a measured zero, which matters because a
-retranslation refreshes the page while it is still empty. F1, precision
-and recall also need one image with ground truth and stay as dashes
-without it.
+retranslation refreshes the page while it is still empty. F1, precision, recall and the misclassified count also need one image
+with ground truth and stay as dashes without it.
 
 #### `export_rows`
 

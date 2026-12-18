@@ -312,8 +312,8 @@ Step 3 page: draws the ground truth boxes of one image at a time.
 The image list marks the images that already have a label file, and picking
 another image autosaves the boxes drawn on the one being left — an image
 with no boxes is skipped rather than written empty. Class names come from
-the dataset's own ``classes.txt``, so a second dataset never inherits the
-first one's labels. Saving writes YOLO ``.txt`` lines and creates
+the dataset's own ``classes.txt``, or the study classes when it is absent,
+so a second dataset never inherits the first one's labels. Saving writes YOLO ``.txt`` lines and creates
 ``classes.txt`` only when it is absent, because overwriting it would
 relabel a dataset that annotates other classes. The image being annotated
 is kept in the state, so a language change can rebuild the page on it.

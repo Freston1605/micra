@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 11:25-0300\n"
+"POT-Creation-Date: 2026-12-18 11:29-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1394,7 +1394,7 @@ msgstr "Predicciones: %(count)d"
 msgid "·  %(verdict)s"
 msgstr "·  %(verdict)s"
 
-#: src/polyx/gui/detector/pages/results.py:648 src/polyx/gui/detector/review_dialog.py:299
+#: src/polyx/gui/detector/pages/results.py:647 src/polyx/gui/detector/review_dialog.py:299
 #: src/polyx/gui/viewer/window.py:974 src/polyx/gui/viewer/window.py:1034
 msgid "Error"
 msgstr "Error"
@@ -1605,14 +1605,14 @@ msgstr "Clase Pred"
 msgid "Conf"
 msgstr "Conf"
 
-#: src/polyx/gui/detector/pages/errors.py:213
+#: src/polyx/gui/detector/pages/errors.py:214
 #, python-format
 msgid "%(count)d error"
 msgid_plural "%(count)d errors"
 msgstr[0] "%(count)d error"
 msgstr[1] "%(count)d errores"
 
-#: src/polyx/gui/detector/pages/errors.py:216
+#: src/polyx/gui/detector/pages/errors.py:217
 #, python-format
 msgid ""
 "%(count)d image has ground truth and error counts, but the folder does not record which box was "
@@ -2866,32 +2866,32 @@ msgstr ""
 "Abre la imagen seleccionada en el Visor con estas mismas detecciones, numeradas. Allí cada "
 "partícula muestra sobre qué se midió y si es fibra o fragmento — sin volver a pasar el modelo."
 
-#: src/polyx/gui/detector/pages/results.py:333
+#: src/polyx/gui/detector/pages/results.py:332
 msgid "Re-reading ground truth…"
 msgstr "Releyendo ground truth…"
 
-#: src/polyx/gui/detector/pages/results.py:333 src/polyx/gui/labeler/window.py:478
+#: src/polyx/gui/detector/pages/results.py:332 src/polyx/gui/labeler/window.py:478
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/polyx/gui/detector/pages/results.py:334 src/polyx/gui/detector/pages/results.py:355
+#: src/polyx/gui/detector/pages/results.py:333 src/polyx/gui/detector/pages/results.py:354
 msgid "Reload GT"
 msgstr "Recargar GT"
 
-#: src/polyx/gui/detector/pages/results.py:638
+#: src/polyx/gui/detector/pages/results.py:637
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
-#: src/polyx/gui/detector/pages/results.py:638
+#: src/polyx/gui/detector/pages/results.py:637
 msgid "CSV (*.csv)"
 msgstr "CSV (*.csv)"
 
-#: src/polyx/gui/detector/pages/results.py:111 src/polyx/gui/detector/pages/results.py:262
+#: src/polyx/gui/detector/pages/results.py:111 src/polyx/gui/detector/pages/results.py:261
 #, python-format
 msgid "Precision (%(criterion)s):  —"
 msgstr "Precisión (%(criterion)s):  —"
 
-#: src/polyx/gui/detector/pages/results.py:112 src/polyx/gui/detector/pages/results.py:268
+#: src/polyx/gui/detector/pages/results.py:112 src/polyx/gui/detector/pages/results.py:267
 #, python-format
 msgid "Recall (%(criterion)s):  —"
 msgstr "Recall (%(criterion)s):  —"
@@ -2900,11 +2900,11 @@ msgstr "Recall (%(criterion)s):  —"
 msgid "Pred"
 msgstr "Pred"
 
-#: src/polyx/gui/detector/pages/results.py:329
+#: src/polyx/gui/detector/pages/results.py:328
 msgid "There are no results to recompute: run the detection first."
 msgstr "No hay resultados que recalcular: ejecuta primero la detección."
 
-#: src/polyx/gui/detector/pages/results.py:366
+#: src/polyx/gui/detector/pages/results.py:365
 #, python-format
 msgid ""
 "✓ %(count)s image with different ground truth: %(items)s. Metrics and control images updated; "
@@ -2919,69 +2919,69 @@ msgstr[1] ""
 "✓ %(count)s imágenes con ground truth distinto: %(items)s. Métricas e imágenes de control "
 "actualizadas; ya puedes generar el informe."
 
-#: src/polyx/gui/detector/pages/results.py:372
+#: src/polyx/gui/detector/pages/results.py:371
 #, python-format
 msgid "✓ Reviewed %(count)s images: no .txt changed since the run. There was nothing to recompute."
 msgstr ""
 "✓ Revisadas %(count)s imágenes: ningún .txt cambió respecto a la corrida. No había nada que "
 "recalcular."
 
-#: src/polyx/gui/detector/pages/results.py:380
+#: src/polyx/gui/detector/pages/results.py:379
 msgid "Cancelled halfway: press again to finish."
 msgstr "Se canceló a mitad: vuelve a pulsar para terminar."
 
-#: src/polyx/gui/detector/pages/results.py:440
+#: src/polyx/gui/detector/pages/results.py:439
 #, python-format
 msgid "%(model)s — conf %(threshold)s: F1 %(f1)s (%(criterion)s; P %(precision)s / R %(recall)s)."
 msgstr "%(model)s — conf %(threshold)s: F1 %(f1)s (%(criterion)s; P %(precision)s / R %(recall)s)."
 
-#: src/polyx/gui/detector/pages/results.py:601 src/polyx/gui/report/figures.py:244
+#: src/polyx/gui/detector/pages/results.py:600 src/polyx/gui/report/figures.py:244
 msgid "Equivalent diameter (μm)"
 msgstr "Diámetro equivalente (μm)"
 
-#: src/polyx/gui/detector/pages/results.py:602 src/polyx/gui/report/figures.py:233
+#: src/polyx/gui/detector/pages/results.py:601 src/polyx/gui/report/figures.py:233
 #: src/polyx/gui/report/figures.py:245
 msgid "Frequency"
 msgstr "Frecuencia"
 
-#: src/polyx/gui/detector/pages/results.py:603
+#: src/polyx/gui/detector/pages/results.py:602
 msgid "Size distribution by class"
 msgstr "Distribución de tamaños por clase"
 
-#: src/polyx/gui/detector/pages/results.py:672 src/polyx/gui/detector/pages/results.py:689
-#: src/polyx/gui/detector/pages/results.py:696
+#: src/polyx/gui/detector/pages/results.py:671 src/polyx/gui/detector/pages/results.py:688
+#: src/polyx/gui/detector/pages/results.py:695
 msgid "Review"
 msgstr "Revisar"
 
-#: src/polyx/gui/detector/pages/results.py:672
+#: src/polyx/gui/detector/pages/results.py:671
 msgid "Select a row from the table below first."
 msgstr "Selecciona primero una fila de la tabla de abajo."
 
-#: src/polyx/gui/detector/pages/results.py:689
+#: src/polyx/gui/detector/pages/results.py:688
 msgid "That image has no detections to review."
 msgstr "Esa imagen no tiene detecciones que revisar."
 
-#: src/polyx/gui/detector/pages/results.py:259
+#: src/polyx/gui/detector/pages/results.py:258
 #, python-format
 msgid "Precision (%(criterion)s):  %(value).3f"
 msgstr "Precisión (%(criterion)s):  %(value).3f"
 
-#: src/polyx/gui/detector/pages/results.py:265
+#: src/polyx/gui/detector/pages/results.py:264
 #, python-format
 msgid "Recall (%(criterion)s):  %(value).3f"
 msgstr "Recall (%(criterion)s):  %(value).3f"
 
-#: src/polyx/gui/detector/pages/results.py:365
+#: src/polyx/gui/detector/pages/results.py:364
 #, python-format
 msgid " and %(count)s more"
 msgstr " y %(count)s más"
 
-#: src/polyx/gui/detector/pages/results.py:376
+#: src/polyx/gui/detector/pages/results.py:375
 #, python-format
 msgid "(%(count)s with no control .txt.)"
 msgstr "(%(count)s sin .txt de control.)"
 
-#: src/polyx/gui/detector/pages/results.py:484
+#: src/polyx/gui/detector/pages/results.py:483
 #, python-format
 msgid ""
 "➜ Each model prefers a different threshold. Use %(threshold).2f for both (mean F1 %(mean).3f, "
@@ -2992,7 +2992,7 @@ msgstr ""
 "%(mean).3f, %(criterion)s): es el mismo punto de operación y la comparación queda limpia. "
 "Cámbialo en Parámetros y vuelve a Ejecutar."
 
-#: src/polyx/gui/detector/pages/results.py:455
+#: src/polyx/gui/detector/pages/results.py:454
 #, python-format
 msgid ""
 "%(sign)s %(head)s  Its best threshold is %(threshold).2f: F1 %(f1b).3f (%(delta)+.3f), P "
@@ -3001,7 +3001,7 @@ msgstr ""
 "%(sign)s %(head)s  Su mejor umbral es %(threshold).2f: F1 %(f1b).3f (%(delta)+.3f), P %(pb).3f /"
 " R %(rb).3f."
 
-#: src/polyx/gui/detector/pages/results.py:471
+#: src/polyx/gui/detector/pages/results.py:470
 #, python-format
 msgid ""
 "✓ %(head)s  It is the best in the explored range; below %(threshold)g there are no computed "
@@ -3010,7 +3010,7 @@ msgstr ""
 "✓ %(head)s  Es el mejor del rango explorado; por debajo de %(threshold)g no hay detecciones "
 "calculadas y no se recuperan filtrando."
 
-#: src/polyx/gui/detector/pages/results.py:495
+#: src/polyx/gui/detector/pages/results.py:494
 #, python-format
 msgid ""
 "➜ Change the confidence to %(threshold).2f in Parameters and run again before generating the "
@@ -3019,22 +3019,22 @@ msgstr ""
 "➜ Cambia la confianza a %(threshold).2f en Parámetros y vuelve a Ejecutar antes de generar el "
 "informe."
 
-#: src/polyx/gui/detector/pages/results.py:502
+#: src/polyx/gui/detector/pages/results.py:501
 #, python-format
 msgid "➜ Confidence %(threshold)g is already a good operating point. You can generate the report."
 msgstr "➜ La confianza %(threshold)g ya es el punto de operación bueno. Puedes generar el informe."
 
-#: src/polyx/gui/detector/pages/results.py:612 src/polyx/gui/trainer/pages/train.py:106
+#: src/polyx/gui/detector/pages/results.py:611 src/polyx/gui/trainer/pages/train.py:106
 #, python-format
 msgid "matplotlib is not available: %(error)s"
 msgstr "matplotlib no disponible: %(error)s"
 
-#: src/polyx/gui/detector/pages/results.py:648
+#: src/polyx/gui/detector/pages/results.py:647
 #, python-format
 msgid "Could not save: %(error)s"
 msgstr "No se pudo guardar: %(error)s"
 
-#: src/polyx/gui/detector/pages/results.py:696
+#: src/polyx/gui/detector/pages/results.py:695
 #, python-format
 msgid "Could not open the Viewer: %(error)s"
 msgstr "No se pudo abrir el Visor: %(error)s"

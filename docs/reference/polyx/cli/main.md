@@ -31,5 +31,5 @@ Dispatches the first argument to a command module and returns its exit code.
 that command module and asks it for its own ``--help``. Any other first
 token must be a key of ``_COMMANDS``, and the remaining arguments are handed
 to the command's ``main`` unchanged. ``gui`` is routed through
-``_launch_gui`` so Qt is imported only on that path. An unknown command
-prints the error on stderr and returns 2.
+``_launch_gui``, so dispatching a headless command never imports Qt on its
+own. An unknown command prints the error on stderr and returns 2.

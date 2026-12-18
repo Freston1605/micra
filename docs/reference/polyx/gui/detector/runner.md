@@ -49,7 +49,7 @@ def run(self)
 Loads the active models and runs the engine, emitting what the pages follow.
 
 No active model or no selected image ends the thread through ``failed``
-before anything is created on disk. The previous review is cleared only
+before any run folder is created. The previous review is cleared only
 once the models load and the run folder exists, so a preflight failure
 leaves the earlier results on screen, and the active models are
 snapshotted in dense order so streamed results can still be labelled if

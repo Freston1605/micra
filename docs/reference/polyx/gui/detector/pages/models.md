@@ -30,8 +30,8 @@ placeholder keeps ``alias_generated`` set so the display can translate it. A
 path that does not exist or does not end in ``.pt`` is stored as empty and
 the card says so; a stored path is not loaded yet, the runner does that on
 the first run. Every change emits ``models_changed``. The quick-load card
-fills slot 1 with the bundled ``bestdetectormedium.pt`` when that file is
-present.
+fills slot 1 with ``bestdetectormedium.pt`` from the per-user models
+directory when that file is present.
 
 #### Methods
 
