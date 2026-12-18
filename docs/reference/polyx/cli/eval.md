@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.eval
-description: Headless evaluation CLI for Poly-X models.
+description: "Headless evaluation CLI for Poly-X models."
 tags:
   - reference
 ---

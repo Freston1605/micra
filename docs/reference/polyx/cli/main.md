@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.main
-description: Unified MICRA command-line entry point (``micra``, legacy ``polyx``).
+description: "Unified MICRA command-line entry point (``micra``, legacy ``polyx``)."
 tags:
   - reference
 ---

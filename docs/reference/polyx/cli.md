@@ -1,6 +1,6 @@
 ---
 title: polyx.cli
-description: Poly-X command-line tools.
+description: "Poly-X command-line tools."
 tags:
   - reference
 ---

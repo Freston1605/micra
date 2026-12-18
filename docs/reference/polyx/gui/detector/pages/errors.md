@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.errors
-description: Page 7 — `Errores` (False Positives / False Negatives / Misclassified).
+description: "Page 7 — `Errores` (False Positives / False Negatives / Misclassified)."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.window
-description: Main window of the Detector — sidebar on the left + pages on the right.
+description: "Main window of the Detector — sidebar on the left + pages on the right."
 tags:
   - reference
 ---

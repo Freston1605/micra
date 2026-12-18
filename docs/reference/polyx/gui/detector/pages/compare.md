@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.compare
-description: Page 8 — Comparing models against each other (summary table + per-image).
+description: "Page 8 — Comparing models against each other (summary table + per-image)."
 tags:
   - reference
 ---

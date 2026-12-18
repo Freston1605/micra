@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.download_models
-description: Download MICRA model weights into the user data directory.
+description: "Download MICRA model weights into the user data directory."
 tags:
   - reference
 ---

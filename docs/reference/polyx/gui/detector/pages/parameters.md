@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.parameters
-description: Page 4 — Inference parameters + optical calibration + filters.
+description: "Page 4 — Inference parameters + optical calibration + filters."
 tags:
   - reference
 ---

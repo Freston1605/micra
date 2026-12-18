@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.report
-description: Page 9 — Detection report in HTML.
+description: "Page 9 — Detection report in HTML."
 tags:
   - reference
 ---

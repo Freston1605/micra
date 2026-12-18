@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.detect
-description: Headless batch detection CLI for Poly-X.
+description: "Headless batch detection CLI for Poly-X."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.results
-description: Page 6 — `Resultados`. Large KPIs + size histogram + per-image table.
+description: "Page 6 — `Resultados`. Large KPIs + size histogram + per-image table."
 tags:
   - reference
 ---

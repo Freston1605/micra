@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.runner
-description: Qt adapter around the canonical, Qt-free detection engine.
+description: "Qt adapter around the canonical, Qt-free detection engine."
 tags:
   - reference
 ---

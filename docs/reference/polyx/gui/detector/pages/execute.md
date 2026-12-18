@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.execute
-description: Page 5 — `Ejecutar`. Starts the inference in the background and shows previews.
+description: "Page 5 — `Ejecutar`. Starts the inference in the background and shows previews."
 tags:
   - reference
 ---

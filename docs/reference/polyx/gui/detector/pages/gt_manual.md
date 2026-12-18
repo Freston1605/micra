@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.gt_manual
-description: Page 3 — `GT manual`.
+description: "Page 3 — `GT manual`."
 tags:
   - reference
 ---

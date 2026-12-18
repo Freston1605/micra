@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.models
-description: Page 1 — `Modelos`. Up to 3 .pt slots + quick load.
+description: "Page 1 — `Modelos`. Up to 3 .pt slots + quick load."
 tags:
   - reference
 ---

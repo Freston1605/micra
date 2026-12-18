@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.report
-description: Generate an HTML report from a canonical detection run folder.
+description: "Generate an HTML report from a canonical detection run folder."
 tags:
   - reference
 ---

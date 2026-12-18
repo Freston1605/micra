@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.__main__
-description: Enables `python -m polyx.gui.detector`.
+description: "Enables `python -m polyx.gui.detector`."
 tags:
   - reference
 ---

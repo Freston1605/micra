@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector
-description: Module 2 — Detector. Analyzes images with YOLO and generates a detection report.
+description: "Module 2 — Detector. Analyzes images with YOLO and generates a detection report."
 tags:
   - reference
 ---

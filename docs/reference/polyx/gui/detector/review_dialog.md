@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.review_dialog
-description: Full-screen review viewer.
+description: "Full-screen review viewer."
 tags:
   - reference
 ---

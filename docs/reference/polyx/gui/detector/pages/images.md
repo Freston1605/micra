@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages.images
-description: Page 2 — `Imágenes`. File/folder selection + optional GT folder.
+description: "Page 2 — `Imágenes`. File/folder selection + optional GT folder."
 tags:
   - reference
 ---

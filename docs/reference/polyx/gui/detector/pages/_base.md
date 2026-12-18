@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.pages._base
-description: Base page with a numbered, manual-style header.
+description: "Base page with a numbered, manual-style header."
 tags:
   - reference
 ---

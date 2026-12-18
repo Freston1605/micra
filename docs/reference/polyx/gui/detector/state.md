@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.detector.state
-description: Detector state shared by all the pages.
+description: "Detector state shared by all the pages."
 tags:
   - reference
 ---

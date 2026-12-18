@@ -1,6 +1,6 @@
 ---
 title: polyx.cli.train
-description: Headless training CLI for Poly-X.
+description: "Headless training CLI for Poly-X."
 tags:
   - reference
 ---
