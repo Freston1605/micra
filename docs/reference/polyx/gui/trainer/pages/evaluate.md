@@ -25,6 +25,6 @@ Shows the validation page: Ultralytics `val` on any `.pt` and a `data.yaml`.
 
 The dataset field starts with the YAML already loaded in the Trainer, so
 the common case is picking the weights and starting. The run happens in a
-worker thread; the log and the KPI cards are filled from the metrics it
-returns, and the mask cards stay empty when the validator reports no mask
-metrics. An unreadable image size falls back to 640.
+worker thread; its log lines fill the log and the metrics it returns fill
+the KPI cards, with the mask cards staying empty when the validator reports
+no mask metrics. An unparseable imgsz field falls back to 640.

@@ -232,7 +232,7 @@ class AugParams:
 class EpochMetrics:
     """Holds the metrics of one finished epoch, as the training callback read them.
 
-    Losses, precision, recall, both mAP variants and the learning rate are
+    Box loss, precision, recall, both mAP variants and the learning rate are
     copied out of the Ultralytics trainer so the history keeps plain numbers
     after the trainer object is gone.
     """

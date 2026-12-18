@@ -87,7 +87,7 @@ class TrainerPage(QWidget):
         outer.addStretch(1)
 
     def card(self, title: str, icon: str = "") -> tuple[QFrame, QVBoxLayout]:
-        """Adds an empty card frame to the page body and returns it with its layout.
+        """Builds an empty card frame and returns it with its layout.
 
         The frame carries the theme background, rule and corner radius, and the
         layout already has the inner margins and spacing, so a caller only adds

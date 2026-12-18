@@ -70,7 +70,7 @@ class ExportPage(TrainerPage):
     file exists. The chosen format is handed to Ultralytics as its short code,
     and the description under the combo is translated at display time because
     the format table also fixes the code, which is never translated. An
-    unreadable image size falls back to 640 instead of refusing the export.
+    unparseable imgsz field falls back to 640 instead of refusing the export.
     """
 
     PAGE_ICON = "exportar"

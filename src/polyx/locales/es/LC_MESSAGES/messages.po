@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 11:39-0300\n"
+"POT-Creation-Date: 2026-12-18 11:42-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1639,7 +1639,7 @@ msgstr ""
 msgid "(waiting for image)"
 msgstr "(esperando imagen)"
 
-#: src/polyx/gui/detector/pages/execute.py:154 src/polyx/gui/trainer/pages/train.py:182
+#: src/polyx/gui/detector/pages/execute.py:154 src/polyx/gui/trainer/pages/train.py:183
 msgid "Control"
 msgstr "Control"
 
@@ -1647,7 +1647,7 @@ msgstr "Control"
 msgid "Start detection"
 msgstr "Iniciar detección"
 
-#: src/polyx/gui/detector/pages/execute.py:176 src/polyx/gui/trainer/pages/train.py:195
+#: src/polyx/gui/detector/pages/execute.py:176 src/polyx/gui/trainer/pages/train.py:196
 msgid "Stop"
 msgstr "Detener"
 
@@ -1655,7 +1655,7 @@ msgstr "Detener"
 msgid "Review full screen"
 msgstr "Revisar en pantalla grande"
 
-#: src/polyx/gui/detector/pages/execute.py:197 src/polyx/gui/trainer/pages/train.py:205
+#: src/polyx/gui/detector/pages/execute.py:197 src/polyx/gui/trainer/pages/train.py:206
 msgid "Open results folder"
 msgstr "Abrir carpeta de resultados"
 
@@ -1709,7 +1709,7 @@ msgid "Select images in the Images tab."
 msgstr "Selecciona imágenes en la pestaña Imágenes."
 
 #: src/polyx/gui/detector/pages/execute.py:283 src/polyx/gui/detector/pages/execute.py:287
-#: src/polyx/gui/detector/pages/report.py:408 src/polyx/gui/trainer/pages/train.py:435
+#: src/polyx/gui/detector/pages/report.py:408 src/polyx/gui/trainer/pages/train.py:436
 msgid "No results"
 msgstr "Sin resultados"
 
@@ -4974,7 +4974,7 @@ msgstr "[aviso] %(message)s"
 msgid "Augmentation"
 msgstr "Augmentación"
 
-#: src/polyx/gui/trainer/pages/train.py:148 src/polyx/gui/trainer/window.py:31
+#: src/polyx/gui/trainer/pages/train.py:149 src/polyx/gui/trainer/window.py:31
 msgid "Train"
 msgstr "Entrenar"
 
@@ -5419,7 +5419,7 @@ msgid "Box recall"
 msgstr "Exhaustividad de cajas"
 
 #: src/polyx/gui/trainer/pages/evaluate.py:147 src/polyx/gui/trainer/pages/export.py:139
-#: src/polyx/gui/trainer/pages/train.py:293
+#: src/polyx/gui/trainer/pages/train.py:294
 msgid "Log"
 msgstr "Registro"
 
@@ -6087,7 +6087,7 @@ msgstr "Sin results.csv legible."
 msgid "No figures found in the run."
 msgstr "No se encontraron figuras en el run."
 
-#: src/polyx/gui/trainer/pages/train.py:149
+#: src/polyx/gui/trainer/pages/train.py:150
 msgid ""
 "Starts training the model with the configured parameters. You will see live curves, metrics and "
 "the log. You can stop it at any time."
@@ -6099,35 +6099,35 @@ msgstr ""
 msgid "The curves appear here as soon as training completes its first epoch."
 msgstr "Las curvas aparecerán aquí en cuanto el entrenamiento avance la primera época."
 
-#: src/polyx/gui/trainer/pages/train.py:165 src/polyx/gui/trainer/pages/train.py:309
+#: src/polyx/gui/trainer/pages/train.py:166 src/polyx/gui/trainer/pages/train.py:310
 msgid "⌛  Detecting hardware…"
 msgstr "⌛  Detectando hardware…"
 
-#: src/polyx/gui/trainer/pages/train.py:172
+#: src/polyx/gui/trainer/pages/train.py:173
 msgid "Detect again"
 msgstr "Re-detectar"
 
-#: src/polyx/gui/trainer/pages/train.py:185
+#: src/polyx/gui/trainer/pages/train.py:186
 msgid "Start training"
 msgstr "Iniciar entrenamiento"
 
-#: src/polyx/gui/trainer/pages/train.py:216
+#: src/polyx/gui/trainer/pages/train.py:217
 msgid "%v / %m epochs"
 msgstr "%v / %m épocas"
 
-#: src/polyx/gui/trainer/pages/train.py:240
+#: src/polyx/gui/trainer/pages/train.py:241
 msgid "Current epoch"
 msgstr "Época actual"
 
-#: src/polyx/gui/trainer/pages/train.py:247
+#: src/polyx/gui/trainer/pages/train.py:248
 msgid "No improvement"
 msgstr "Sin mejora"
 
-#: src/polyx/gui/trainer/pages/train.py:266
+#: src/polyx/gui/trainer/pages/train.py:267
 msgid "What to look at"
 msgstr "¿Qué mirar?"
 
-#: src/polyx/gui/trainer/pages/train.py:270
+#: src/polyx/gui/trainer/pages/train.py:271
 #, python-format
 msgid ""
 "• <b>mAP@50</b> should RISE and settle near 80–95% for a good model.<br>• <b>Box loss</b> should"
@@ -6138,15 +6138,15 @@ msgstr ""
 "loss</b> debe BAJAR de forma sostenida. Si oscila o sube, baja el lr0.<br>• Si <b>Sin mejora</b>"
 " llega a <b>Patience</b>, el entrenamiento se detendrá solo."
 
-#: src/polyx/gui/trainer/pages/train.py:279
+#: src/polyx/gui/trainer/pages/train.py:280
 msgid "Live metrics"
 msgstr "Métricas en vivo"
 
-#: src/polyx/gui/trainer/pages/train.py:283
+#: src/polyx/gui/trainer/pages/train.py:284
 msgid "Curves"
 msgstr "Curvas"
 
-#: src/polyx/gui/trainer/pages/train.py:472
+#: src/polyx/gui/trainer/pages/train.py:473
 msgid "Training failed"
 msgstr "Falló el entrenamiento"
 
@@ -6154,11 +6154,11 @@ msgstr "Falló el entrenamiento"
 msgid "Epoch"
 msgstr "Época"
 
-#: src/polyx/gui/trainer/pages/train.py:377
+#: src/polyx/gui/trainer/pages/train.py:378
 msgid "Cannot train"
 msgstr "No se puede entrenar"
 
-#: src/polyx/gui/trainer/pages/train.py:378
+#: src/polyx/gui/trainer/pages/train.py:379
 msgid ""
 "Fix these problems before starting training:\n"
 "\n"
@@ -6166,16 +6166,16 @@ msgstr ""
 "Corrige estos problemas antes de iniciar el entrenamiento:\n"
 "\n"
 
-#: src/polyx/gui/trainer/pages/train.py:435
+#: src/polyx/gui/trainer/pages/train.py:436
 msgid "No runs have been generated yet."
 msgstr "Aún no se han generado runs."
 
-#: src/polyx/gui/trainer/pages/train.py:326
+#: src/polyx/gui/trainer/pages/train.py:327
 #, python-format
 msgid "torch %(version)s (%(backend)s %(build)s)"
 msgstr "torch %(version)s (%(backend)s %(build)s)"
 
-#: src/polyx/gui/trainer/pages/train.py:340
+#: src/polyx/gui/trainer/pages/train.py:341
 #, python-format
 msgid ""
 "PyTorch %(version)s was installed <b>WITHOUT CUDA/ROCm</b> — it will train on CPU (very slow). "
@@ -6184,7 +6184,7 @@ msgstr ""
 "PyTorch %(version)s fue instalado <b>SIN CUDA/ROCm</b> — entrenará en CPU (muy lento). Reinstala"
 " la rueda CUDA (ver README.md)."
 
-#: src/polyx/gui/trainer/pages/train.py:345
+#: src/polyx/gui/trainer/pages/train.py:346
 #, python-format
 msgid ""
 "PyTorch %(version)s with ROCm %(build)s but <code>torch.cuda.is_available()</code> = False — "
@@ -6193,7 +6193,7 @@ msgstr ""
 "PyTorch %(version)s con ROCm %(build)s pero <code>torch.cuda.is_available()</code> = False — "
 "revisa drivers AMD / reinicia el equipo."
 
-#: src/polyx/gui/trainer/pages/train.py:351
+#: src/polyx/gui/trainer/pages/train.py:352
 #, python-format
 msgid ""
 "PyTorch %(version)s with CUDA %(build)s but <code>torch.cuda.is_available()</code> = False — "
@@ -6202,21 +6202,21 @@ msgstr ""
 "PyTorch %(version)s con CUDA %(build)s pero <code>torch.cuda.is_available()</code> = False — "
 "revisa drivers NVIDIA / reinicia el equipo."
 
-#: src/polyx/gui/trainer/pages/train.py:323
+#: src/polyx/gui/trainer/pages/train.py:324
 #, python-format
 msgid "free VRAM %(free).1f / %(total).1f GB"
 msgstr "VRAM libre %(free).1f / %(total).1f GB"
 
-#: src/polyx/gui/trainer/pages/train.py:332
+#: src/polyx/gui/trainer/pages/train.py:333
 #, python-format
 msgid "● ERROR probing hardware: %(error)s"
 msgstr "● ERROR al sondear hardware: %(error)s"
 
-#: src/polyx/gui/trainer/pages/train.py:358
+#: src/polyx/gui/trainer/pages/train.py:359
 msgid "● WILL TRAIN ON CPU"
 msgstr "● ENTRENARÁ EN CPU"
 
-#: src/polyx/gui/trainer/pages/train.py:320
+#: src/polyx/gui/trainer/pages/train.py:321
 msgid "● WILL TRAIN ON GPU"
 msgstr "● ENTRENARÁ EN GPU"
 
