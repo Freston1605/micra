@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.dataset
-description: Dataset resolution shared by the audit preflight, the evaluator and the adapters.
+description: "Dataset resolution shared by the audit preflight, the evaluator and the adapters."
 tags:
   - reference
 ---

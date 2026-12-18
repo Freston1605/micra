@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.campaign_app
-description: Hydra multirun entry point for the benchmark campaign.
+description: "Hydra multirun entry point for the benchmark campaign."
 tags:
   - reference
 ---

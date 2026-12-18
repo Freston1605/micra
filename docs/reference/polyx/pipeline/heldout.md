@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.heldout
-description: Score a frozen checkpoint on the held-out test cohort.
+description: "Score a frozen checkpoint on the held-out test cohort."
 tags:
   - reference
 ---

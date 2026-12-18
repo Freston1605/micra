@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.sweep_app
-description: Hydra objective for the real Optuna sweeper multirun.
+description: "Hydra objective for the real Optuna sweeper multirun."
 tags:
   - reference
 ---

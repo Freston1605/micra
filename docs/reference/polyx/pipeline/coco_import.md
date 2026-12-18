@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.coco_import
-description: Import an external CVAT COCO export as the canonical segmentation dataset.
+description: "Import an external CVAT COCO export as the canonical segmentation dataset."
 tags:
   - reference
 ---

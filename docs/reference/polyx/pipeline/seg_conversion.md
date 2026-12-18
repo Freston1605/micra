@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.seg_conversion
-description: Job-time conversion of the canonical COCO mask dataset to YOLO-seg labels.
+description: "Job-time conversion of the canonical COCO mask dataset to YOLO-seg labels."
 tags:
   - reference
 ---

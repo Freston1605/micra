@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.adapters
-description: Model-family adapters under one Lightning loop.
+description: "Model-family adapters under one Lightning loop."
 tags:
   - reference
 ---

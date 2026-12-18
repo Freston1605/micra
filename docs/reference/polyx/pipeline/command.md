@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.command
-description: Headless pipeline command with the local backend.
+description: "Headless pipeline command with the local backend."
 tags:
   - reference
 ---

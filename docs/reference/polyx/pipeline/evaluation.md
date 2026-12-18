@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.evaluation
-description: The one shared evaluator for every model family.
+description: "The one shared evaluator for every model family."
 tags:
   - reference
 ---

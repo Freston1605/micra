@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.masks
-description: Lossless, compact storage for the raster masks a segmenter produces.
+description: "Lossless, compact storage for the raster masks a segmenter produces."
 tags:
   - reference
 ---
@@ -41,6 +41,7 @@ compared by identity and never hashed.
 Method of the class.
 
 ```python
+@classmethod
 def pack(cls, mask: np.ndarray) -> PackedMask
 ```
 

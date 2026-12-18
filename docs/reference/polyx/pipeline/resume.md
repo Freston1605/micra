@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.resume
-description: What an interrupted execution can recover, and from where.
+description: "What an interrupted execution can recover, and from where."
 tags:
   - reference
 ---

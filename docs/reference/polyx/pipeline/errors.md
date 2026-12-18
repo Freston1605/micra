@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.errors
-description: Machine-readable pipeline failures with display-time translation.
+description: "Machine-readable pipeline failures with display-time translation."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.execution
-description: One config-driven training execution on the local backend.
+description: "One config-driven training execution on the local backend."
 tags:
   - reference
 ---

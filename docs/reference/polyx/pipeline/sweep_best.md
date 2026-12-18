@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.sweep_best
-description: Write the best-artifact of a real Optuna multirun.
+description: "Write the best-artifact of a real Optuna multirun."
 tags:
   - reference
 ---

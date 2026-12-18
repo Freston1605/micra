@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.sweep_record
-description: The one persisted record for a sweep trial, and the lease that guards it.
+description: "The one persisted record for a sweep trial, and the lease that guards it."
 tags:
   - reference
 ---

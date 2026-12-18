@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.conf
-description: Hydra configuration tree for the headless pipeline.
+description: "Hydra configuration tree for the headless pipeline."
 tags:
   - reference
 ---

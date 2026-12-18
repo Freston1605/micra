@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.optuna_sweeper
-description: Hydra Optuna sweeper that names the real study trial in every job.
+description: "Hydra Optuna sweeper that names the real study trial in every job."
 tags:
   - reference
 ---

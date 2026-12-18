@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline
-description: Headless, model- and platform-agnostic training pipeline.
+description: "Headless, model- and platform-agnostic training pipeline."
 tags:
   - reference
 ---

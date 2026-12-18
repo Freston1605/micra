@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.config
-description: Hydra composition and validation of one headless training execution.
+description: "Hydra composition and validation of one headless training execution."
 tags:
   - reference
 ---

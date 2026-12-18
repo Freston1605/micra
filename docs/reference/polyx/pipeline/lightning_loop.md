@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.lightning_loop
-description: The one Lightning loop: callbacks, checkpoints and the shared score.
+description: "The one Lightning loop: callbacks, checkpoints and the shared score."
 tags:
   - reference
 ---

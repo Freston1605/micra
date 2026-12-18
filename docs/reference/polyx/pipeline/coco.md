@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.coco
-description: Per-adapter conversion of framework results to the shared COCO currency.
+description: "Per-adapter conversion of framework results to the shared COCO currency."
 tags:
   - reference
 ---

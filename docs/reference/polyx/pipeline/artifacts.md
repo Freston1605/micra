@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.artifacts
-description: The agreed artifact layout of one training execution.
+description: "The agreed artifact layout of one training execution."
 tags:
   - reference
 ---

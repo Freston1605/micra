@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.weights
-description: Resolve a family's weights to a local, hash-verified file.
+description: "Resolve a family's weights to a local, hash-verified file."
 tags:
   - reference
 ---

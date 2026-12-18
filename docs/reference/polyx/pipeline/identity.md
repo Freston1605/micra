@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.identity
-description: The one record that says which training execution a checkpoint belongs to.
+description: "The one record that says which training execution a checkpoint belongs to."
 tags:
   - reference
 ---
@@ -43,6 +43,7 @@ Everything a checkpoint must still match before a resume may use it.
 Method of the class.
 
 ```python
+@classmethod
 def build(cls, config: ExecutionConfig, *, weights: ResolvedWeights, dataset_fingerprint: str) -> ExecutionIdentity
 ```
 
@@ -63,6 +64,7 @@ The JSON form written to the execution and embedded in checkpoints.
 Method of the class.
 
 ```python
+@classmethod
 def from_dict(cls, raw: object) -> ExecutionIdentity | None
 ```
 

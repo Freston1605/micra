@@ -1,6 +1,6 @@
 ---
 title: polyx.pipeline.sweep_space
-description: The one search space and direction a sweep may declare.
+description: "The one search space and direction a sweep may declare."
 tags:
   - reference
 ---
