@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.marca
-description: Identity of every window: its icon, its title and its place in the bar.
+description: "Identity of every window: its icon, its title and its place in the bar."
 tags:
   - reference
 ---

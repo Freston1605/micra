@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.report_html
-description: Compatibility shim over the ``polyx.gui.report`` package.
+description: "Compatibility shim over the ``polyx.gui.report`` package."
 tags:
   - reference
 ---

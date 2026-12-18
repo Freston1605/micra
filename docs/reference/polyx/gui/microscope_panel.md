@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.microscope_panel
-description: Microscope animation panel for the Poly-X launcher.
+description: "Microscope animation panel for the Poly-X launcher."
 tags:
   - reference
 ---

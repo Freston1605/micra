@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.iconos
-description: Hand-drawn vector icons, no files or dependencies.
+description: "Hand-drawn vector icons, no files or dependencies."
 tags:
   - reference
 ---

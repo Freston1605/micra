@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.pdf_export
-description: Conversion of a self-contained HTML report to PDF.
+description: "Conversion of a self-contained HTML report to PDF."
 tags:
   - reference
 ---

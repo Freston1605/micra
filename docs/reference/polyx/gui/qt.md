@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.qt
-description: Guarded Qt import for the MICRA GUI layer.
+description: "Guarded Qt import for the MICRA GUI layer."
 tags:
   - reference
 ---

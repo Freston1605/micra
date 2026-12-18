@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.theme
-description: Palette, themes and common QSS for Poly-X.
+description: "Palette, themes and common QSS for Poly-X."
 tags:
   - reference
 ---

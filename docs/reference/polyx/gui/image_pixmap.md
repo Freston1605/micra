@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.image_pixmap
-description: Decode an image into the pixmap a canvas paints — one frame everywhere.
+description: "Decode an image into the pixmap a canvas paints — one frame everywhere."
 tags:
   - reference
 ---

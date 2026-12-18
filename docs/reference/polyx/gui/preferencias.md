@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.preferencias
-description: Preferences dialog: theme, language and motion.
+description: "Preferences dialog: theme, language and motion."
 tags:
   - reference
 ---

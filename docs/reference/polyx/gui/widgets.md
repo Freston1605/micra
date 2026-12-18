@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.widgets
-description: Reusable widgets (logo, numbered headers, KPI cards).
+description: "Reusable widgets (logo, numbered headers, KPI cards)."
 tags:
   - reference
 ---

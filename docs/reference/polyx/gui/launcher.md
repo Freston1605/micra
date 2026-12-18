@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.launcher
-description: Module 1 — Launcher (main menu). Reproduces Figure 1 of the manual.
+description: "Module 1 — Launcher (main menu). Reproduces Figure 1 of the manual."
 tags:
   - reference
 ---

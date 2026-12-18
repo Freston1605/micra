@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.i18n_qt
-description: Qt's own catalogs and the language-change event.
+description: "Qt's own catalogs and the language-change event."
 tags:
   - reference
 ---

@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.editing_qt
-description: Qt-side pieces the two annotation shells share.
+description: "Qt-side pieces the two annotation shells share."
 tags:
   - reference
 ---

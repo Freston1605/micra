@@ -1,6 +1,6 @@
 ---
 title: polyx.gui.__main__
-description: Enables ``python -m polyx.gui``: runs the launcher.
+description: "Enables ``python -m polyx.gui``: runs the launcher."
 tags:
   - reference
 ---
