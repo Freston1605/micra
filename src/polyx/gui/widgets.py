@@ -101,6 +101,13 @@ class StepHeader(QWidget):
 
 
 class HLine(QFrame):
+    """Draws a one-pixel horizontal rule in the soft border colour.
+
+    The frame line and its background both take ``RULE_SOFT``, and ``max-height``
+    pins the widget to a single row; the launcher uses it to separate the footer
+    from the module grid without the weight of a full border.
+    """
+
     def __init__(self):
         super().__init__()
         self.setFrameShape(QFrame.HLine)
@@ -140,6 +147,12 @@ class KPICard(QFrame):
         lay.addWidget(bar)
 
     def set_value(self, value):
+        """Shows ``value`` in the card, or an em dash when it is ``None``.
+
+        The value is stringified as handed in, so a pre-formatted percentage and a
+        raw count both display unchanged. The dash is the state before a run has
+        produced that metric, and it keeps the card's height stable.
+        """
         if value is None:
             self.lbl_value.setText("—")
         else:
