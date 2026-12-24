@@ -178,28 +178,39 @@ class TestOpenTrainerWiring:
 
     def test_launch_module_avisa_en_fallo(self, qapp, monkeypatch):
         """_launch_module shows QMessageBox.information when _spawn_module fails."""
+        from PySide6.QtWidgets import QMessageBox
+
+        import polyx.core.i18n as i18n
         import polyx.gui.launcher as launcher
         from polyx.gui.launcher import LauncherWindow
 
+        previous = i18n.language()
+        assert i18n.set_language("es", persist=False) is True
         window = LauncherWindow()
-        avisos: list[tuple] = []
+        try:
+            avisos: list[tuple] = []
 
-        # Monkeypatch _spawn_module at module level
-        monkeypatch.setattr(launcher, "_spawn_module", lambda dotted: False)
+            # Monkeypatch _spawn_module at module level
+            monkeypatch.setattr(launcher, "_spawn_module", lambda dotted: False)
 
-        # Monkeypatch QMessageBox.information to capture the call
-        from PySide6.QtWidgets import QMessageBox
+            # Monkeypatch QMessageBox.information to capture the call
+            monkeypatch.setattr(
+                QMessageBox,
+                "information",
+                lambda parent, title, msg: avisos.append((title, msg)),
+            )
 
-        monkeypatch.setattr(
-            QMessageBox, "information", lambda parent, title, msg: avisos.append((title, msg))
-        )
+            window._launch_module("polyx.gui.trainer")
 
-        window._launch_module("polyx.gui.trainer")
-
-        assert len(avisos) == 1
-        title, msg = avisos[0]  # noqa: RUF059
-        assert "no se pudo" in msg.lower() or "fall" in msg.lower()
-        window.deleteLater()
+            assert len(avisos) == 1
+            title, msg = avisos[0]  # noqa: RUF059
+            expected = i18n._("Could not open the module %(module)s") % {
+                "module": "polyx.gui.trainer"
+            }
+            assert msg == expected
+        finally:
+            window.deleteLater()
+            i18n.set_language(previous, persist=False)
 
 
 # ── Module boundary tests ───────────────────────────────────────────
