@@ -154,6 +154,10 @@ The report counts provided identities and does not establish the statistical
 independence of collections or establish a minimum sample target. The target
 is recorded as null with status `insufficient_evidence`.
 
+The inventory is local-only, so no generated `coverage.json` is committed to
+this repository. This section and the command above are the reproducible record:
+run the command against the local inventory to produce the report.
+
 ## Portable export
 
 `export_renamed_dataset.py` writes a **copy** whose images and labels are named
