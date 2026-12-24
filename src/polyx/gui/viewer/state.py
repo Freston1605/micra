@@ -43,6 +43,7 @@ class ViewerState(QObject):
     """
 
     image_loaded = Signal(Path)
+    image_cleared = Signal()
     detections_changed = Signal(list)  # List[Detection]
     calib_changed = Signal(float, str)  # um_per_px, mode_name
     calib_pts_changed = Signal(list)  # List[QPointF] in image coords
@@ -84,9 +85,8 @@ class ViewerState(QObject):
 
         The walk is recursive and matches ``IMAGE_EXTS`` case-insensitively,
         so an upper-case suffix counts. An empty folder leaves the index at -1
-        and emits nothing, so no new image is announced; the canvas keeps
-        whatever it was already showing, because it only replaces its pixmap
-        when ``image_loaded`` fires.
+        and emits ``image_cleared`` so the canvas and window drop the previous
+        image instead of showing a plate that is no longer current.
         """
         imgs = sorted(p for p in folder.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
         self.images = imgs
@@ -94,6 +94,9 @@ class ViewerState(QObject):
         self.detections = []
         if imgs:
             self.image_loaded.emit(imgs[0])
+        else:
+            self.detections_changed.emit([])
+            self.image_cleared.emit()
 
     def goto(self, idx: int):
         """Moves to the clamped index, clearing the detections of the old image.

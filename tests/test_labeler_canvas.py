@@ -68,6 +68,16 @@ def test_a_draw_produces_one_box_and_selects_it(labeller):
     assert boxes[0].cy == pytest.approx(13 / 40, abs=1e-3)
 
 
+def test_resize_refit_does_not_count_as_user_zoom(labeller):
+    from PySide6.QtCore import QSize
+    from PySide6.QtGui import QResizeEvent
+
+    rig = labeller
+    rig.canvas._zoom_user = True
+    rig.canvas.resizeEvent(QResizeEvent(QSize(600, 600), rig.canvas.size()))
+    assert rig.canvas._zoom_user is False
+
+
 def test_the_written_yolo_lines_are_byte_identical_to_the_pre_migration_output(labeller):
     """Characterization: the same gestures must write the same bytes.
 

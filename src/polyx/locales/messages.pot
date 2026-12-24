@@ -1324,11 +1324,11 @@ msgid "·  %(verdict)s"
 msgstr ""
 
 #: src/polyx/gui/detector/pages/results.py:647 src/polyx/gui/detector/review_dialog.py:299
-#: src/polyx/gui/viewer/window.py:989 src/polyx/gui/viewer/window.py:1049
+#: src/polyx/gui/viewer/window.py:996 src/polyx/gui/viewer/window.py:1056
 msgid "Error"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:299 src/polyx/gui/viewer/window.py:1049
+#: src/polyx/gui/detector/review_dialog.py:299 src/polyx/gui/viewer/window.py:1056
 msgid "Could not read the image."
 msgstr ""
 
@@ -1767,7 +1767,7 @@ msgstr ""
 msgid "Drawing: %(width).0f×%(height).0f px"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:865 src/polyx/gui/viewer/window.py:1524
+#: src/polyx/gui/detector/pages/gt_manual.py:865 src/polyx/gui/viewer/window.py:1531
 msgid "Error while saving"
 msgstr ""
 
@@ -1817,7 +1817,7 @@ msgstr ""
 msgid "0 images"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/images.py:117 src/polyx/gui/viewer/window.py:677
+#: src/polyx/gui/detector/pages/images.py:117 src/polyx/gui/viewer/window.py:679
 #, python-format
 msgid "Images (%(patterns)s)"
 msgstr ""
@@ -2201,7 +2201,7 @@ msgstr ""
 
 #: src/polyx/gui/detector/pages/parameters.py:473 src/polyx/gui/labeler/window.py:272
 #: src/polyx/gui/labeler/window.py:454 src/polyx/gui/labeler/window.py:485
-#: src/polyx/gui/viewer/window.py:365 src/polyx/gui/viewer/window.py:769
+#: src/polyx/gui/viewer/window.py:365 src/polyx/gui/viewer/window.py:776
 msgid "No model"
 msgstr ""
 
@@ -2806,7 +2806,7 @@ msgstr ""
 msgid "Could not open the Viewer: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/labeler/canvas.py:200
+#: src/polyx/gui/labeler/canvas.py:201
 msgid "Open an image folder to begin"
 msgstr ""
 
@@ -2909,11 +2909,11 @@ msgstr ""
 msgid "● Saved"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:438 src/polyx/gui/viewer/window.py:723
+#: src/polyx/gui/labeler/window.py:438 src/polyx/gui/viewer/window.py:730
 msgid "Load YOLO model"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:438 src/polyx/gui/viewer/window.py:723
+#: src/polyx/gui/labeler/window.py:438 src/polyx/gui/viewer/window.py:730
 msgid "YOLO model (*.pt)"
 msgstr ""
 
@@ -2958,12 +2958,12 @@ msgstr ""
 msgid "● Folder loaded"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1630
+#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1638
 msgid "● Model loaded"
 msgstr ""
 
 #: src/polyx/gui/labeler/window.py:454 src/polyx/gui/labeler/window.py:485
-#: src/polyx/gui/viewer/window.py:769
+#: src/polyx/gui/viewer/window.py:776
 msgid "Load a .pt model first."
 msgstr ""
 
@@ -2992,7 +2992,7 @@ msgstr ""
 msgid "No annotations"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:450 src/polyx/gui/viewer/window.py:741
+#: src/polyx/gui/labeler/window.py:450 src/polyx/gui/viewer/window.py:748
 msgid "Error loading the model"
 msgstr ""
 
@@ -5676,7 +5676,7 @@ msgstr ""
 msgid "● WILL TRAIN ON GPU"
 msgstr ""
 
-#: src/polyx/gui/viewer/canvas.py:193
+#: src/polyx/gui/viewer/canvas.py:201
 msgid "Open an image or folder to begin"
 msgstr ""
 
@@ -5714,9 +5714,10 @@ msgstr ""
 msgid "  No image  —  Not calibrated"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:309 src/polyx/gui/viewer/window.py:776
-#: src/polyx/gui/viewer/window.py:895 src/polyx/gui/viewer/window.py:1024
-#: src/polyx/gui/viewer/window.py:1457 src/polyx/gui/viewer/window.py:1478
+#: src/polyx/gui/viewer/window.py:309 src/polyx/gui/viewer/window.py:715
+#: src/polyx/gui/viewer/window.py:783 src/polyx/gui/viewer/window.py:902
+#: src/polyx/gui/viewer/window.py:1031 src/polyx/gui/viewer/window.py:1464
+#: src/polyx/gui/viewer/window.py:1485
 msgid "No image"
 msgstr ""
 
@@ -5778,11 +5779,11 @@ msgstr ""
 msgid "✕  Cancel calibration"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:516 src/polyx/gui/viewer/window.py:1463
+#: src/polyx/gui/viewer/window.py:516 src/polyx/gui/viewer/window.py:1470
 msgid "Not calibrated"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:536 src/polyx/gui/viewer/window.py:1294
+#: src/polyx/gui/viewer/window.py:536 src/polyx/gui/viewer/window.py:1301
 msgid "All classes"
 msgstr ""
 
@@ -5798,11 +5799,11 @@ msgstr ""
 msgid "Save current info"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:675
+#: src/polyx/gui/viewer/window.py:677
 msgid "Open image"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:688
+#: src/polyx/gui/viewer/window.py:690
 msgid "Open image folder"
 msgstr ""
 
@@ -5810,35 +5811,35 @@ msgstr ""
 msgid "● Image loaded"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:901
+#: src/polyx/gui/viewer/window.py:908
 msgid "Run folder (runs/detect_...)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1222
+#: src/polyx/gui/viewer/window.py:1229
 msgid "This particle could not be separated from the background"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1338
+#: src/polyx/gui/viewer/window.py:1345
 msgid "● Calibration mode active"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1385
+#: src/polyx/gui/viewer/window.py:1392
 msgid "Calibration — Line"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1387
+#: src/polyx/gui/viewer/window.py:1394
 msgid "Real length of the marked line (μm):"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1427
+#: src/polyx/gui/viewer/window.py:1434
 msgid "Calibration not applied"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1428
+#: src/polyx/gui/viewer/window.py:1435
 msgid "● Calibration not applied"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1484
+#: src/polyx/gui/viewer/window.py:1491
 msgid "Output folder"
 msgstr ""
 
@@ -5870,153 +5871,153 @@ msgstr ""
 msgid "Asp."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:738
+#: src/polyx/gui/viewer/window.py:745
 msgid "● Model ready"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:776 src/polyx/gui/viewer/window.py:1024
+#: src/polyx/gui/viewer/window.py:783 src/polyx/gui/viewer/window.py:1031
 msgid "Open an image first."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:895
+#: src/polyx/gui/viewer/window.py:902
 msgid "Open the original photo first."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:936 src/polyx/gui/viewer/window.py:998
+#: src/polyx/gui/viewer/window.py:943 src/polyx/gui/viewer/window.py:1005
 msgid "No predictions"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:954
+#: src/polyx/gui/viewer/window.py:961
 msgid "Several models"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:955
+#: src/polyx/gui/viewer/window.py:962
 msgid "This photo was analysed with several models. Which one do you want to review?"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:999
+#: src/polyx/gui/viewer/window.py:1006
 msgid "The file is empty: that photo had no detections."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1009
+#: src/polyx/gui/viewer/window.py:1016
 #, python-format
 msgid "● %(n)s predictions loaded from %(c)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1035
+#: src/polyx/gui/viewer/window.py:1042
 msgid "No labels"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1058
+#: src/polyx/gui/viewer/window.py:1065
 #, python-format
 msgid "  (%(count)d unreadable line)"
 msgid_plural "  (%(count)d unreadable lines)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1069
+#: src/polyx/gui/viewer/window.py:1076
 #, python-format
 msgid "● %(count)d label loaded from %(file)s%(warning)s"
 msgid_plural "● %(count)d labels loaded from %(file)s%(warning)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1087
+#: src/polyx/gui/viewer/window.py:1094
 #, python-format
 msgid "%(count)d detection"
 msgid_plural "%(count)d detections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1150
+#: src/polyx/gui/viewer/window.py:1157
 #, python-format
 msgid "%(count)s particle"
 msgid_plural "%(count)s particles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1159
+#: src/polyx/gui/viewer/window.py:1166
 msgid "(uncalibrated: sizes in pixels only)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1248
+#: src/polyx/gui/viewer/window.py:1255
 #, python-format
 msgid ""
 "Particle #%(number)s · %(class)s · %(morphotype)s   —   left: no marks · right: green = measured"
 " contour, yellow = Feret, magenta = geodesic"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1263
+#: src/polyx/gui/viewer/window.py:1270
 #, python-format
 msgid "measured by  %(method)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1272
+#: src/polyx/gui/viewer/window.py:1279
 #, python-format
 msgid "Feret       %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1273
+#: src/polyx/gui/viewer/window.py:1280
 #, python-format
 msgid "geodesic    %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1274
+#: src/polyx/gui/viewer/window.py:1281
 #, python-format
 msgid "aspect      %(aspect)8.1f   curvature %(curvature).2f"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1331
+#: src/polyx/gui/viewer/window.py:1338
 msgid ""
 "Click 2 points on\n"
 "a known reference."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1335
+#: src/polyx/gui/viewer/window.py:1342
 msgid ""
 "Click 3 points on the edge\n"
 "of a circular object of known size."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1372
+#: src/polyx/gui/viewer/window.py:1379
 msgid "Enter the real size to finish."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1396
+#: src/polyx/gui/viewer/window.py:1403
 msgid "Calibration — Circle"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1398
+#: src/polyx/gui/viewer/window.py:1405
 msgid ""
 "Real diameter of the circular object (μm):\n"
 "100 mm Petri dish → 100000"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1437
+#: src/polyx/gui/viewer/window.py:1444
 #, python-format
 msgid "%(value).4f μm/px  (%(mode)s)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1444
+#: src/polyx/gui/viewer/window.py:1451
 #, python-format
 msgid "● Calibration applied: %(value).4f μm/px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1478
+#: src/polyx/gui/viewer/window.py:1485
 msgid "No image is open."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1495
+#: src/polyx/gui/viewer/window.py:1502
 msgid "Cannot export here"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1496
+#: src/polyx/gui/viewer/window.py:1503
 msgid ""
 "This folder contains run.json, which marks a canonical run. Choose a different output folder so "
 "the prediction table is not overwritten."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1520
+#: src/polyx/gui/viewer/window.py:1527
 msgid "Saved"
 msgstr ""
 
@@ -6025,30 +6026,30 @@ msgstr ""
 msgid "%(value).4f μm/px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:786
+#: src/polyx/gui/viewer/window.py:793
 #, python-format
 msgid "● Detecting (imgsz %(imgsz)d, %(device)s)…"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:872
+#: src/polyx/gui/viewer/window.py:879
 msgid "Detection error"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:874
+#: src/polyx/gui/viewer/window.py:881
 msgid "● Detection error"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:918
+#: src/polyx/gui/viewer/window.py:925
 msgid "Old run"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:919
+#: src/polyx/gui/viewer/window.py:926
 msgid ""
 "This run was written by an older version of Poly-X and cannot be opened here. Open it with an "
 "older version of Poly-X; see docs/specs/run-artifact-vocabulary.md."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:937
+#: src/polyx/gui/viewer/window.py:944
 #, python-format
 msgid ""
 "That run has no predictions for %(n)s.\n"
@@ -6056,85 +6057,85 @@ msgid ""
 "The 'labels' subfolders were searched."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:975
+#: src/polyx/gui/viewer/window.py:982
 msgid "could not read the image"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1036
+#: src/polyx/gui/viewer/window.py:1043
 #, python-format
 msgid ""
 "There is no label file for the image:\n"
 "%(name)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1148
+#: src/polyx/gui/viewer/window.py:1155
 #, python-format
 msgid "%(count)s fibre"
 msgid_plural "%(count)s fibres"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1154
+#: src/polyx/gui/viewer/window.py:1161
 #, python-format
 msgid "%(count)s unmeasured"
 msgid_plural "%(count)s unmeasured"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1264
+#: src/polyx/gui/viewer/window.py:1271
 #, python-format
 msgid "length      %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1270
+#: src/polyx/gui/viewer/window.py:1277
 #, python-format
 msgid "width       %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1282
+#: src/polyx/gui/viewer/window.py:1289
 #, python-format
 msgid "warning: %(message)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1361
+#: src/polyx/gui/viewer/window.py:1368
 #, python-format
 msgid "Click %(count)d more point."
 msgid_plural "Click %(count)d more points."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1433
+#: src/polyx/gui/viewer/window.py:1440
 msgid "line"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1434
+#: src/polyx/gui/viewer/window.py:1441
 msgid "circle"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1517
+#: src/polyx/gui/viewer/window.py:1524
 #, python-format
 msgid "● Saved to %(folder)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1520
+#: src/polyx/gui/viewer/window.py:1527
 #, python-format
 msgid ""
 "Files saved to:\n"
 "%(folder)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1526
+#: src/polyx/gui/viewer/window.py:1533
 msgid "● Error while saving"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:819
+#: src/polyx/gui/viewer/window.py:826
 #, python-format
 msgid "● %(count)d detection at imgsz %(imgsz)d (%(plan)s)"
 msgid_plural "● %(count)d detections at imgsz %(imgsz)d (%(plan)s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:867
+#: src/polyx/gui/viewer/window.py:874
 #, python-format
 msgid ""
 "Out of GPU memory at imgsz %(imgsz)d.\n"
@@ -6142,36 +6143,36 @@ msgid ""
 "Lower the inference resolution or untick “Use GPU”."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:990
+#: src/polyx/gui/viewer/window.py:997
 #, python-format
 msgid "Could not read the predictions: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1266
+#: src/polyx/gui/viewer/window.py:1273
 #, python-format
 msgid "  x %(scale).4f um/px = %(size).0f um"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1271
+#: src/polyx/gui/viewer/window.py:1278
 #, python-format
 msgid "  = %(size).0f um"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:833
+#: src/polyx/gui/viewer/window.py:840
 #, python-format
 msgid "● %(count)d detection at imgsz %(imgsz)d (%(device)s) — reduced after running out of memory"
 msgid_plural "● %(count)d detections at imgsz %(imgsz)d (%(device)s) — reduced after running out of memory"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:850
+#: src/polyx/gui/viewer/window.py:857
 #, python-format
 msgid "● %(count)d detection (imgsz %(imgsz)d)"
 msgid_plural "● %(count)d detections (imgsz %(imgsz)d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1633
+#: src/polyx/gui/viewer/window.py:1641
 #, python-format
 msgid "● Error: %(error)s"
 msgstr ""

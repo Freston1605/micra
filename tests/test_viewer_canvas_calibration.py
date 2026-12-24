@@ -66,3 +66,29 @@ def test_the_preview_draws_no_circle_when_the_points_define_none(qapp, monkeypat
 def test_the_preview_does_not_fabricate_a_real_size():
     """``circle_calibration`` takes a real diameter and the preview has none."""
     assert not hasattr(canvas_module, "circle_calibration")
+
+
+def test_loading_an_empty_folder_clears_the_previous_image(qapp, tmp_path):
+    """An empty folder means no image: the canvas must not keep the old plate."""
+    from PySide6.QtGui import QImage
+
+    folder = tmp_path / "imgs"
+    folder.mkdir()
+    img = folder / "a.png"
+    QImage(20, 10, QImage.Format_RGB32).save(str(img))
+
+    state = ViewerState()
+    canvas = canvas_module.ViewerCanvas(state)
+    state.load_folder(folder)
+
+    assert state.current_image == img
+    assert canvas.has_image() is True
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    state.load_folder(empty)
+
+    assert state.current_image is None
+    assert state.images == []
+    assert state.current_idx == -1
+    assert canvas.has_image() is False
