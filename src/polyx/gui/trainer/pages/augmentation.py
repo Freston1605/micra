@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QSlider,
 )
 
-from polyx.core.i18n import _, lazy
+from polyx.core.i18n import N_, _, lazy
 from polyx.gui import theme as T
 
 from ..state import AUG_LEVELS
@@ -48,10 +48,9 @@ class AugmentationPage(TrainerPage):
     """Shows the augmentation page: a level preset plus the seven manual sliders.
 
     Choosing a level copies that level's strengths into `state.aug` and emits
-    `aug_changed`. Moving a slider writes only the touched attribute and leaves
-    the combo on the level it came from, so an edited preset no longer matches
-    the level it names. The page redraws itself from the state when another
-    page applies a preset.
+    `aug_changed`. Moving a slider writes the touched attribute, marks the level
+    as `Custom`, and emits `aug_changed` so dependent pages see the new value.
+    The page redraws itself from the state when another page applies a preset.
     """
 
     PAGE_ICON = "augmentacion"
@@ -71,6 +70,9 @@ class AugmentationPage(TrainerPage):
         self.combo = QComboBox()
         for _name in AUG_LEVELS:
             self.combo.addItem(_(_name), _name)
+        custom = N_("Custom")
+        if self.combo.findData(custom) < 0:
+            self.combo.addItem(_(custom), custom)
         index = self.combo.findData(state.aug.level)
         self.combo.setCurrentIndex(max(0, index))
         self.combo.currentIndexChanged.connect(self._apply_level)
@@ -157,4 +159,14 @@ class AugmentationPage(TrainerPage):
     def _on_slider(self, attr: str, value: float):
         setattr(self.state.aug, attr, value)
         # touching a slider manually switches to `Custom`
-        # (the level is kept visually; it is not critical)
+        custom = N_("Custom")
+        if self.state.aug.level != custom:
+            self.state.aug.level = custom
+            self.combo.blockSignals(True)
+            idx = self.combo.findData(custom)
+            if idx < 0:
+                self.combo.addItem(_(custom), custom)
+                idx = self.combo.findData(custom)
+            self.combo.setCurrentIndex(idx)
+            self.combo.blockSignals(False)
+        self.state.aug_changed.emit()

@@ -50,10 +50,10 @@ class _ExportWorker(QThread):
         try:
             from ultralytics import YOLO
 
-            self.log_line.emit(f"[INFO] Cargando {self.weights}")
+            self.log_line.emit(f"[INFO] Loading {self.weights}")
             m = YOLO(self.weights)
             self.log_line.emit(
-                f"[INFO] Exportando a {self.fmt} (imgsz={self.imgsz}, half={self.half})"
+                f"[INFO] Exporting to {self.fmt} (imgsz={self.imgsz}, half={self.half})"
             )
             out = m.export(format=self.fmt, imgsz=self.imgsz, half=self.half)
             self.finished_ok.emit(str(out))
