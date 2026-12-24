@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 12:13-0300\n"
+"POT-Creation-Date: 2026-12-24 12:51-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1323,7 +1323,7 @@ msgstr ""
 msgid "·  %(verdict)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:647 src/polyx/gui/detector/review_dialog.py:299
+#: src/polyx/gui/detector/pages/results.py:649 src/polyx/gui/detector/review_dialog.py:299
 #: src/polyx/gui/viewer/window.py:989 src/polyx/gui/viewer/window.py:1049
 msgid "Error"
 msgstr ""
@@ -1523,14 +1523,14 @@ msgstr ""
 msgid "Conf"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/errors.py:214
+#: src/polyx/gui/detector/pages/errors.py:235
 #, python-format
 msgid "%(count)d error"
 msgid_plural "%(count)d errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/errors.py:217
+#: src/polyx/gui/detector/pages/errors.py:238
 #, python-format
 msgid ""
 "%(count)d image has ground truth and error counts, but the folder does not record which box was "
@@ -1587,19 +1587,19 @@ msgstr ""
 msgid "Last image processed by each model:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:276
+#: src/polyx/gui/detector/pages/execute.py:277
 msgid "Stopping…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:320
+#: src/polyx/gui/detector/pages/execute.py:321
 msgid "Ready. Press “Review full screen” to inspect and correct."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:330
+#: src/polyx/gui/detector/pages/execute.py:331
 msgid "Stopped by the user."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:338
+#: src/polyx/gui/detector/pages/execute.py:340
 msgid "The run failed"
 msgstr ""
 
@@ -1620,25 +1620,25 @@ msgstr ""
 msgid "Select images in the Images tab."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:283 src/polyx/gui/detector/pages/execute.py:287
+#: src/polyx/gui/detector/pages/execute.py:284 src/polyx/gui/detector/pages/execute.py:288
 #: src/polyx/gui/detector/pages/report.py:408 src/polyx/gui/trainer/pages/train.py:436
 msgid "No results"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:283
+#: src/polyx/gui/detector/pages/execute.py:284
 msgid "No run has been executed yet."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:287
+#: src/polyx/gui/detector/pages/execute.py:288
 msgid "Run a detection first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:301
+#: src/polyx/gui/detector/pages/execute.py:302
 #, python-format
 msgid "Processing %(name)s  (%(done)d/%(total)d)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/execute.py:337
+#: src/polyx/gui/detector/pages/execute.py:339
 #, python-format
 msgid "Error: %(message)s"
 msgstr ""
@@ -1942,8 +1942,8 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:156 src/polyx/gui/detector/pages/parameters.py:501
-#: src/polyx/gui/detector/pages/parameters.py:519
+#: src/polyx/gui/detector/pages/parameters.py:156 src/polyx/gui/detector/pages/parameters.py:502
+#: src/polyx/gui/detector/pages/parameters.py:524
 msgid "Detect maximum (GPU)"
 msgstr ""
 
@@ -1984,7 +1984,7 @@ msgstr ""
 msgid "Testing…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:504
+#: src/polyx/gui/detector/pages/parameters.py:509
 #, python-format
 msgid ""
 "Safe maximum for “%(model)s”: %(size)d px.\n"
@@ -1992,11 +1992,11 @@ msgid ""
 "imgsz set to %(size)d."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:515
+#: src/polyx/gui/detector/pages/parameters.py:520
 msgid "maximum imgsz"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:520
+#: src/polyx/gui/detector/pages/parameters.py:525
 msgid "Could not measure"
 msgstr ""
 
@@ -2198,9 +2198,10 @@ msgid ""
 "unassigned."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:473 src/polyx/gui/labeler/window.py:272
-#: src/polyx/gui/labeler/window.py:454 src/polyx/gui/labeler/window.py:485
-#: src/polyx/gui/viewer/window.py:365 src/polyx/gui/viewer/window.py:769
+#: src/polyx/gui/detector/pages/parameters.py:473 src/polyx/gui/detector/pages/parameters.py:508
+#: src/polyx/gui/labeler/window.py:272 src/polyx/gui/labeler/window.py:454
+#: src/polyx/gui/labeler/window.py:485 src/polyx/gui/viewer/window.py:365
+#: src/polyx/gui/viewer/window.py:769
 msgid "No model"
 msgstr ""
 
@@ -2212,46 +2213,46 @@ msgstr ""
 msgid "Select images in the Images tab (one of them is used to measure)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:509
+#: src/polyx/gui/detector/pages/parameters.py:514
 #, python-format
 msgid ""
 "\n"
 "(At %(size)s px it ran out of memory.)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:511
+#: src/polyx/gui/detector/pages/parameters.py:516
 #, python-format
 msgid ""
 "On CPU there is no GPU memory ceiling. imgsz set to %(size)d but it will be slow. With a GPU the"
 " detector is much faster."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:560
+#: src/polyx/gui/detector/pages/parameters.py:565
 msgid "Select images to see what would be tiled."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:564
+#: src/polyx/gui/detector/pages/parameters.py:569
 msgid "Could not read the size of the first image."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:595
+#: src/polyx/gui/detector/pages/parameters.py:600
 #, python-format
 msgid ""
 "First image: %(plan)s. Each tile enters at imgsz %(imgsz)d (%(scale).2f× its native resolution);"
 " about %(tiles)d× slower than a single pass."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:493
+#: src/polyx/gui/detector/pages/parameters.py:494
 #, python-format
 msgid "⏳ Testing %(size)d px…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:578
+#: src/polyx/gui/detector/pages/parameters.py:583
 #, python-format
 msgid "First image %(width)d×%(height)d px → single pass at imgsz %(imgsz)d (tiling off)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/parameters.py:586
+#: src/polyx/gui/detector/pages/parameters.py:591
 #, python-format
 msgid "First image %(width)d×%(height)d px → single pass: below the %(threshold)d px threshold."
 msgstr ""
@@ -2647,23 +2648,23 @@ msgid ""
 "model again."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:332
+#: src/polyx/gui/detector/pages/results.py:334
 msgid "Re-reading ground truth…"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:332 src/polyx/gui/labeler/window.py:491
+#: src/polyx/gui/detector/pages/results.py:334 src/polyx/gui/labeler/window.py:491
 msgid "Cancel"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:333 src/polyx/gui/detector/pages/results.py:354
+#: src/polyx/gui/detector/pages/results.py:335 src/polyx/gui/detector/pages/results.py:356
 msgid "Reload GT"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:637
+#: src/polyx/gui/detector/pages/results.py:639
 msgid "Export CSV"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:637
+#: src/polyx/gui/detector/pages/results.py:639
 msgid "CSV (*.csv)"
 msgstr ""
 
@@ -2681,11 +2682,11 @@ msgstr ""
 msgid "Pred"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:328
+#: src/polyx/gui/detector/pages/results.py:330
 msgid "There are no results to recompute: run the detection first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:365
+#: src/polyx/gui/detector/pages/results.py:367
 #, python-format
 msgid ""
 "✓ %(count)s image with different ground truth: %(items)s. Metrics and control images updated; "
@@ -2696,43 +2697,43 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/results.py:371
+#: src/polyx/gui/detector/pages/results.py:373
 #, python-format
 msgid "✓ Reviewed %(count)s images: no .txt changed since the run. There was nothing to recompute."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:379
+#: src/polyx/gui/detector/pages/results.py:381
 msgid "Cancelled halfway: press again to finish."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:439
+#: src/polyx/gui/detector/pages/results.py:441
 #, python-format
 msgid "%(model)s — conf %(threshold)s: F1 %(f1)s (%(criterion)s; P %(precision)s / R %(recall)s)."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:600 src/polyx/gui/report/figures.py:244
+#: src/polyx/gui/detector/pages/results.py:602 src/polyx/gui/report/figures.py:244
 msgid "Equivalent diameter (μm)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:601 src/polyx/gui/report/figures.py:233
+#: src/polyx/gui/detector/pages/results.py:603 src/polyx/gui/report/figures.py:233
 #: src/polyx/gui/report/figures.py:245
 msgid "Frequency"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:602
+#: src/polyx/gui/detector/pages/results.py:604
 msgid "Size distribution by class"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:671 src/polyx/gui/detector/pages/results.py:688
-#: src/polyx/gui/detector/pages/results.py:695
+#: src/polyx/gui/detector/pages/results.py:676 src/polyx/gui/detector/pages/results.py:693
+#: src/polyx/gui/detector/pages/results.py:700
 msgid "Review"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:671
+#: src/polyx/gui/detector/pages/results.py:676
 msgid "Select a row from the table below first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:688
+#: src/polyx/gui/detector/pages/results.py:693
 msgid "That image has no detections to review."
 msgstr ""
 
@@ -2746,17 +2747,17 @@ msgstr ""
 msgid "Recall (%(criterion)s):  %(value).3f"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:364
+#: src/polyx/gui/detector/pages/results.py:366
 #, python-format
 msgid " and %(count)s more"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:375
+#: src/polyx/gui/detector/pages/results.py:377
 #, python-format
 msgid "(%(count)s with no control .txt.)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:483
+#: src/polyx/gui/detector/pages/results.py:485
 #, python-format
 msgid ""
 "➜ Each model prefers a different threshold. Use %(threshold).2f for both (mean F1 %(mean).3f, "
@@ -2764,43 +2765,43 @@ msgid ""
 "Parameters and run again."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:454
+#: src/polyx/gui/detector/pages/results.py:456
 #, python-format
 msgid ""
 "%(sign)s %(head)s  Its best threshold is %(threshold).2f: F1 %(f1b).3f (%(delta)+.3f), P "
 "%(pb).3f / R %(rb).3f."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:470
+#: src/polyx/gui/detector/pages/results.py:472
 #, python-format
 msgid ""
 "✓ %(head)s  It is the best in the explored range; below %(threshold)g there are no computed "
 "detections and they cannot be recovered by filtering."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:494
+#: src/polyx/gui/detector/pages/results.py:496
 #, python-format
 msgid ""
 "➜ Change the confidence to %(threshold).2f in Parameters and run again before generating the "
 "report."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:501
+#: src/polyx/gui/detector/pages/results.py:503
 #, python-format
 msgid "➜ Confidence %(threshold)g is already a good operating point. You can generate the report."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:611 src/polyx/gui/trainer/pages/train.py:106
+#: src/polyx/gui/detector/pages/results.py:613 src/polyx/gui/trainer/pages/train.py:106
 #, python-format
 msgid "matplotlib is not available: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:647
+#: src/polyx/gui/detector/pages/results.py:649
 #, python-format
 msgid "Could not save: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:695
+#: src/polyx/gui/detector/pages/results.py:700
 #, python-format
 msgid "Could not open the Viewer: %(error)s"
 msgstr ""

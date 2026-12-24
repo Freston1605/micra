@@ -488,6 +488,7 @@ class ParametersPage(DetectorPage):
         device = self.state.params.device
         self.btn_probe.setEnabled(False)
         self.btn_probe.setText(_("Testing…"))
+        self._probe_alias = slot.alias
         self._probe = _ProbeThread(slot.loaded, str(self.state.images[0]), device, self)
         self._probe.progress.connect(
             lambda size: self.btn_probe.setText(_("⏳ Testing %(size)d px…") % {"size": size})
@@ -501,8 +502,12 @@ class ParametersPage(DetectorPage):
         self.btn_probe.setText(_("Detect maximum (GPU)"))
         self.sb_imgsz.setValue(max_ok)
         oom = [str(k) for k, v in detail.items() if v == "oom"]
+        model = getattr(self, "_probe_alias", "")
+        if not model:
+            active = self.state.active_models()
+            model = active[0].alias if active else _("No model")
         msg = _("Safe maximum for “%(model)s”: %(size)d px.\n\nimgsz set to %(size)d.") % {
-            "model": self.state.active_models()[0].alias,
+            "model": model,
             "size": max_ok,
         }
         if oom:

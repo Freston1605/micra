@@ -293,6 +293,7 @@ class ResultsPage(DetectorPage):
                         label,
                         model.alias,
                         r.image_path,
+                        r.annotated_path,
                         len(r.predictions),
                         len(r.gt),
                         row_score.tp,
@@ -302,7 +303,7 @@ class ResultsPage(DetectorPage):
                     )
                 )
         self.table.setRowCount(len(rows))
-        for i, (label, alias, p, pred, gt, tp, fp, fn, ac) in enumerate(rows):
+        for i, (label, alias, p, annot_path, pred, gt, tp, fp, fn, ac) in enumerate(rows):
             self.table.setItem(i, 0, QTableWidgetItem(label))
             self.table.setItem(i, 1, QTableWidgetItem(p.name))
             for col, v in enumerate([pred, gt, tp, fp, fn], start=2):
@@ -312,6 +313,7 @@ class ResultsPage(DetectorPage):
             self.table.setItem(i, 7, QTableWidgetItem(f"{ac:.3f}"))
             # we store the path for double-click
             self.table.item(i, 1).setData(Qt.UserRole, str(p))
+            self.table.item(i, 1).setData(Qt.UserRole + 1, str(annot_path) if annot_path else "")
             # ... and the stable alias, which names the folder on disk.
             self.table.item(i, 0).setData(Qt.UserRole, alias)
 
@@ -651,7 +653,10 @@ class ResultsPage(DetectorPage):
             return
         alias = self.table.item(row, 0).data(Qt.UserRole)
         img = Path(self.table.item(row, 1).data(Qt.UserRole))
-        annot = self.state.run_dir / alias / f"{img.stem}_annot.png"
+        annot_data = self.table.item(row, 1).data(Qt.UserRole + 1)
+        annot = (
+            Path(annot_data) if annot_data else self.state.run_dir / alias / f"{img.stem}_annot.png"
+        )
         if annot.exists():
             open_in_system(str(annot))
 
