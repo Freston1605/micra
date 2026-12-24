@@ -152,10 +152,11 @@ class BboxCanvas(QWidget):
     def resizeEvent(self, ev):
         """Refits the image to the new widget size.
 
-        The keep-zoom preference is left untouched: only the scale and offset
-        change, so the next image of a similar size inherits this fitted
-        framing instead of the zoom the operator had set before.
+        A layout-driven refit is not operator zoom, so it must not mark the view
+        as user-adjusted; otherwise the next similar-size image would inherit
+        this automatic framing as if the operator had chosen it.
         """
+        self._zoom_user = False
         self._fit_to_window()
         super().resizeEvent(ev)
 

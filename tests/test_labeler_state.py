@@ -330,3 +330,31 @@ def test_an_image_whose_size_cannot_be_read_keeps_its_reviewed_txt(tmp_path):
 
     assert state.current_image == folder / "b.png"
     assert (folder / "a.txt").read_text(encoding="utf-8") == BOX_LINE
+
+
+def test_set_class_names_clamps_out_of_range_active_class(qapp):
+    state = LabelerState()
+    state.set_class_names(["PET", "PP", "LDPE"])
+    state.set_active_class(2)
+
+    seen: list[int] = []
+    state.active_class_changed.connect(seen.append)
+
+    state.set_class_names(["PET"])
+
+    assert state.active_class == 0
+    assert seen == [0]
+
+
+def test_set_class_names_keeps_valid_active_class(qapp):
+    state = LabelerState()
+    state.set_class_names(["PET", "PP", "LDPE"])
+    state.set_active_class(1)
+
+    seen: list[int] = []
+    state.active_class_changed.connect(seen.append)
+
+    state.set_class_names(["PET", "PP", "LDPE", "PS"])
+
+    assert state.active_class == 1
+    assert seen == []
