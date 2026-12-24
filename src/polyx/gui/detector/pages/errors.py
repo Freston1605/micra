@@ -188,13 +188,33 @@ class ErrorsPage(DetectorPage):
                     for pi in m.fp_idx:
                         d = r.predictions[pi]
                         rows.append(
-                            (label, alias, r.image_path, "FP", "—", d.class_name, f"{d.conf:.2f}")
+                            (
+                                label,
+                                alias,
+                                r.image_path,
+                                r.annotated_path,
+                                "FP",
+                                "—",
+                                d.class_name,
+                                f"{d.conf:.2f}",
+                            )
                         )
                 # False Negatives
                 if type_code in ("ALL", "FN"):
                     for gi in m.fn_idx:
                         d = r.gt[gi]
-                        rows.append((label, alias, r.image_path, "FN", d.class_name, "—", "—"))
+                        rows.append(
+                            (
+                                label,
+                                alias,
+                                r.image_path,
+                                r.annotated_path,
+                                "FN",
+                                d.class_name,
+                                "—",
+                                "—",
+                            )
+                        )
                 # Misclassified
                 if type_code in ("ALL", "MISCLS"):
                     for pi, gi in m.miscls_pairs:
@@ -203,6 +223,7 @@ class ErrorsPage(DetectorPage):
                                 label,
                                 alias,
                                 r.image_path,
+                                r.annotated_path,
                                 "MISCLS",
                                 r.gt[gi].class_name,
                                 r.predictions[pi].class_name,
@@ -228,7 +249,7 @@ class ErrorsPage(DetectorPage):
         label_by_code = {"FP": LABEL_FP, "FN": LABEL_FN, "MISCLS": LABEL_MISCLS}
         from PySide6.QtGui import QBrush, QColor
 
-        for i, (label, alias, p, code, cgt, cpr, cf) in enumerate(rows):
+        for i, (label, alias, p, annot_path, code, cgt, cpr, cf) in enumerate(rows):
             self.table.setItem(i, 0, QTableWidgetItem(label))
             self.table.setItem(i, 1, QTableWidgetItem(p.name))
             it = QTableWidgetItem(str(label_by_code.get(code, code)))
@@ -240,12 +261,16 @@ class ErrorsPage(DetectorPage):
             self.table.setItem(i, 5, QTableWidgetItem(cf))
             self.table.item(i, 0).setData(Qt.UserRole, alias)
             self.table.item(i, 1).setData(Qt.UserRole, str(p))
+            self.table.item(i, 1).setData(Qt.UserRole + 1, str(annot_path) if annot_path else "")
 
     def _open_image(self, row: int, col: int):
         if row < 0 or self.state.run_dir is None:
             return
         alias = self.table.item(row, 0).data(Qt.UserRole)
         img = Path(self.table.item(row, 1).data(Qt.UserRole))
-        annot = self.state.run_dir / alias / f"{img.stem}_annot.png"
+        annot_data = self.table.item(row, 1).data(Qt.UserRole + 1)
+        annot = (
+            Path(annot_data) if annot_data else self.state.run_dir / alias / f"{img.stem}_annot.png"
+        )
         if annot.exists():
             open_in_system(str(annot))

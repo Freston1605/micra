@@ -259,6 +259,7 @@ class RunPage(DetectorPage):
         self.state.run_started.emit()
         self.btn_start.setEnabled(False)
         self.btn_stop.setEnabled(True)
+        self.btn_review.setEnabled(False)
         self.progress.setValue(0)
 
         self.runner = DetectorRunner(self.state)
@@ -315,7 +316,7 @@ class RunPage(DetectorPage):
         self.state.set_running(False)
         self.btn_start.setEnabled(True)
         self.btn_stop.setEnabled(False)
-        self.btn_review.setEnabled(True)
+        self.btn_review.setEnabled(any(self.state.results.values()))
         self.lbl_progress_info.setText(
             _("Ready. Press “Review full screen” to inspect and correct.")
         )
@@ -334,6 +335,7 @@ class RunPage(DetectorPage):
         self.state.set_running(False)
         self.btn_start.setEnabled(True)
         self.btn_stop.setEnabled(False)
+        self.btn_review.setEnabled(any(self.state.results.values()))
         self.lbl_progress_info.setText(_("Error: %(message)s") % {"message": msg})
         QMessageBox.critical(self, _("The run failed"), msg)
         self.state.run_failed.emit()
