@@ -81,6 +81,7 @@ class ViewerCanvas(QWidget):
         self._cursor_img: QPointF | None = None
 
         state.image_loaded.connect(self._on_image_loaded)
+        state.image_cleared.connect(self._on_image_cleared)
         state.detections_changed.connect(self.update)
         state.calib_pts_changed.connect(lambda _: self.update())
 
@@ -103,6 +104,13 @@ class ViewerCanvas(QWidget):
         # to another picture.
         self._user_view = False
         self._fit_to_window()
+        self.update()
+
+    def _on_image_cleared(self) -> None:
+        """Drop the current pixmap when the state has no image to show."""
+        self._pixmap = None
+        self._cursor_img = None
+        self._user_view = False
         self.update()
 
     def has_image(self) -> bool:
@@ -388,7 +396,6 @@ class ViewerCanvas(QWidget):
         shortcuts, so they also work while the focus sits elsewhere.
         """
         key = ev.key()
-        mod = ev.modifiers()  # noqa: F841
         if key == Qt.Key_Escape:
             self.state.cancel_calib()
         elif key == Qt.Key_Left:
