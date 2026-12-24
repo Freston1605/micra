@@ -288,7 +288,7 @@ class ReportPage(TrainerPage):
         if not run:
             QMessageBox.warning(self, _("No run"), _("No runs available."))
             return
-        out = run / "reporte_entrenamiento.html"
+        out = run / "training_report.html"
         self._run_worker(run, out)
 
     def _save_as(self):
@@ -299,7 +299,7 @@ class ReportPage(TrainerPage):
         f, _unused = QFileDialog.getSaveFileName(
             self,
             _("Save report"),
-            str(run / "reporte_entrenamiento.html"),
+            str(run / "training_report.html"),
             _("HTML (*.html)"),
         )
         if f:

@@ -648,6 +648,8 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
         self.state.image_loaded.connect(self._on_image_loaded)
 
+        self.state.image_cleared.connect(self._on_image_cleared)
+
         self.state.detections_changed.connect(self._on_detections_changed)
 
         self.state.calib_changed.connect(self._on_calib_changed)
@@ -692,10 +694,8 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
             total = len(self.state.images)
 
-            if total > 1:
-                self.nav_frame.setVisible(True)
-
-                self._update_nav()
+            self.nav_frame.setVisible(total > 1)
+            self._update_nav()
 
     def _on_image_loaded(self, path: Path):
 
@@ -706,6 +706,13 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
         self._update_status_bar()
 
         self._set_status(_("● Image loaded"), T.OK)
+
+    def _on_image_cleared(self) -> None:
+        self.lbl_img_name.setText("")
+        self.nav_frame.setVisible(False)
+        self._update_nav()
+        self._update_status_bar()
+        self._set_status("● " + _("No image"), T.MUTED)
 
     def _update_nav(self):
 
@@ -1608,12 +1615,11 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
     def dropEvent(self, ev):
         """Loads a dropped model or shows a dropped image, then accepts the drop.
 
-        A ``.pt`` path replaces ``state.model`` and its name goes to the model
-        label. The path is stored without loading, so a missing or broken file
-        is only discovered when the first prediction loads it, and the status
-        line reports the model as loaded either way. An image goes through
-        ``load_single`` and hides the navigation frame, because one dropped
-        file is a list of one. Paths of any other kind are ignored.
+        A ``.pt`` path is loaded before it replaces ``state.model``; a missing or
+        broken file reports the error and leaves the previous model in place. An
+        image goes through ``load_single`` and hides the navigation frame,
+        because one dropped file is a list of one. Paths of any other kind are
+        ignored.
         """
 
         for url in ev.mimeData().urls():
@@ -1623,7 +1629,9 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
                 try:
                     from polyx.core.detect.yolo import YoloModel
 
-                    self.state.model = YoloModel(str(path))
+                    model = YoloModel(str(path))
+                    model.load()
+                    self.state.model = model
 
                     self.lbl_model.setText(path.name)
 

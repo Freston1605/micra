@@ -15,6 +15,20 @@ from .dominio import choose_better_in_real
 from .state import EpochMetrics, TrainerState
 
 
+def loss_values_from_trainer(trainer) -> tuple[float, float, float]:
+    """Read box/cls/dfl losses from an Ultralytics trainer, defaulting safely."""
+    items = getattr(trainer, "loss_items", None)
+    if items is None:
+        return 0.0, 0.0, 0.0
+    vals: list[float] = []
+    for i in range(3):
+        try:
+            vals.append(float(items[i]))
+        except (TypeError, ValueError, IndexError):
+            vals.append(0.0)
+    return vals[0], vals[1], vals[2]
+
+
 class TrainerRunner(QThread):
     """Launches an Ultralytics training on a separate thread and emits per-epoch signals."""
 
@@ -42,11 +56,11 @@ class TrainerRunner(QThread):
         there_is_real = any(c.get("f1_real") is not None for c in comparison)
         self.log_line.emit("")
         self.log_line.emit("=" * 60)
-        self.log_line.emit("  COMPARACION DE ARQUITECTURAS")
+        self.log_line.emit("  ARCHITECTURE COMPARISON")
         self.log_line.emit("=" * 60)
         self.log_line.emit(
-            f"  Configuracion identica: imgsz={p.imgsz} · batch={p.batch} · "
-            f"epocas={p.epochs} · lr0={p.lr0}"
+            f"  Identical config: imgsz={p.imgsz} · batch={p.batch} · "
+            f"epochs={p.epochs} · lr0={p.lr0}"
         )
         self.log_line.emit("")
         header_line = f"  {'familia':<10}{'peso base':<16}{'mAP50':>9}{'epoca':>8}"
@@ -65,7 +79,7 @@ class TrainerRunner(QThread):
         # the number that describes what these weights will do on field photos.
         # The global mAP mixes laboratory and field and is useless here.
         key_2 = "f1_real" if there_is_real else "map50"
-        label = "F1 en sedimento real" if there_is_real else "mAP50"
+        label = "F1 on real sediment" if there_is_real else "mAP50"
         useful = [c for c in comparison if c.get(key_2) is not None]
         if not useful:
             useful, key_2, label = comparison, "map50", "mAP50"
@@ -74,17 +88,15 @@ class TrainerRunner(QThread):
         d = best[key_2] - worst[key_2]
         self.log_line.emit("")
         self.log_line.emit(
-            f"  Mejor: {best['familia']} ({label} {best[key_2]:.4f}, "
-            f"+{d:.4f} sobre {worst['familia']})"
+            f"  Best: {best['familia']} ({label} {best[key_2]:.4f}, "
+            f"+{d:.4f} over {worst['familia']})"
         )
         if there_is_real:
-            self.log_line.emit("  Los pesos a usar para detectar son los best_real.pt.")
+            self.log_line.emit("  The weights to use for detection are best_real.pt.")
         # Without repetitions architecture cannot be separated from random seed.
-        self.log_line.emit("  Con un entrenamiento por arquitectura, una diferencia pequena")
-        self.log_line.emit("  no distingue el diseno del azar de inicializacion.")
-        self.log_line.emit(
-            "  Los pesos quedaron en runs_train/; comparalos en la pestana Comparar."
-        )
+        self.log_line.emit("  With one training run per architecture, a small difference")
+        self.log_line.emit("  does not separate architecture from initialization randomness.")
+        self.log_line.emit("  Weights were saved in runs_train/; compare them in the Compare tab.")
         self.log_line.emit("=" * 60)
 
     def _diagnose_hardware(self, torch, p) -> str:
@@ -115,15 +127,15 @@ class TrainerRunner(QThread):
         req = (p.device or "0").strip().lower()
         if not cuda_ok and req != "cpu":
             self.log_line.emit(
-                "[ATENCION] GPU (CUDA/ROCm) no disponible — se forzará entrenamiento en CPU."
+                "[WARNING] GPU (CUDA/ROCm) not available — training will fall back to CPU."
             )
             effective_device = "cpu"
         elif req in ("cpu",):  # noqa: FURB171
-            self.log_line.emit("[INFO] Entrenando en CPU (por configuración).")
+            self.log_line.emit("[INFO] Training on CPU (by configuration).")
             effective_device = "cpu"
         else:
             effective_device = f"cuda:{req}" if req.isdigit() else req
-            self.log_line.emit(f"[INFO] Entrenando en GPU: {effective_device}")
+            self.log_line.emit(f"[INFO] Training on GPU: {effective_device}")
         self.log_line.emit("=" * 60)
         return effective_device
 
@@ -180,8 +192,8 @@ class TrainerRunner(QThread):
                 families = [mdl.family]
                 if mdl.compare_families:
                     self.log_line.emit(
-                        "[ATENCION] Hay pesos personalizados cargados: se ignora "
-                        "la comparacion de arquitecturas y se entrena solo ese .pt."
+                        "[WARNING] Custom weights are loaded: ignoring "
+                        "architecture comparison and training only that .pt."
                     )
             else:
                 families = mdl.families_to_train()
@@ -195,11 +207,13 @@ class TrainerRunner(QThread):
             if len(families) > 1:
                 self.log_line.emit("=" * 60)
                 self.log_line.emit(
-                    f"[INFO] Comparacion de arquitecturas: se entrenaran "
-                    f"{len(families)} modelos ({', '.join(families)}) con "
-                    f"identica configuracion."
+                    f"[INFO] Architecture comparison: training "
+                    f"{len(families)} models ({', '.join(families)}) with "
+                    f"identical configuration."
                 )
-                self.log_line.emit("[INFO] Van en secuencia, no en paralelo: comparten GPU.")
+                self.log_line.emit(
+                    "[INFO] They run sequentially, not in parallel: they share the GPU."
+                )
                 self.log_line.emit("=" * 60)
 
             # Callbacks are registered once but serve several runs,
@@ -213,15 +227,16 @@ class TrainerRunner(QThread):
                 try:
                     ep = int(trainer.epoch) + 1
                     metrics = trainer.metrics or {}
+                    box_loss, cls_loss, dfl_loss = loss_values_from_trainer(trainer)
                     em = EpochMetrics(
                         epoch=ep,
                         precision=float(metrics.get("metrics/precision(B)", 0.0)),
                         recall=float(metrics.get("metrics/recall(B)", 0.0)),
                         map50=float(metrics.get("metrics/mAP50(B)", 0.0)),
                         map50_95=float(metrics.get("metrics/mAP50-95(B)", 0.0)),
-                        box_loss=float(getattr(trainer, "loss_items", [0])[0])
-                        if getattr(trainer, "loss_items", None) is not None
-                        else 0.0,
+                        box_loss=box_loss,
+                        cls_loss=cls_loss,
+                        dfl_loss=dfl_loss,
                         lr=float(trainer.optimizer.param_groups[0]["lr"])
                         if trainer.optimizer
                         else 0.0,
@@ -255,33 +270,32 @@ class TrainerRunner(QThread):
                         trainer.stop = True
                         run_current["abortado"] = True
                         self.log_line.emit(
-                            "[INFO] Solicitud de detención recibida: "
-                            "se parará al final de esta época."
+                            "[INFO] Stop requested: training will stop at the end of this epoch."
                         )
                 except Exception as e:  # noqa: BLE001
                     self.log_line.emit(f"[WARN] callback error: {e}")
 
             def _on_train_start(trainer):
-                self.log_line.emit("[INFO] Entrenamiento iniciado.")
+                self.log_line.emit("[INFO] Training started.")
                 self.log_line.emit(f"[INFO] Run: {run_current['nombre']}")
                 self.log_line.emit(
-                    f"[INFO] Imgsz: {p.imgsz} · Batch: {p.batch} · Epochs: {p.epochs}"
+                    f"[INFO] imgsz: {p.imgsz} · batch: {p.batch} · epochs: {p.epochs}"
                 )
                 # Confirm the EFFECTIVE device of the model (this is the truth)
                 try:
                     model_dev = next(trainer.model.parameters()).device
-                    self.log_line.emit(f"[HW✓] Modelo Ultralytics colocado en: {model_dev}")
+                    self.log_line.emit(f"[HW✓] Ultralytics model placed on: {model_dev}")
                     if "cuda" not in str(model_dev) and effective_device != "cpu":
                         self.log_line.emit(
-                            "[ALERTA] Pediste GPU pero Ultralytics movió el modelo a CPU. "
-                            "Causas tipicas: OOM al probar, AMP check fallido, o driver "
-                            "incompatible. Revisa la salida arriba."
+                            "[ALERT] You requested GPU but Ultralytics moved the model to CPU. "
+                            "Typical causes: OOM during warmup, failed AMP check, or "
+                            "incompatible driver. Check the output above."
                         )
                 except Exception as e:  # noqa: BLE001
-                    self.log_line.emit(f"[WARN] No se pudo verificar device del modelo: {e}")
+                    self.log_line.emit(f"[WARN] Could not verify model device: {e}")
 
             def _on_train_end(trainer):
-                self.log_line.emit("[INFO] Entrenamiento finalizado.")
+                self.log_line.emit("[INFO] Training finished.")
 
             # Cache: ultralytics accepts True/False/'ram'/'disk'
             cache_val: object = p.cache

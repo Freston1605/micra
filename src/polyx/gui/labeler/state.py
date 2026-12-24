@@ -394,10 +394,19 @@ class LabelerState(QObject):
     def set_class_names(self, names: list[str]):
         """Replaces the class list and announces it.
 
-        The names are stored as given. The active index is not revalidated, so
-        a shorter list can leave it pointing past the end until the next
-        :meth:`set_active_class`; the window rebuilds its buttons from the
-        signal.
+        A valid active index is kept; one that no longer fits the new list is
+        clamped to the last class (or 0 when the list is empty) and announced so
+        the window and editor stay in range.
         """
         self.class_names = names
         self.classes_changed.emit(names)
+        if not self.class_names:
+            new_active = 0
+        else:
+            new_active = min(max(self.active_class, 0), len(self.class_names) - 1)
+        if new_active != self.active_class:
+            self.active_class = new_active
+            editor = self.current_editor
+            if editor is not None:
+                editor.set_active_class(new_active)
+            self.active_class_changed.emit(new_active)
