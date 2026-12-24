@@ -1104,6 +1104,7 @@ def test_an_explicit_language_with_an_empty_catalog_directory_is_logged(
     """A directory is not a catalog: a chosen language with no file is an error."""
     import polyx.core.i18n as i18n
 
+    previous_language = i18n.language()
     real_locales = i18n.LOCALES_DIR
     (tmp_path / "fr" / "LC_MESSAGES").mkdir(parents=True)
     monkeypatch.setattr(i18n, "LOCALES_DIR", tmp_path)
@@ -1113,13 +1114,14 @@ def test_an_explicit_language_with_an_empty_catalog_directory_is_logged(
 
     assert "fr" in caplog.text
     monkeypatch.setattr(i18n, "LOCALES_DIR", real_locales)
-    assert i18n.set_language("es") is True
+    i18n.set_language(previous_language, persist=False)
 
 
 def test_a_detected_system_language_without_a_catalog_stays_silent(tmp_path, monkeypatch, caplog):
     """The system locale was detected, not chosen: falling back is not an error."""
     import polyx.core.i18n as i18n
 
+    previous_language = i18n.language()
     real_locales = i18n.LOCALES_DIR
     (tmp_path / "fr" / "LC_MESSAGES").mkdir(parents=True)
     monkeypatch.setattr(i18n, "LOCALES_DIR", tmp_path)
@@ -1132,7 +1134,7 @@ def test_a_detected_system_language_without_a_catalog_stays_silent(tmp_path, mon
 
     assert caplog.text == ""
     monkeypatch.setattr(i18n, "LOCALES_DIR", real_locales)
-    assert i18n.set_language("es") is True
+    i18n.set_language(previous_language, persist=False)
 
 
 def test_available_languages_discovers_a_new_catalog_directory(tmp_path, monkeypatch):
@@ -1158,6 +1160,8 @@ def test_available_languages_discovers_a_new_catalog_directory(tmp_path, monkeyp
 def test_a_fresh_checkout_compiles_a_catalog_on_demand(tmp_path, monkeypatch):
     import polyx.core.i18n as i18n
 
+    previous_language = i18n._language
+    previous_catalog = i18n._catalog
     (tmp_path / "es" / "LC_MESSAGES").mkdir(parents=True)
     (tmp_path / "es" / "LC_MESSAGES" / "messages.po").write_text(
         _catalog(_entry("Open", "Abrir")), encoding="utf-8"
@@ -1169,5 +1173,5 @@ def test_a_fresh_checkout_compiles_a_catalog_on_demand(tmp_path, monkeypatch):
     assert i18n.set_language("en") is True
     assert i18n.set_language("es") is True
     assert i18n._("Open") == "Abrir"
-    monkeypatch.setattr(i18n, "_language", "en")
-    monkeypatch.setattr(i18n, "_catalog", importlib.import_module("gettext").NullTranslations())
+    monkeypatch.setattr(i18n, "_language", previous_language)
+    monkeypatch.setattr(i18n, "_catalog", previous_catalog)
