@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Poly-X\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 12:48-0300\n"
+"POT-Creation-Date: 2026-12-24 12:50-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -2052,6 +2052,7 @@ msgid "Inference"
 msgstr "Inferencia"
 
 #: src/polyx/gui/detector/pages/parameters.py:102 src/polyx/gui/labeler/window.py:42
+#: src/polyx/gui/trainer/pages/augmentation.py:73 src/polyx/gui/trainer/pages/augmentation.py:162
 #: src/polyx/gui/trainer/state.py:92 src/polyx/gui/trainer/state.py:331
 msgid "Custom"
 msgstr "Personalizado"
@@ -4824,11 +4825,11 @@ msgstr "para CUDA %(version)s"
 msgid "for ROCm %(version)s"
 msgstr "para ROCm %(version)s"
 
-#: src/polyx/gui/trainer/runner.py:158
+#: src/polyx/gui/trainer/runner.py:170
 msgid "Missing data.yaml. Load it in the Dataset tab."
 msgstr "Falta data.yaml. Cárgalo en la pestaña Dataset."
 
-#: src/polyx/gui/trainer/runner.py:147
+#: src/polyx/gui/trainer/runner.py:159
 #, python-format
 msgid "Could not import Ultralytics / PyTorch: %(error)s"
 msgstr "No se pudo importar Ultralytics / PyTorch: %(error)s"
@@ -5000,11 +5001,11 @@ msgstr ""
 msgid "YOLO Trainer"
 msgstr "Entrenador YOLO"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:58
+#: src/polyx/gui/trainer/pages/augmentation.py:57
 msgid "Data augmentation"
 msgstr "Augmentación de datos"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:59
+#: src/polyx/gui/trainer/pages/augmentation.py:58
 msgid ""
 "Artificially increases the variety of the dataset. Useful for small datasets (< 500 images). Too"
 " much augmentation and the model will not converge; too little and it overfits."
@@ -5012,11 +5013,11 @@ msgstr ""
 "Aumenta artificialmente la variedad del dataset. Útil para datasets pequeños (< 500 imágenes). "
 "Demasiado aug = el modelo no converge; muy poco = sobreajuste."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:67
+#: src/polyx/gui/trainer/pages/augmentation.py:66
 msgid "Augmentation level"
 msgstr "Nivel de augmentación"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:83
+#: src/polyx/gui/trainer/pages/augmentation.py:85
 msgid ""
 "<b>None</b>: no transformations. &nbsp; <b>Light</b>: flips and HSV jitter only. &nbsp; "
 "<b>Medium</b> (recommended): + mosaic, light mixup. &nbsp; <b>Strong</b>: + aggressive copy-"
@@ -5025,15 +5026,15 @@ msgstr ""
 "<b>Ninguno</b>: sin transformaciones. &nbsp; <b>Suave</b>: solo flips y jitter HSV. &nbsp; "
 "<b>Medio</b> (recomendado): + mosaic, mixup ligero. &nbsp; <b>Fuerte</b>: + copy-paste agresivo."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:94
+#: src/polyx/gui/trainer/pages/augmentation.py:96
 msgid "Manual sliders (advanced)"
 msgstr "Sliders manuales (avanzado)"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:117
+#: src/polyx/gui/trainer/pages/augmentation.py:119
 msgid "Recommendations"
 msgstr "Recomendaciones"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:119
+#: src/polyx/gui/trainer/pages/augmentation.py:121
 msgid ""
 "• <b>Small dataset (&lt; 500 imgs)</b>: use Strong. More synthetic variety makes up for few "
 "examples.<br>• <b>PET/PP/LDPE microplastics</b>: do <b>NOT</b> use a high HSV-H: color is the "
@@ -5046,35 +5047,35 @@ msgstr ""
 "pista principal.<br>• <b>Copy-paste</b> funciona muy bien si el fondo es uniforme (como un "
 "filtro).<br>• Si el modelo no converge (mAP no sube), baja el nivel a Suave o Ninguno."
 
-#: src/polyx/gui/trainer/pages/augmentation.py:70
+#: src/polyx/gui/trainer/pages/augmentation.py:69
 msgid "Level:"
 msgstr "Nivel:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:97
+#: src/polyx/gui/trainer/pages/augmentation.py:99
 msgid "HSV-H (hue):"
 msgstr "HSV-H (tono):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:98
+#: src/polyx/gui/trainer/pages/augmentation.py:100
 msgid "HSV-S (saturation):"
 msgstr "HSV-S (saturación):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:99
+#: src/polyx/gui/trainer/pages/augmentation.py:101
 msgid "HSV-V (value):"
 msgstr "HSV-V (valor):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:100
+#: src/polyx/gui/trainer/pages/augmentation.py:102
 msgid "Fliplr (horizontal):"
 msgstr "Fliplr (horizontal):"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:101
+#: src/polyx/gui/trainer/pages/augmentation.py:103
 msgid "Mosaic:"
 msgstr "Mosaico:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:102
+#: src/polyx/gui/trainer/pages/augmentation.py:104
 msgid "Mixup:"
 msgstr "Mixup:"
 
-#: src/polyx/gui/trainer/pages/augmentation.py:103
+#: src/polyx/gui/trainer/pages/augmentation.py:105
 msgid "Copy-paste:"
 msgstr "Copiar-pegar:"
 
@@ -6118,6 +6119,10 @@ msgstr "%v / %m épocas"
 #: src/polyx/gui/trainer/pages/train.py:241
 msgid "Current epoch"
 msgstr "Época actual"
+
+#: src/polyx/gui/trainer/pages/train.py:247
+msgid "Best mAP@50"
+msgstr "Mejor mAP@50"
 
 #: src/polyx/gui/trainer/pages/train.py:248
 msgid "No improvement"

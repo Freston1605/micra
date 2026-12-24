@@ -244,7 +244,7 @@ class TrainPage(TrainerPage):
         self.kpi_box = KPICard("Box loss", T.WARN)
         self.kpi_prec = KPICard("Precision", T.ACCENT_D)
         self.kpi_rec = KPICard("Recall", T.ACCENT)
-        self.kpi_best = KPICard("Mejor mAP@50", T.OK)
+        self.kpi_best = KPICard(_("Best mAP@50"), T.OK)
         self.kpi_nomp = KPICard(_("No improvement"), T.WARN)
         for w, pos in [
             (self.kpi_epoch, (0, 0)),
@@ -419,7 +419,7 @@ class TrainPage(TrainerPage):
         if not self.state.is_running():
             return
         self.state.request_abort()
-        self.state.train_log.emit("[INFO] Solicitando detener entrenamiento…")
+        self.state.train_log.emit("[INFO] Requesting training stop...")
         # Ultralytics lacks a clean interruption; the flag is checked in the callback
 
     def _open_results(self):

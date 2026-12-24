@@ -133,9 +133,22 @@ def deps_falsos(monkeypatch):
 
     ultralytics_falso = types.ModuleType("ultralytics")
     ultralytics_falso.YOLO = FakeYOLO
+    data_mod = types.ModuleType("ultralytics.data")
+    utils_mod = types.ModuleType("ultralytics.data.utils")
+
+    def _img2label_paths(paths):
+        return [
+            str(Path(p)).replace("/images/", "/labels/").rsplit(".", 1)[0] + ".txt" for p in paths
+        ]
+
+    utils_mod.img2label_paths = _img2label_paths
+    data_mod.utils = utils_mod
+    ultralytics_falso.data = data_mod
 
     monkeypatch.setitem(sys.modules, "torch", torch_falso)
     monkeypatch.setitem(sys.modules, "ultralytics", ultralytics_falso)
+    monkeypatch.setitem(sys.modules, "ultralytics.data", data_mod)
+    monkeypatch.setitem(sys.modules, "ultralytics.data.utils", utils_mod)
     FakeYOLO.al_entrenar = None
     FakeYOLO.instances = []
     return types.SimpleNamespace(torch=torch_falso, ultralytics=ultralytics_falso)
@@ -269,7 +282,7 @@ class TestCicloDeVidaFeliz:
         assert recolector.metricas[-1].map50 > recolector.metricas[0].map50
         assert recolector.abortados == 0
         assert recolector.fallos == []
-        assert any("Entrenamiento iniciado" in l for l in recolector.lineas)  # noqa: E741
+        assert any("Training started." in l for l in recolector.lineas)  # noqa: E741
         assert any("PyTorch 2.5.1+fake" in l for l in recolector.lineas)  # noqa: E741
 
     def test_complete_apunta_a_best_pt_real(self, qapp, tmp_path, deps_falsos):
@@ -335,7 +348,7 @@ class TestAborto:
         assert [m.epoch for m in recolector.metricas] == [1]
         assert estado["pedido"]  # la solicitud se hizo en mitad del run
         assert st._abort is False, "la bandera quedo consumida exacta vez, no clavada"
-        assert any("Solicitud de detención" in l for l in recolector.lineas)  # noqa: E741
+        assert any("Stop requested:" in l for l in recolector.lineas)  # noqa: E741
 
         aborted = next(e for e in events if e["event"] == "train.aborted")
         assert aborted["data"]["families_completed"] == 1
@@ -440,4 +453,22 @@ class TestComparacionDeFamilias:
         assert recolector.finales == [str(expected)]
         assert expected.exists()
         assert (tmp_path / "runs_train" / "corrida_v8" / "weights" / "best.pt").exists()
-        assert any("COMPARACION DE ARQUITECTURAS" in l for l in recolector.lineas)  # noqa: E741
+        assert any("ARCHITECTURE COMPARISON" in l for l in recolector.lineas)  # noqa: E741
+
+
+def test_loss_values_from_trainer_reads_box_cls_dfl():
+    class FakeTrainer:
+        loss_items = [1.5, 2.5, 3.5]
+
+    from polyx.gui.trainer.runner import loss_values_from_trainer
+
+    assert loss_values_from_trainer(FakeTrainer()) == (1.5, 2.5, 3.5)
+
+
+def test_loss_values_from_trainer_defaults_when_missing():
+    class FakeTrainer:
+        loss_items = None
+
+    from polyx.gui.trainer.runner import loss_values_from_trainer
+
+    assert loss_values_from_trainer(FakeTrainer()) == (0.0, 0.0, 0.0)
