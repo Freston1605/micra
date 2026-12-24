@@ -61,7 +61,7 @@ SIZE_TOTAL = 200 * 1024 * 1024  # cap on the TOTAL size of the logs folder
 
 _run_local = threading.local()
 _loggers: dict[str, logging.Logger] = {}
-# RLock: `podar()` acquires it inside `logger_para()`, which already holds it.
+# RLock: ``prune()`` takes it while ``logger_for()`` already holds it.
 _loggers_lock = threading.RLock()
 # This lock protects logger creation and caching; individual records
 # are handled by logging with its own per-handler lock.
@@ -214,14 +214,14 @@ def logger_for(module: str) -> logging.Logger:
             # Every module start checks that the directory is still within its cap.
             # The newly created file is explicitly protected: it is not yet
             # cached in `_loggers` when pruning runs.
-            prune(folder, active_2=folder / f"{module}.jsonl")
+            prune(folder, active=folder / f"{module}.jsonl")
         except OSError:
             logger.addHandler(logging.NullHandler())
         _loggers[module] = logger
         return logger
 
 
-def prune(folder: Path | None = None, active_2: Path | str | None = None) -> None:
+def prune(folder: Path | None = None, active: Path | str | None = None) -> None:
     """Prunes the logs directory by TOTAL size: cap ``SIZE_TOTAL`` (or ``POLYX_LOG_TOTAL_CAP_MB``).
 
     It adds up the size of the files in the directory (with ``lstat``: a
@@ -239,17 +239,17 @@ def prune(folder: Path | None = None, active_2: Path | str | None = None) -> Non
         folder = folder_logs() if folder is None else Path(folder)
         if not folder.is_dir():
             return
-        active_3: set[str] = set()
-        if active_2 is not None:
-            active_3.add(os.path.normcase(os.path.abspath(str(active_2))))
+        protected: set[str] = set()
+        if active is not None:
+            protected.add(os.path.normcase(os.path.abspath(str(active))))
         with _loggers_lock:
             for lg in list(_loggers.values()):
                 for h in lg.handlers:
                     base = getattr(h, "baseFilename", None)
                     if base:
-                        active_3.add(os.path.normcase(os.path.abspath(base)))
+                        protected.add(os.path.normcase(os.path.abspath(base)))
         total = 0
-        candidates_2: list[tuple[float, str, int, str]] = []  # (mtime, name, bytes, path)
+        candidates: list[tuple[float, str, int, str]] = []  # (mtime, name, bytes, path)
         for input_value in folder.iterdir():
             try:
                 st = input_value.lstat()
@@ -258,18 +258,18 @@ def prune(folder: Path | None = None, active_2: Path | str | None = None) -> Non
             if stat.S_ISDIR(st.st_mode):
                 continue
             total += st.st_size
-            path_2 = os.path.normcase(os.path.abspath(str(input_value)))
-            if path_2 not in active_3:
-                candidates_2.append((st.st_mtime, input_value.name, st.st_size, path_2))
+            path_key = os.path.normcase(os.path.abspath(str(input_value)))
+            if path_key not in protected:
+                candidates.append((st.st_mtime, input_value.name, st.st_size, path_key))
         ceiling = _ceiling_pruning_bytes()
         if total <= ceiling:
             return
-        candidates_2.sort()  # oldest first (mtime, name)
-        for _mtime, _name, size, path_2 in candidates_2:
+        candidates.sort()  # oldest first (mtime, name)
+        for _mtime, _name, size, path_key in candidates:
             if total <= ceiling:
                 break
             try:
-                os.unlink(path_2)
+                os.unlink(path_key)
             except OSError:
                 continue  # could not be removed; continue with the next one
             total -= size
@@ -306,7 +306,7 @@ def clear_run_id() -> None:
 
 
 def event_error(
-    logger: logging.Logger, name_2: str, exc: BaseException, ms: int | None = None, **data
+    logger: logging.Logger, name: str, exc: BaseException, ms: int | None = None, **data
 ) -> None:
     """ERROR-level event with a full traceback.
 
@@ -315,36 +315,36 @@ def event_error(
     """
     try:  # noqa: SIM105
         logger._log(
-            logging.ERROR, name_2, (), exc_info=exc, extra={"event": name_2, "data": data, "ms": ms}
+            logging.ERROR, name, (), exc_info=exc, extra={"event": name, "data": data, "ms": ms}
         )
     except Exception:  # noqa: BLE001, S110
         pass
 
 
 def event(
-    logger: logging.Logger, name_2: str, level: int = logging.INFO, ms: int | None = None, **data
+    logger: logging.Logger, name: str, level: int = logging.INFO, ms: int | None = None, **data
 ) -> None:
-    """Emits a verb.object event with the payload in ``datos``.
+    """Emits a verb.object event with the payload in ``data``.
 
     Never raises: a logging-system failure cannot stop the analysis.
     """
     try:  # noqa: SIM105
-        logger._log(level, name_2, (), extra={"event": name_2, "data": data, "ms": ms})
+        logger._log(level, name, (), extra={"event": name, "data": data, "ms": ms})
     except Exception:  # noqa: BLE001, S110
         pass
 
 
 @contextmanager
 def timer(
-    logger: logging.Logger, name_2: str, level: int = logging.INFO, **data
+    logger: logging.Logger, name: str, level: int = logging.INFO, **data
 ) -> Generator[None, None, None]:
-    """Context manager that emits ``nombre.start`` / ``nombre.finish`` with ms.
+    """Context manager that emits ``name.start`` / ``name.finish`` with ms.
 
-    If the block raises, it emits ``nombre.error`` at ERROR with the
+    If the block raises, it emits ``name.error`` at ERROR with the
     traceback and RERAISES: logging for observability does not capture
     anyone's error.
     """
-    event(logger, f"{name_2}.start", level=level, **data)
+    event(logger, f"{name}.start", level=level, **data)
     t0 = time.perf_counter()
     try:
         yield
@@ -353,13 +353,13 @@ def timer(
         try:  # noqa: SIM105
             logger._log(
                 logging.ERROR,
-                f"{name_2}.error",
+                f"{name}.error",
                 (),
                 exc_info=exc,
-                extra={"event": f"{name_2}.error", "data": data, "ms": ms},
+                extra={"event": f"{name}.error", "data": data, "ms": ms},
             )
         except Exception:  # noqa: BLE001, S110
             pass
         raise
     ms = int((time.perf_counter() - t0) * 1000)
-    event(logger, f"{name_2}.finish", level=level, ms=ms, **data)
+    event(logger, f"{name}.finish", level=level, ms=ms, **data)

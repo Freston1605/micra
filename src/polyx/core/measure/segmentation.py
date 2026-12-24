@@ -11,7 +11,7 @@ from . import morphology_constants as C
 def box_margin(box_width: float, box_height: float) -> int:
     """How much background is cropped around the box, in pixels.
 
-    Proportional to the smaller side, with a minimum. The 0.50 is not
+    Proportional to the longer side, with a minimum. The 0.50 is not
     arbitrary: with 0.35 a neighbouring particle that barely grazed ours fell
     almost entirely OUTSIDE the crop, and a truncated neighbour loses its
     core, so the watershed never got to separate them. Measured on two 60 px
