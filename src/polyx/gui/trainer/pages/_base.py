@@ -5,6 +5,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QThread
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
+from polyx.core.i18n import LazyString
 from polyx.gui import iconos
 from polyx.gui import theme as T
 
@@ -48,8 +49,8 @@ class TrainerPage(QWidget):
     """Page with a manual-style header: large icon + title + subtitle."""
 
     PAGE_ICON: str = "diana"
-    PAGE_TITLE: str = ""
-    PAGE_DESCRIPTION: str = ""
+    PAGE_TITLE: str | LazyString = ""
+    PAGE_DESCRIPTION: str | LazyString = ""
 
     def __init__(self, state: TrainerState, parent=None):
         super().__init__(parent)

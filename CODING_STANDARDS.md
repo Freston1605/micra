@@ -67,7 +67,7 @@ the audit, palette, ruff and ty without the suite:
 
 - [ ] `pytest` passes with zero failures and zero skips.
 - [ ] `ruff check` and `ruff format --check` are clean.
-- [ ] `ty check src/polyx/core src/polyx/cli` is clean.
+- [ ] `ty check src/polyx` is clean.
 - [ ] `english-added-lines` — the lines a commit adds to `src/` or `tests/`
       carry no Spanish comments, docstrings or identifiers (the vocabulary
       in `tests/english_scan.py`). On a whole-tree run, a `src/` file with no

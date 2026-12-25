@@ -169,8 +169,10 @@ class ReviewDialog(QDialog):
         root.addLayout(btns)
 
         # Shortcuts
-        QShortcut(QKeySequence(Qt.Key_Left), self, activated=self._go_prev)
-        QShortcut(QKeySequence(Qt.Key_Right), self, activated=self._go_next)
+        prev_shortcut = QShortcut(QKeySequence(Qt.Key_Left), self)
+        prev_shortcut.activated.connect(self._go_prev)
+        next_shortcut = QShortcut(QKeySequence(Qt.Key_Right), self)
+        next_shortcut.activated.connect(self._go_next)
 
         self._populate_models()
 

@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from polyx.core.i18n import _, lazy
+from polyx.core.i18n import LazyString, _, lazy
 from polyx.gui import i18n_qt, iconos, marca
 from polyx.gui import theme as T
 from polyx.gui.widgets import LogoBadge, reset_central_widget
@@ -46,7 +46,7 @@ class SidebarButton(QPushButton):
     color, so it cannot be tinted with the accent color when the page is active.
     """
 
-    def __init__(self, icon_name: str, text: str):
+    def __init__(self, icon_name: str, text: str | LazyString):
         super().__init__(f"   {text}")
         self.setCheckable(True)
         self.setCursor(Qt.PointingHandCursor)

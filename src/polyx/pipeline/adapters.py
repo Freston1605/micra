@@ -626,7 +626,8 @@ def _install_chunked_mask_postprocess(model: Any) -> None:
             pasted_images.append(merged)
         return pasted_images
 
-    transform.postprocess = postprocess
+    if transform is not None:
+        transform.postprocess = postprocess
 
 
 def _concatenate(parts: list[Any]) -> Any:
@@ -1015,6 +1016,7 @@ class _YoloDataModule:
         from torch.utils.data import DataLoader
 
         self.setup("fit")
+        assert self._train_dataset is not None
         return DataLoader(
             self._train_dataset,
             batch_size=self.protocol.batch,
@@ -1039,7 +1041,7 @@ class _YoloDataModule:
             )
             self._val_dataset = _YoloValidationPaths(paths)
         return DataLoader(
-            self._val_dataset,
+            self._val_dataset,  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
             batch_size=self.protocol.batch,
             shuffle=False,
             num_workers=0,
@@ -1314,6 +1316,7 @@ class _MaskDataModule:
         from torch.utils.data import DataLoader
 
         self.setup("fit")
+        assert self._train_dataset is not None
         return DataLoader(
             self._train_dataset,
             batch_size=self.protocol.batch,

@@ -63,13 +63,6 @@ jobs:
       - name: Run the gate
         run: uv run --locked --extra gui python tools/check.py --skip-lock-check
 
-      # Type check: the gate blocks on the engine (core + cli); the GUI stays
-      # advisory until its dynamic theme/Qt surface is typed. ty is Astral's
-      # checker; config lives in [tool.ty] in pyproject.toml.
-      - name: Type check (GUI, advisory)
-        run: uv run --locked --extra gui ty check src/polyx/gui
-        continue-on-error: true
-
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

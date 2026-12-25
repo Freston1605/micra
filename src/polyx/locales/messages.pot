@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Poly-X VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:56-0300\n"
+"POT-Creation-Date: 2026-12-24 23:30-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1041,122 +1041,122 @@ msgstr ""
 msgid "Opening…"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:397 src/polyx/gui/preferencias.py:147 src/polyx/gui/preferencias.py:171
+#: src/polyx/gui/launcher.py:398 src/polyx/gui/preferencias.py:147 src/polyx/gui/preferencias.py:171
 msgid "Preferences"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:399
+#: src/polyx/gui/launcher.py:400
 msgid "Theme, language and motion"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:426
+#: src/polyx/gui/launcher.py:427
 msgid "● ANALYSIS PLATFORM"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:435 src/polyx/gui/launcher.py:625
+#: src/polyx/gui/launcher.py:436 src/polyx/gui/launcher.py:626
 msgid "MICRA"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:437
+#: src/polyx/gui/launcher.py:438
 msgid "analytics"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:444
+#: src/polyx/gui/launcher.py:445
 msgid "Detection and classification platform for microplastics"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:449
+#: src/polyx/gui/launcher.py:450
 msgid ""
 "Automated detection of PET, PP and LDPE by Nile Red fluorescence (254 nm) and machine learning. "
 "Training, labeling, detection and reporting in a single workflow."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:459
+#: src/polyx/gui/launcher.py:460
 msgid "Designed and developed by <b>Cristofher Ferrada</b> · PhD (c) in Chemistry, 2026"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:483
+#: src/polyx/gui/launcher.py:484
 msgid "MODULES"
 msgstr ""
 
 #: src/polyx/gui/detector/window.py:174 src/polyx/gui/labeler/window.py:345
 #: src/polyx/gui/labeler/window.py:372 src/polyx/gui/labeler/window.py:684
-#: src/polyx/gui/launcher.py:558 src/polyx/gui/trainer/window.py:180
+#: src/polyx/gui/launcher.py:559 src/polyx/gui/trainer/window.py:180
 #: src/polyx/gui/viewer/window.py:635
 msgid "● Ready"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:566
+#: src/polyx/gui/launcher.py:567
 msgid "README"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:387
+#: src/polyx/gui/launcher.py:388
 msgid "Microplastics analytics suite"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:472
+#: src/polyx/gui/launcher.py:473
 msgid "Polymers"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:473
+#: src/polyx/gui/launcher.py:474
 msgid "Nile Red fluorescence"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:475
+#: src/polyx/gui/launcher.py:476
 msgid "measurement"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:475
+#: src/polyx/gui/launcher.py:476
 msgid "per-pixel calibration"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:496
+#: src/polyx/gui/launcher.py:497
 msgid "Detector"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:497
+#: src/polyx/gui/launcher.py:498
 msgid ""
 "Analyzes images with a trained .pt model. Produces annotated output, a CSV of centroids and "
 "diameters, global metrics and an HTML detection report."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:511
+#: src/polyx/gui/launcher.py:512
 msgid "Trainer"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:512
+#: src/polyx/gui/launcher.py:513
 msgid ""
 "Trains YOLO v8 / v11 models. Live curves, automatic quality recommendations and comparison "
 "against earlier runs."
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:146 src/polyx/gui/launcher.py:526
+#: src/polyx/gui/labeler/window.py:146 src/polyx/gui/launcher.py:527
 msgid "Labeler"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:527
+#: src/polyx/gui/launcher.py:528
 #, python-format
 msgid ""
 "Annotates images in YOLO format. Supports pre-annotation with an existing model plus keyboard "
 "shortcuts, saving ~80% of the manual time."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:541 src/polyx/gui/viewer/window.py:279
+#: src/polyx/gui/launcher.py:542 src/polyx/gui/viewer/window.py:279
 msgid "Viewer"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:542
+#: src/polyx/gui/launcher.py:543
 msgid ""
 "Inspects one image at a time with interactive μm/pixel calibration (line or circle) and precise "
 "per-particle measurement."
 msgstr ""
 
-#: src/polyx/gui/launcher.py:562
+#: src/polyx/gui/launcher.py:563
 #, python-format
 msgid "© Cristofher Ferrada · MICRA v%(version)s"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:622
+#: src/polyx/gui/launcher.py:623
 msgid "README.md not found"
 msgstr ""
 
@@ -1164,7 +1164,7 @@ msgstr ""
 msgid "MODULE"
 msgstr ""
 
-#: src/polyx/gui/launcher.py:609
+#: src/polyx/gui/launcher.py:610
 #, python-format
 msgid "Could not open the module %(module)s"
 msgstr ""
@@ -1293,19 +1293,19 @@ msgstr ""
 msgid "Save corrections (.txt YOLO)"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:225
+#: src/polyx/gui/detector/review_dialog.py:227
 #, python-format
 msgid "Detection review — %(count)d image"
 msgid_plural "Detection review — %(count)d images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/review_dialog.py:230
+#: src/polyx/gui/detector/review_dialog.py:232
 #, python-format
 msgid " (✓%(good)d ✗%(bad)d) — MICRA"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:255
+#: src/polyx/gui/detector/review_dialog.py:257
 msgid "unreviewed"
 msgstr ""
 
@@ -1317,42 +1317,42 @@ msgstr ""
 msgid "Class (for new boxes):"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:246
+#: src/polyx/gui/detector/review_dialog.py:248
 #, python-format
 msgid "Predictions: %(count)d"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:256
+#: src/polyx/gui/detector/review_dialog.py:258
 #, python-format
 msgid "·  %(verdict)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/results.py:649 src/polyx/gui/detector/review_dialog.py:299
+#: src/polyx/gui/detector/pages/results.py:649 src/polyx/gui/detector/review_dialog.py:301
 #: src/polyx/gui/viewer/window.py:996 src/polyx/gui/viewer/window.py:1056
 msgid "Error"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:299 src/polyx/gui/viewer/window.py:1056
+#: src/polyx/gui/detector/review_dialog.py:301 src/polyx/gui/viewer/window.py:1056
 msgid "Could not read the image."
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:319
+#: src/polyx/gui/detector/review_dialog.py:321
 #, python-format
 msgid "✓ Saved: %(path)s  (%(count)d box)"
 msgid_plural "✓ Saved: %(path)s  (%(count)d boxes)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/review_dialog.py:336 src/polyx/gui/trainer/pages/dataset.py:80
+#: src/polyx/gui/detector/review_dialog.py:338 src/polyx/gui/trainer/pages/dataset.py:80
 #: src/polyx/gui/trainer/window.py:28 src/polyx/pipeline/coco_import.py:353
 msgid "Dataset"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:337
+#: src/polyx/gui/detector/review_dialog.py:339
 msgid "There are no boxes in this image. Correct or draw some before sending it."
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:350
+#: src/polyx/gui/detector/review_dialog.py:352
 #, python-format
 msgid ""
 "Sent to the retraining dataset — %(count)d image accumulated in dataset_correcciones/. Once you "
@@ -1363,16 +1363,16 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/review_dialog.py:249
+#: src/polyx/gui/detector/review_dialog.py:251
 #, python-format
 msgid "GT: %(count)d"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:255
+#: src/polyx/gui/detector/review_dialog.py:257
 msgid "✓ Good"
 msgstr ""
 
-#: src/polyx/gui/detector/review_dialog.py:255
+#: src/polyx/gui/detector/review_dialog.py:257
 msgid "✗ Bad"
 msgstr ""
 
@@ -1388,8 +1388,8 @@ msgstr ""
 msgid "Models"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:592 src/polyx/gui/detector/pages/gt_manual.py:870
-#: src/polyx/gui/detector/pages/gt_manual.py:882 src/polyx/gui/detector/window.py:30
+#: src/polyx/gui/detector/pages/gt_manual.py:592 src/polyx/gui/detector/pages/gt_manual.py:872
+#: src/polyx/gui/detector/pages/gt_manual.py:884 src/polyx/gui/detector/window.py:30
 msgid "Manual GT"
 msgstr ""
 
@@ -1704,7 +1704,7 @@ msgstr ""
 msgid "Delete selection"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:694 src/polyx/gui/detector/pages/gt_manual.py:828
+#: src/polyx/gui/detector/pages/gt_manual.py:694 src/polyx/gui/detector/pages/gt_manual.py:830
 msgid "Clear all"
 msgstr ""
 
@@ -1712,18 +1712,18 @@ msgstr ""
 msgid "0 boxes"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:820
+#: src/polyx/gui/detector/pages/gt_manual.py:822
 #, python-format
 msgid "Delete the %(count)d box on this image?"
 msgid_plural "Delete the %(count)d boxes on this image?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:825
+#: src/polyx/gui/detector/pages/gt_manual.py:827
 msgid "(You can undo with Ctrl+Z)"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:896
+#: src/polyx/gui/detector/pages/gt_manual.py:898
 msgid "   ⚠ Run the detection again: the report uses the ground truth read during the last run."
 msgstr ""
 
@@ -1735,34 +1735,34 @@ msgstr ""
 msgid "Class:"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:814 src/polyx/gui/labeler/window.py:660
+#: src/polyx/gui/detector/pages/gt_manual.py:816 src/polyx/gui/labeler/window.py:660
 #, python-format
 msgid "%(count)d box"
 msgid_plural "%(count)d boxes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:870
+#: src/polyx/gui/detector/pages/gt_manual.py:872
 msgid "Select an image first."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:883
+#: src/polyx/gui/detector/pages/gt_manual.py:885
 msgid ""
 "No boxes have been drawn. Save this image as reviewed with zero particles? Any previous "
 "annotation will be overwritten."
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:900
+#: src/polyx/gui/detector/pages/gt_manual.py:902
 #, python-format
 msgid "✓ Saved to: %(path)s%(warning)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:839
+#: src/polyx/gui/detector/pages/gt_manual.py:841
 #, python-format
 msgid "Could not read the size of %(name)s"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:862
+#: src/polyx/gui/detector/pages/gt_manual.py:864
 msgid "Autosaved."
 msgstr ""
 
@@ -1771,7 +1771,7 @@ msgstr ""
 msgid "Drawing: %(width).0f×%(height).0f px"
 msgstr ""
 
-#: src/polyx/gui/detector/pages/gt_manual.py:865 src/polyx/gui/viewer/window.py:1531
+#: src/polyx/gui/detector/pages/gt_manual.py:867 src/polyx/gui/viewer/window.py:1533
 msgid "Error while saving"
 msgstr ""
 
@@ -2963,7 +2963,7 @@ msgstr ""
 msgid "● Folder loaded"
 msgstr ""
 
-#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1638
+#: src/polyx/gui/labeler/window.py:448 src/polyx/gui/viewer/window.py:1640
 msgid "● Model loaded"
 msgstr ""
 
@@ -5721,8 +5721,8 @@ msgstr ""
 
 #: src/polyx/gui/viewer/window.py:309 src/polyx/gui/viewer/window.py:715
 #: src/polyx/gui/viewer/window.py:783 src/polyx/gui/viewer/window.py:902
-#: src/polyx/gui/viewer/window.py:1031 src/polyx/gui/viewer/window.py:1464
-#: src/polyx/gui/viewer/window.py:1485
+#: src/polyx/gui/viewer/window.py:1031 src/polyx/gui/viewer/window.py:1466
+#: src/polyx/gui/viewer/window.py:1487
 msgid "No image"
 msgstr ""
 
@@ -5784,11 +5784,11 @@ msgstr ""
 msgid "✕  Cancel calibration"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:516 src/polyx/gui/viewer/window.py:1470
+#: src/polyx/gui/viewer/window.py:516 src/polyx/gui/viewer/window.py:1472
 msgid "Not calibrated"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:536 src/polyx/gui/viewer/window.py:1301
+#: src/polyx/gui/viewer/window.py:536 src/polyx/gui/viewer/window.py:1303
 msgid "All classes"
 msgstr ""
 
@@ -5820,31 +5820,31 @@ msgstr ""
 msgid "Run folder (runs/detect_...)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1229
+#: src/polyx/gui/viewer/window.py:1231
 msgid "This particle could not be separated from the background"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1345
+#: src/polyx/gui/viewer/window.py:1347
 msgid "● Calibration mode active"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1392
+#: src/polyx/gui/viewer/window.py:1394
 msgid "Calibration — Line"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1394
+#: src/polyx/gui/viewer/window.py:1396
 msgid "Real length of the marked line (μm):"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1434
+#: src/polyx/gui/viewer/window.py:1436
 msgid "Calibration not applied"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1435
+#: src/polyx/gui/viewer/window.py:1437
 msgid "● Calibration not applied"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1491
+#: src/polyx/gui/viewer/window.py:1493
 msgid "Output folder"
 msgstr ""
 
@@ -5945,84 +5945,84 @@ msgstr[1] ""
 msgid "(uncalibrated: sizes in pixels only)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1255
+#: src/polyx/gui/viewer/window.py:1257
 #, python-format
 msgid ""
 "Particle #%(number)s · %(class)s · %(morphotype)s   —   left: no marks · right: green = measured"
 " contour, yellow = Feret, magenta = geodesic"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1270
+#: src/polyx/gui/viewer/window.py:1272
 #, python-format
 msgid "measured by  %(method)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1279
+#: src/polyx/gui/viewer/window.py:1281
 #, python-format
 msgid "Feret       %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1280
+#: src/polyx/gui/viewer/window.py:1282
 #, python-format
 msgid "geodesic    %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1281
+#: src/polyx/gui/viewer/window.py:1283
 #, python-format
 msgid "aspect      %(aspect)8.1f   curvature %(curvature).2f"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1338
+#: src/polyx/gui/viewer/window.py:1340
 msgid ""
 "Click 2 points on\n"
 "a known reference."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1342
+#: src/polyx/gui/viewer/window.py:1344
 msgid ""
 "Click 3 points on the edge\n"
 "of a circular object of known size."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1379
+#: src/polyx/gui/viewer/window.py:1381
 msgid "Enter the real size to finish."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1403
+#: src/polyx/gui/viewer/window.py:1405
 msgid "Calibration — Circle"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1405
+#: src/polyx/gui/viewer/window.py:1407
 msgid ""
 "Real diameter of the circular object (μm):\n"
 "100 mm Petri dish → 100000"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1444
+#: src/polyx/gui/viewer/window.py:1446
 #, python-format
 msgid "%(value).4f μm/px  (%(mode)s)"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1451
+#: src/polyx/gui/viewer/window.py:1453
 #, python-format
 msgid "● Calibration applied: %(value).4f μm/px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1485
+#: src/polyx/gui/viewer/window.py:1487
 msgid "No image is open."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1502
+#: src/polyx/gui/viewer/window.py:1504
 msgid "Cannot export here"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1503
+#: src/polyx/gui/viewer/window.py:1505
 msgid ""
 "This folder contains run.json, which marks a canonical run. Choose a different output folder so "
 "the prediction table is not overwritten."
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1527
+#: src/polyx/gui/viewer/window.py:1529
 msgid "Saved"
 msgstr ""
 
@@ -6087,49 +6087,49 @@ msgid_plural "%(count)s unmeasured"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1271
+#: src/polyx/gui/viewer/window.py:1273
 #, python-format
 msgid "length      %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1277
+#: src/polyx/gui/viewer/window.py:1279
 #, python-format
 msgid "width       %(value)8.1f px"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1289
+#: src/polyx/gui/viewer/window.py:1291
 #, python-format
 msgid "warning: %(message)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1368
+#: src/polyx/gui/viewer/window.py:1370
 #, python-format
 msgid "Click %(count)d more point."
 msgid_plural "Click %(count)d more points."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1440
+#: src/polyx/gui/viewer/window.py:1442
 msgid "line"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1441
+#: src/polyx/gui/viewer/window.py:1443
 msgid "circle"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1524
+#: src/polyx/gui/viewer/window.py:1526
 #, python-format
 msgid "● Saved to %(folder)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1527
+#: src/polyx/gui/viewer/window.py:1529
 #, python-format
 msgid ""
 "Files saved to:\n"
 "%(folder)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1533
+#: src/polyx/gui/viewer/window.py:1535
 msgid "● Error while saving"
 msgstr ""
 
@@ -6153,12 +6153,12 @@ msgstr ""
 msgid "Could not read the predictions: %(error)s"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1273
+#: src/polyx/gui/viewer/window.py:1275
 #, python-format
 msgid "  x %(scale).4f um/px = %(size).0f um"
 msgstr ""
 
-#: src/polyx/gui/viewer/window.py:1278
+#: src/polyx/gui/viewer/window.py:1280
 #, python-format
 msgid "  = %(size).0f um"
 msgstr ""
@@ -6177,7 +6177,7 @@ msgid_plural "● %(count)d detections (imgsz %(imgsz)d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/polyx/gui/viewer/window.py:1641
+#: src/polyx/gui/viewer/window.py:1643
 #, python-format
 msgid "● Error: %(error)s"
 msgstr ""
@@ -6295,27 +6295,27 @@ msgstr ""
 msgid "unsupported headless box image format: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:299
+#: src/polyx/pipeline/dataset.py:301
 #, python-format
 msgid "%(path)s must declare consecutive box class IDs starting at zero"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:415
+#: src/polyx/pipeline/dataset.py:417
 #, python-format
 msgid "%(path)s must declare domain: real (or validation_domain: real) for a benchmark campaign"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:424
+#: src/polyx/pipeline/dataset.py:426
 #, python-format
 msgid "%(path)s must declare info.domain: real for a benchmark campaign"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:459
+#: src/polyx/pipeline/dataset.py:461
 #, python-format
 msgid "the cohorts differ between %(boxes)s and %(masks)s: only-box=%(only_box)s only-mask=%(only_mask)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:496
+#: src/polyx/pipeline/dataset.py:498
 #, python-format
 msgid "the benchmark split %(split)s has no images in either dataset"
 msgstr ""
@@ -6334,58 +6334,58 @@ msgstr ""
 msgid "cannot use %(path)s as a training image: it must be readable and at least 10 pixels on each side"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:264
+#: src/polyx/pipeline/dataset.py:266
 #, python-format
 msgid "%(path)s must be a valid plate_groups CSV with explicit membership for every fold image"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:276
+#: src/polyx/pipeline/dataset.py:278
 #, python-format
 msgid "plate group %(group)s is declared in both the %(first)s and %(second)s splits"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:373
+#: src/polyx/pipeline/dataset.py:375
 #, python-format
 msgid "evaluation split %(split)s in %(path)s needs a directory with images"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:474
+#: src/polyx/pipeline/dataset.py:476
 #, python-format
 msgid ""
 "image %(name)s is in the %(box_fold)s fold of the box dataset and the %(mask_fold)s fold of the "
 "mask dataset"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:485
+#: src/polyx/pipeline/dataset.py:487
 #, python-format
 msgid "image %(name)s has different content in the box and mask datasets (%(box_hash)s != %(mask_hash)s)"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:328
+#: src/polyx/pipeline/dataset.py:330
 #, python-format
 msgid "box split %(split)s must name an image directory, not a file: %(path)s"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:435
+#: src/polyx/pipeline/dataset.py:437
 #, python-format
 msgid ""
 "the box dataset reuses the image name %(name)s across folds; basenames must be unique for a "
 "cohort comparison"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:447
+#: src/polyx/pipeline/dataset.py:449
 #, python-format
 msgid ""
 "the mask dataset reuses the image name %(name)s across folds; basenames must be unique for a "
 "cohort comparison"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:342
+#: src/polyx/pipeline/dataset.py:344
 #, python-format
 msgid "%(path)s in the %(second)s split has identical bytes to an image in the %(first)s split"
 msgstr ""
 
-#: src/polyx/pipeline/dataset.py:361
+#: src/polyx/pipeline/dataset.py:363
 #, python-format
 msgid ""
 "%(path)s is declared in both the %(first)s and the %(second)s splits; an image can belong to one"
@@ -6635,7 +6635,7 @@ msgid ""
 "directory instead of resuming over it"
 msgstr ""
 
-#: src/polyx/pipeline/optuna_sweeper.py:160
+#: src/polyx/pipeline/optuna_sweeper.py:164
 #, python-format
 msgid "recovery of interrupted trials failed (%(count)d); the study was not extended"
 msgstr ""
@@ -6736,7 +6736,7 @@ msgid ""
 "annotation tool."
 msgstr ""
 
-#: src/polyx/pipeline/sweep_app.py:66
+#: src/polyx/pipeline/sweep_app.py:67
 #, python-format
 msgid "study trial %(trial)d is already running in another process"
 msgstr ""

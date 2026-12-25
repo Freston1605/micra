@@ -704,8 +704,10 @@ class GTManualPage(DetectorPage):
         self.body.addWidget(c1)
 
         # Global keyboard shortcuts for arrow navigation
-        QShortcut(QKeySequence(Qt.Key_Left), self, activated=self._go_prev)
-        QShortcut(QKeySequence(Qt.Key_Right), self, activated=self._go_next)
+        prev_shortcut = QShortcut(QKeySequence(Qt.Key_Left), self)
+        prev_shortcut.activated.connect(self._go_prev)
+        next_shortcut = QShortcut(QKeySequence(Qt.Key_Right), self)
+        next_shortcut.activated.connect(self._go_next)
 
         # Subscriptions
         self.state.images_changed.connect(self._refresh_list)

@@ -153,6 +153,8 @@ class DetectionSource(Protocol):
         threshold_px: int = 2000,
         tile: int = 0,
         overlap: float = 0.25,
+        batch: int = 8,
+        agnostic_nms: bool = True,
         record: dict | None = None,
         **kwargs,
     ) -> list[Instance]:
@@ -200,6 +202,8 @@ class SinglePassDetectionSource:
         threshold_px: int = 2000,
         tile: int = 0,
         overlap: float = 0.25,
+        batch: int = 8,
+        agnostic_nms: bool = True,
         record: dict | None = None,
         **kwargs,
     ) -> list[Instance]:

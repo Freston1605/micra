@@ -259,14 +259,14 @@ def _polygon_to_mask(points: np.ndarray, height: int, width: int) -> np.ndarray 
 
 
 def _mask_iou(first: PackedMask | np.ndarray, second: PackedMask | np.ndarray) -> float:
-    first = as_mask(first)
-    second = as_mask(second)
-    if first is None or second is None or first.shape != second.shape:
+    first_mask = as_mask(first)
+    second_mask = as_mask(second)
+    if first_mask is None or second_mask is None or first_mask.shape != second_mask.shape:
         return 0.0
-    union = int(np.logical_or(first, second).sum())
+    union = int(np.logical_or(first_mask, second_mask).sum())
     if union == 0:
         return 0.0
-    return int(np.logical_and(first, second).sum()) / union
+    return int(np.logical_and(first_mask, second_mask).sum()) / union
 
 
 def _prepare_masks(items: list[dict], sizes: dict[int, tuple[int, int]]) -> list[dict]:

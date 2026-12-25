@@ -360,7 +360,8 @@ class LauncherWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
             ("Alt+4", self.open_viewer),
             ("Ctrl+,", self._open_preferences),
         ):
-            QShortcut(QKeySequence(tecla), self, activated=action)
+            shortcut = QShortcut(QKeySequence(tecla), self)
+            shortcut.activated.connect(action)
 
     def _build_ui(self):
         """Builds the whole window with the active palette.
