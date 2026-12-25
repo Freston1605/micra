@@ -125,6 +125,16 @@ def test_a_missing_uv_only_drops_the_lockfile_check(monkeypatch):
     assert any("check_i18n.py" in part for command in commands for part in command)
 
 
+def test_skip_lock_check_drops_the_lockfile_check(monkeypatch):
+    gate = _gate_module()
+    monkeypatch.setattr(gate.shutil, "which", lambda name: "/usr/bin/uv" if name == "uv" else None)
+
+    commands = gate._commands(Path("/python"), [], [], skip_lock_check=True)
+
+    assert all(Path(command[0]).name != "uv" for command in commands)
+    assert any("check_i18n.py" in part for command in commands for part in command)
+
+
 def test_incomplete_worktree_interpreter_is_skipped(tmp_path):
     gate = _gate_module()
     missing = tmp_path / "missing-python"
