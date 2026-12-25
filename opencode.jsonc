@@ -2,22 +2,51 @@
   "$schema": "https://opencode.ai/config.json",
   // Deterministic local guardrails (Layer 1). Vendor-agnostic policy is
   // documented in docs/agents/guardrails.md; this file is the thin OpenCode
-  // wiring. Policies are hard denies (non-overridable).
+  // wiring. Policies are hard denies (non-overridable). Patterns lead with `*`
+  // so the guarded command is caught inside chained/env/wrapped invocations;
+  // this is an accident guard, not a sandbox.
   "policies": [
-    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git reset --hard *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git clean -f*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git branch -D *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git checkout . *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git checkout -- . *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git restore . *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git restore --staged . *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git restore --worktree . *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git commit *--no-verify*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git commit -n *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git commit * -n *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git merge *--no-verify*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git cherry-pick *--no-verify*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git revert *--no-verify*", "effect": "deny" }
+    // Force-pushes only: ordinary topic-branch pushes stay allowed so agents
+    // can open pull requests. `main` is guarded by the default-branch ruleset
+    // (pull_request, non_fast_forward, deletion), not by this deny.
+    { "action": "tool.use", "resource": "shell:*git push *--force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git push -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git push * -f*", "effect": "deny" },
+
+    // Irreversible discards and deletions.
+    { "action": "tool.use", "resource": "shell:*git reset --hard*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean -df*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean -d?f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean * -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean *--force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git branch -D*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git stash drop*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git stash clear*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout --force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git switch -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git switch --discard-changes*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git switch --force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout .", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout . *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout -- .", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git checkout -- . *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore .", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore . *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore --staged .", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore --staged . *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore --worktree .", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git restore --worktree . *", "effect": "deny" },
+
+    // Hook bypasses. `-?n*` catches combined short flags such as `-anm`.
+    { "action": "tool.use", "resource": "shell:*git commit *--no-verify*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git commit -n*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git commit -?n*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git commit * -n*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git commit * -?n*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git merge *--no-verify*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git cherry-pick *--no-verify*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git revert *--no-verify*", "effect": "deny" }
   ]
 }

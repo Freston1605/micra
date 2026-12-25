@@ -35,10 +35,11 @@ Two workflows run on **every PR** and on every push to `main`:
 
 - **`pre-commit.yml`** — the preview: it runs the hooks in
   `.pre-commit-config.yaml` with `pre-commit run --all-files`, so a hook you
-  never installed locally still fails the PR. It skips `ruff-check` and
-  `ruff-format` (`SKIP`), because the gate owns ruff: `ruff-check` runs with
-  `--fix`, and `ruff-format` rewrites the file in place, so in CI both would
-  change files instead of reporting them. They stay in the configuration for
+  never installed locally still fails the PR. It skips the gate-owned hooks
+  `ruff-check`, `ruff-format`, `no-hardcoded-fallback` and `i18n-audit`
+  (`SKIP`), because the gate owns them; running them here too would enforce
+  the same checks twice (and the ruff hooks rewrite files in place, changing
+  files instead of reporting them in CI). They stay in the configuration for
   local use.
 - **`ci.yml`** — the pipeline, which is the gate plus the checks around it:
   1. Checks `uv.lock` is current before any dependency sync.
@@ -48,15 +49,13 @@ Two workflows run on **every PR** and on every push to `main`:
   3. Runs the gate: `python tools/check.py` — translation audit, palette rule,
      the full suite (serial, `QT_QPA_PLATFORM=offscreen`), ruff and ty. Ruff
      included, at the version pinned in the development group, so a check
-     added to `tools/check.py` cannot silently miss CI. ty blocks on
-     `src/polyx/core` + `src/polyx/cli`. The suite also reads the console
-     scripts from the installed distribution metadata, compares them with
-     `[project.scripts]` and imports every target, so a broken entry point
-     fails the pull request rather than a release.
-  4. Types the GUI on the same 3.11 environment as an advisory step: it
-     reports and never fails the build.
-  5. A separate `test` job runs the suite on Python 3.12.
-  6. A `build` job depends on the gate only. It builds the wheel and sdist,
+     added to `tools/check.py` cannot silently miss CI. ty blocks repo-wide on
+     `src/polyx`. The suite also reads the console scripts from the installed
+     distribution metadata, compares them with `[project.scripts]` and imports
+     every target, so a broken entry point fails the pull request rather than a
+     release.
+  4. A separate `test` job runs the suite on Python 3.12.
+  5. A `build` job depends on the gate only. It builds the wheel and sdist,
      runs `tools/check_wheel.py` against the wheel — the compiled Spanish
      catalog is inside and the pseudo-locale is not — and uploads the wheel as
      the run artifact. On a pull request it installs no Qt libraries and
@@ -134,7 +133,7 @@ Before pushing, run the same checks locally:
 ```bash
 uv run ruff check src/ tests/ tools/
 uv run ruff format --check src/ tests/ tools/
-uv run ty check src/polyx/core src/polyx/cli
+uv run ty check src/polyx
 ```
 
 After editing dependencies, run `uv lock` and commit the lock: CI runs
@@ -219,7 +218,8 @@ python -m pytest -q          # inside the project .venv
      failure is that step too: run `uv run ruff check src/ tests/ tools/`
      and `uv run ruff format --check src/ tests/ tools/`, fix with
      `ruff check --fix` / `ruff format`, and leave unrelated files alone. The
-     `Type check (GUI)` step is advisory and never fails the build.
+     same gate step owns blocking `ty check src/polyx`; run it directly to
+     reproduce a type failure.
    - `CI` → `test` → the failing test is printed with its assertion. The suite
      is deterministic: if it passes locally it should pass in CI; if it fails
      only in CI, check the language (`POLYX_LOCALE`) and the locale.
