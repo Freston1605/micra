@@ -18,6 +18,7 @@ _COMMANDS = {
     "eval": "polyx.cli.eval",
     "report": "polyx.cli.report",
     "pipeline": "polyx.pipeline.command",
+    "heldout": "polyx.pipeline.heldout",
     "download-models": "polyx.cli.download_models",
 }
 
@@ -42,6 +43,7 @@ def _usage(prog: str) -> str:
             f"    {prog} eval ...             # {_('headless evaluation')}",
             f"    {prog} report ...           # {_('compact HTML report')}",
             f"    {prog} pipeline ...         # {_('headless pipeline, sweep or campaign')}",
+            f"    {prog} heldout ...          # {_('held-out test evaluation')}",
             f"    {prog} download-models ...  # {_('download weights')}",
         ]
     )

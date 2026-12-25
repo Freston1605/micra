@@ -32,12 +32,13 @@ jobs:
       - name: Install pre-commit
         run: uv sync --locked --only-dev
 
-      # The gate in ci.yml owns ruff: `python tools/check.py` runs both ruff
-      # commands from the development group, pinned to the same version the
-      # hooks install. Skip the two ruff hooks here so the preview does not
-      # enforce that check a second time (and auto-fix files in CI); they stay
-      # in .pre-commit-config.yaml for local use.
+      # The gate in ci.yml owns ruff, palette and i18n checks: `python
+      # tools/check.py` runs them once. Skip those gate-owned hooks here so the
+      # preview does not enforce them a second time; they stay in
+      # .pre-commit-config.yaml for local use. `english-added-lines` remains
+      # pre-commit-owned (staged-diff semantics) and is this workflow's CI
+      # backstop.
       - name: Run hooks
         env:
-          SKIP: ruff-check,ruff-format
+          SKIP: ruff-check,ruff-format,no-hardcoded-fallback,i18n-audit
         run: uv run --no-sync pre-commit run --all-files --show-diff-on-failure

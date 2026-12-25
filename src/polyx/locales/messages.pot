@@ -279,62 +279,66 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: src/polyx/cli/main.py:35
+#: src/polyx/cli/main.py:36
 msgid "MICRA command line."
 msgstr ""
 
-#: src/polyx/cli/main.py:37
+#: src/polyx/cli/main.py:38
 msgid "Usage:"
 msgstr ""
 
-#: src/polyx/cli/main.py:79
+#: src/polyx/cli/main.py:81
 msgid "Commands:"
 msgstr ""
 
-#: src/polyx/cli/main.py:84
+#: src/polyx/cli/main.py:86
 #, python-format
 msgid "Run '%(program)s <command> --help' for command-specific options."
 msgstr ""
 
-#: src/polyx/cli/main.py:103
+#: src/polyx/cli/main.py:105
 #, python-format
 msgid "Unknown command: %(command)s"
 msgstr ""
 
-#: src/polyx/cli/main.py:105
+#: src/polyx/cli/main.py:107
 #, python-format
 msgid "Run '%(program)s --help' for the list of commands."
 msgstr ""
 
-#: src/polyx/cli/main.py:38
+#: src/polyx/cli/main.py:39
 msgid "show this help"
 msgstr ""
 
-#: src/polyx/cli/main.py:39
+#: src/polyx/cli/main.py:40
 msgid "launch the GUI"
 msgstr ""
 
-#: src/polyx/cli/main.py:40
+#: src/polyx/cli/main.py:41
 msgid "headless training"
 msgstr ""
 
-#: src/polyx/cli/main.py:41
+#: src/polyx/cli/main.py:42
 msgid "headless detection"
 msgstr ""
 
-#: src/polyx/cli/main.py:42
+#: src/polyx/cli/main.py:43
 msgid "headless evaluation"
 msgstr ""
 
-#: src/polyx/cli/main.py:43
+#: src/polyx/cli/main.py:44
 msgid "compact HTML report"
 msgstr ""
 
-#: src/polyx/cli/main.py:44
+#: src/polyx/cli/main.py:45
 msgid "headless pipeline, sweep or campaign"
 msgstr ""
 
-#: src/polyx/cli/main.py:45
+#: src/polyx/cli/main.py:46
+msgid "held-out test evaluation"
+msgstr ""
+
+#: src/polyx/cli/main.py:47
 msgid "download weights"
 msgstr ""
 

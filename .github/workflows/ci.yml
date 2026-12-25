@@ -59,8 +59,9 @@ jobs:
       # The local gate is the one owner of the checks: catalog audit, palette
       # rule, the full suite, ruff and ty. CI runs it rather than copying the
       # commands, so a check added to tools/check.py cannot silently miss CI.
+      # Lock is already checked above, before sync, so the gate skips it here.
       - name: Run the gate
-        run: uv run --locked --extra gui python tools/check.py
+        run: uv run --locked --extra gui python tools/check.py --skip-lock-check
 
   test:
     runs-on: ubuntu-24.04

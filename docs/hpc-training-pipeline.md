@@ -298,6 +298,26 @@ shared mask AP are separate quantities. `selection` continues to record
 with-class F1, which drives checkpoint selection, early stopping and Optuna.
 Held-out scoring continues to report that operating-point figure as primary.
 
+### Selection split and held-out evaluation
+
+Training, campaign ranking, study optimization and resume all select on the
+`val` fold (`protocol.split` is fixed to `val`; other values are refused before
+the first fit or trial). The held-out `test` fold is never read during
+selection. It is scored only by an explicit headless action, after the
+checkpoint and confidence threshold are frozen:
+
+```bash
+python -m polyx.pipeline.heldout --execution <finished execution> --output <result folder>
+```
+
+The command reuses the shared evaluator at the recorded protocol confidence
+(it never tunes a threshold), writes a separate `heldout_test.json` /
+`heldout_test.md` result that identifies the checkpoint digest, test cohort and
+fixed scoring configuration, and leaves selection metrics and study objectives
+unchanged. If no test split exists, it reports `not evaluated` and exits with
+an error instead of substituting `val`. See [GLOSSARY.md](../../GLOSSARY.md)
+for the selection-split / held-out-test-split / resume-checkpoint terms.
+
 ### Native validation
 
 `polyx-eval` and Trainer → Evaluate use native Ultralytics validation. The CLI
