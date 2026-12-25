@@ -11,10 +11,14 @@ A partial environment created by ``uv run`` without the GUI extra is skipped in
 favour of the main checkout's interpreter, with a warning.
 
 Usage:
-    python tools/check.py [--static] [--parallel[=N]] [pytest args...]
+    python tools/check.py [--static] [--skip-lock-check] [--parallel[=N]] [pytest args...]
 
 ``--static`` runs the translation audit, palette, ruff and ty without the
 suite: the review-time gate.
+
+``--skip-lock-check`` omits ``uv lock --check``. Use it only when an outer
+workflow already checked the lock before syncing (CI does this to fail before
+syncing a stale lock).
 
 ``--parallel`` is an explicit opt-in: it runs the tests under pytest-xdist
 with ``-n auto``, or ``-n N`` when given as ``--parallel=N``. Omit it and the
@@ -209,12 +213,19 @@ def _split_parallel(argv: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _commands(
-    python: Path, xdist_args: list[str], pytest_args: list[str], *, static: bool = False
+    python: Path,
+    xdist_args: list[str],
+    pytest_args: list[str],
+    *,
+    static: bool = False,
+    skip_lock_check: bool = False,
 ) -> list[list[str]]:
     """The gate's commands, in the order they should fail.
 
     ``static`` skips the suite: the audit, palette, ruff and ty are the
     checks a review needs, without the multi-minute pytest run.
+    ``skip_lock_check`` omits ``uv lock --check`` when an outer workflow
+    already checked the lock before syncing.
     """
     commands = [
         # Fast and deterministic: a stale catalog fails before the suite runs.
@@ -231,7 +242,7 @@ def _commands(
         ]
     )
     uv = shutil.which("uv")
-    if uv is not None:
+    if uv is not None and not skip_lock_check:
         # The interpreter may come from another checkout, so the gate cannot
         # see a dependency edit; checking the lock at least proves it is not
         # stale. CI runs the same check before syncing.
@@ -243,6 +254,9 @@ def main(argv: list[str]) -> int:
     static = "--static" in argv
     if static:
         argv = [argument for argument in argv if argument != "--static"]
+    skip_lock_check = "--skip-lock-check" in argv
+    if skip_lock_check:
+        argv = [argument for argument in argv if argument != "--skip-lock-check"]
     pytest_args, xdist_args = _split_parallel(argv)
     if static and (pytest_args or xdist_args):
         print("--static runs the non-pytest checks; drop the pytest arguments.", file=sys.stderr)
@@ -260,8 +274,10 @@ def main(argv: list[str]) -> int:
     env["QT_QPA_PLATFORM"] = "offscreen"
     env["VIRTUAL_ENV"] = str(python.parent.parent)
 
-    commands = _commands(python, xdist_args, pytest_args, static=static)
-    if not any(Path(command[0]).name == "uv" for command in commands):
+    commands = _commands(
+        python, xdist_args, pytest_args, static=static, skip_lock_check=skip_lock_check
+    )
+    if not skip_lock_check and not any(Path(command[0]).name == "uv" for command in commands):
         print(
             "uv not found: skipping the lockfile check; CI still runs `uv lock --check`.",
             file=sys.stderr,

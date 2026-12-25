@@ -246,10 +246,16 @@ python -m pytest -q          # inside the project .venv
 ## Local pre-commit guardrails
 
 The hooks in `.pre-commit-config.yaml` run locally and in the `pre-commit`
-workflow, so a hook that fails on your machine fails the PR too. The two ruff
-hooks are the exception: CI skips them because the gate runs ruff, and locally
-they auto-fix (`ruff check --fix`, `ruff format`). Install them once in the dev
-environment, then run them manually at any time:
+workflow, so a hook that fails on your machine fails the PR too. Gate-owned
+hooks are skipped in `pre-commit.yml` because `ci.yml` runs them through
+`tools/check.py` (single owner, no duplicate enforcement): `ruff-check`,
+`ruff-format`, `no-hardcoded-fallback`, and `i18n-audit`. Locally the ruff
+hooks auto-fix (`ruff check --fix`, `ruff format`); the others report.
+`english-added-lines` stays pre-commit-owned (its staged-diff semantics do not
+map cleanly to a full-tree gate run) and is the hook `pre-commit.yml` backstops
+in CI.
+
+Install them once in the dev environment, then run them manually at any time:
 
 ```bash
 uv sync --extra gui
@@ -257,7 +263,11 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
-Three local hooks enforce the conventions:
+Never bypass hooks with `git commit --no-verify` or `-n`. CI re-runs the
+checks, but the bypass is forbidden and local agent guardrails block it (see
+[`docs/agents/guardrails.md`](docs/agents/guardrails.md)).
+
+Local hooks enforce these conventions:
 
 - `english-added-lines` — the lines a commit adds to `src/` and `tests/` carry
   no Spanish comments, docstrings or identifiers. On a whole-tree run, a
@@ -270,6 +280,8 @@ Three local hooks enforce the conventions:
   `CLASS_COLOR_HEX.get(...)` lookup; use `T.FALLBACK_COLOR_HEX`.
 
 The same checks are listed in [`CODING_STANDARDS.md`](CODING_STANDARDS.md).
+Check ownership and Layer 1 command guardrails are documented in
+[`docs/agents/guardrails.md`](docs/agents/guardrails.md).
 
 ## Translating the interface
 

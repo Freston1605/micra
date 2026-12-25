@@ -9,6 +9,7 @@ Quick pointers (avoid re-reading the whole file):
 - Palette / theme tokens and what does NOT follow the theme: `CLAUDE.md` § "Themes and palette" (~line 190).
 - Issue tracker, PRs, triage labels: `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`.
 - Repository settings (rulesets, pinning, security switches): `docs/agents/repository-settings.md`.
+- Agent guardrails (blocked commands, hook-bypass ban, check ownership): `docs/agents/guardrails.md`.
 - Coding standards / contribution checks: `CODING_STANDARDS.md`, `CONTRIBUTING.md`.
 - Architecture decisions: `docs/adr/`.
 
@@ -45,6 +46,9 @@ The review checklist for these rules is
   translation audit, suite, ruff and the ty engine check, from any checkout
   or worktree. Wait until the **full suite passes with zero failures and
   zero skips** before calling anything done.
+- **Never bypass local hooks** — do not use `git commit --no-verify` or
+  `-n`; CI re-runs the checks, and the bypass is blocked by local guardrails
+  (see `docs/agents/guardrails.md`).
 - **Branch from `origin/main`**, never from a merged feature-branch tip:
   this repo squash-merges, so old tips are not ancestors and produce
   phantom PR conflicts.
