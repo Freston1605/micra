@@ -202,7 +202,7 @@ class DatasetPage(TrainerPage):
         l5.addWidget(info_val)
 
         # Validation labels
-        self._val_checks: list[QLabel] = []
+        self._val_checks: list[tuple[QLabel, QLabel]] = []
         val_checks_names = [
             _("data.yaml loaded and valid"),
             _("Train split with images"),

@@ -48,8 +48,9 @@ def objective(cfg: DictConfig) -> float:
     from polyx.pipeline.config import execution_config_from_raw
     from polyx.pipeline.execution import run_execution
 
-    raw = OmegaConf.to_container(cfg, resolve=True)
-    assert isinstance(raw, dict)
+    raw_container = OmegaConf.to_container(cfg, resolve=True)
+    assert isinstance(raw_container, dict)
+    raw: dict[str, Any] = {str(key): value for key, value in raw_container.items()}
     root = Path(str(raw["output_dir"]))
     trial_id = int(raw["sweep_trial_id"])
     study = _study_record(raw)
@@ -68,19 +69,28 @@ def objective(cfg: DictConfig) -> float:
         )
     try:
         output = _trial_output_dir(root, trial_id)
-        record = {
-            "trial_id": trial_id,
-            "parameters": _sampled_parameters(raw),
-            "execution": output,
-            "study_name": study["study_name"],
-            "storage": study["storage"],
-        }
-        write_trial_record(**record)
+        parameters = _sampled_parameters(raw)
+        study_name = str(study["study_name"])
+        storage = str(study["storage"])
+        write_trial_record(
+            trial_id=trial_id,
+            parameters=parameters,
+            execution=output,
+            study_name=study_name,
+            storage=storage,
+        )
         raw["output_dir"] = str(output)
         if has_committed_checkpoint(output):
             raw["resume"] = True
         summary = run_execution(execution_config_from_raw(raw))
-        write_trial_record(**record, status="completed")
+        write_trial_record(
+            trial_id=trial_id,
+            parameters=parameters,
+            execution=output,
+            study_name=study_name,
+            storage=storage,
+            status="completed",
+        )
     finally:
         release_trial_lease(lease)
     return float(summary["selection"]["value"])

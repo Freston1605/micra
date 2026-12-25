@@ -272,6 +272,7 @@ APP_FONT_FAMILY = "Segoe UI"
 # ════════════════════════════════════════════════════════════════════
 _theme = DEFAULT_THEME
 _animations = True
+GLOBAL_QSS: str = ""
 _subscribers: list[Callable[[str], None]] = []
 
 

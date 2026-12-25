@@ -1220,6 +1220,8 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
         try:
             from polyx.core.measure.drawing import draw_measurement
 
+            if self._bgr_current is None:
+                return
             img, m = draw_measurement(self._bgr_current, det, zoom=6)
 
         except Exception:  # noqa: BLE001

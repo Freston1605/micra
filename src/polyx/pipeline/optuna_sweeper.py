@@ -57,7 +57,7 @@ class PolyxOptunaSweeper(_impl.OptunaSweeperImpl):  # type: ignore[misc]
         # the fixed benchmark fields are refused here too.
         validate_search_space(search_space_distributions)
         validate_direction(self.direction)
-        overrides = super()._configure_trials(trials, search_space_distributions, fixed_params)
+        overrides = super()._configure_trials(trials, search_space_distributions, fixed_params)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         # A `custom_search_space` callback runs inside the parent call and can
         # suggest names no declared distribution carried.
         validate_sampled_parameters(trials)
@@ -85,7 +85,11 @@ class PolyxOptunaSweeper(_impl.OptunaSweeperImpl):  # type: ignore[misc]
 
     def _recover_pending(self, arguments: list[str]) -> int:
         """Relaunch or reconcile every interrupted trial of this study."""
-        root = Path(str(self.config.output_dir))
+        config = self.config
+        launcher = self.launcher
+        assert config is not None
+        assert launcher is not None
+        root = Path(str(config.output_dir))
         study_name = str(self.study_name or "polyx-optuna")
         storage = str(self.storage or "")
         study = self._load_study()
@@ -129,8 +133,8 @@ class PolyxOptunaSweeper(_impl.OptunaSweeperImpl):  # type: ignore[misc]
                 parameters = dict((record or {}).get("parameters") or {}) or dict(trial.params)
                 if not parameters:
                     continue
-                overrides = self._configure_trials([trial], distributions, fixed)
-                returns = self.launcher.launch(overrides, initial_job_idx=self.job_idx)
+                overrides = self._configure_trials([trial], distributions, fixed)  # type: ignore[arg-type]
+                returns = launcher.launch(overrides, initial_job_idx=self.job_idx)
                 self.job_idx += len(returns)
                 told = False
                 for result in returns:
@@ -218,7 +222,9 @@ class PolyxOptunaSweeper(_impl.OptunaSweeperImpl):  # type: ignore[misc]
             # complete trial, and inventing a best artifact would hide it.
             return
         best = study.best_trial
-        sweep_dir = Path(str(self.config.hydra.sweep.dir))
+        config = self.config
+        assert config is not None
+        sweep_dir = Path(str(config.hydra.sweep.dir))
         sweep_dir.mkdir(parents=True, exist_ok=True)
         OmegaConf.save(
             OmegaConf.create(
@@ -240,4 +246,4 @@ def install_trial_id_passthrough() -> None:
     loaded class keeps the stock config surface while making the code that
     acquires the trial inject its id into the job.
     """
-    _impl.OptunaSweeperImpl = PolyxOptunaSweeper
+    _impl.OptunaSweeperImpl = PolyxOptunaSweeper  # type: ignore[assignment,misc]  # ty: ignore[invalid-assignment]

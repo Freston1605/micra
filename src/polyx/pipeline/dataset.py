@@ -210,7 +210,9 @@ def _resolve_box_image(image: Path, names: dict[int, str]) -> BoxImage:
             path=str(image),
         ) from exc
     height, width = pixels.shape[:2]
-    return BoxImage(image, (width, height), label, boxes, hashlib.sha256(contents).hexdigest())
+    return BoxImage(
+        image, (width, height), label, boxes, hashlib.sha256(contents.tobytes()).hexdigest()
+    )
 
 
 def _validate_plate_groups(path: Path, root: Path, splits: dict[str, tuple[BoxImage, ...]]) -> str:
@@ -308,11 +310,11 @@ def resolve_box_dataset(data_yaml: Path, split: str) -> ResolvedBoxDataset:
     owner: dict[Path, str] = {}
     byte_owner: dict[str, str] = {}
 
-    def hash_key(path: Path, split: str, directory: Path) -> str:
+    def hash_key(path: Path, split: str, directory: Path | None) -> str:
         """A stable, machine-independent key: the dataset-relative path, or the split's own."""
         if path.is_relative_to(root):
             return path.relative_to(root).as_posix()
-        if path.is_relative_to(directory):
+        if directory is not None and path.is_relative_to(directory):
             return f"{split}/{path.relative_to(directory).as_posix()}"
         return f"{split}/{path.name}"
 

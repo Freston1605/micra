@@ -460,8 +460,8 @@ class ParametersPage(DetectorPage):
             return
         self._applying_preset = True
         try:
-            self.sb_conf.setValue(cfg["conf"])
-            self.sb_imgsz.setValue(cfg["imgsz"])
+            self.sb_conf.setValue(float(cfg["conf"]))
+            self.sb_imgsz.setValue(int(cfg["imgsz"]))
         finally:
             self._applying_preset = False
 
@@ -484,7 +484,7 @@ class ParametersPage(DetectorPage):
         if slot.loaded is None:
             from polyx.core.detect.yolo import YoloModel
 
-            slot.loaded = YoloModel(str(slot.path), alias=slot.alias)
+            slot.loaded = YoloModel(str(slot.path), alias=slot.alias)  # type: ignore[assignment]
         device = self.state.params.device
         self.btn_probe.setEnabled(False)
         self.btn_probe.setText(_("Testing…"))

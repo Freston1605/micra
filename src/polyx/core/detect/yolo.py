@@ -338,6 +338,7 @@ class YoloModel:
         batch: int = 8,
         agnostic_nms: bool = True,
         record: dict | None = None,
+        **kwargs,
     ) -> list[Detection]:
         """Infers with or without tiling according to the photo's size, hands-free.
 

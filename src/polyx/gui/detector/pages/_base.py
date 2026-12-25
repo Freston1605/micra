@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
+from polyx.core.i18n import LazyString
 from polyx.gui import iconos
 from polyx.gui import theme as T
 from polyx.gui.widgets import StepHeader
@@ -15,8 +16,8 @@ class DetectorPage(QWidget):
     """Page with a numbered step header and content in a VBox."""
 
     STEP_N: int = 0
-    STEP_TITLE: str = ""
-    STEP_DESCRIPTION: str = ""
+    STEP_TITLE: str | LazyString = ""
+    STEP_DESCRIPTION: str | LazyString = ""
 
     def __init__(self, state: DetectorState, parent=None):
         super().__init__(parent)

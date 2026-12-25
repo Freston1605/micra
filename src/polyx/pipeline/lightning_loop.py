@@ -74,7 +74,7 @@ def build_optimizer(net: Any, protocol: Protocol) -> Any:
                 groups["weight"].append(param)
 
     name = protocol.optimizer.lower()
-    parameter_groups = [
+    parameter_groups: list[dict[str, Any]] = [
         {"params": groups["weight"], "weight_decay": protocol.weight_decay},
         {"params": groups["norm"], "weight_decay": 0.0},
         {"params": groups["bias"], "weight_decay": 0.0},
@@ -85,7 +85,7 @@ def build_optimizer(net: Any, protocol: Protocol) -> Any:
     first = non_empty[0]
     if name == "sgd":
         optimizer: Any = torch.optim.SGD(
-            first["params"],
+            first["params"],  # type: ignore[arg-type]
             lr=protocol.learning_rate,
             momentum=protocol.momentum,
             nesterov=True,
@@ -94,7 +94,7 @@ def build_optimizer(net: Any, protocol: Protocol) -> Any:
     elif name in {"adam", "adamw"}:
         optimizer_class = torch.optim.Adam if name == "adam" else torch.optim.AdamW
         optimizer = optimizer_class(
-            first["params"],
+            first["params"],  # type: ignore[arg-type]
             lr=protocol.learning_rate,
             weight_decay=float(first["weight_decay"]),
         )
@@ -298,6 +298,10 @@ class PolyxModule:
     cannot silently change them.
     """
 
+    net: Any
+    trainer: Any
+    current_epoch: int
+
     def __init__(
         self, *, protocol: Protocol, evaluator: SharedEvaluator, recorder: ExecutionRecorder
     ) -> None:
@@ -341,7 +345,7 @@ class PolyxModule:
         the score is logged here and read there.
         """
         self.last_metrics = self.evaluator.evaluate(self.coco_predictions)
-        self.log(SCORE_KEY, float(self.last_metrics["selection"]["value"]))
+        self.log(SCORE_KEY, float(self.last_metrics["selection"]["value"]))  # ty: ignore[unresolved-attribute]
 
     def on_validation_end(self) -> None:
         """Record the epoch once Lightning has written its checkpoint.

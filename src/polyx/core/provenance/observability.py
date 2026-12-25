@@ -280,7 +280,7 @@ def prune(folder: Path | None = None, active: Path | str | None = None) -> None:
 
 
 # ── Per-run correlation ──
-def set_run_id(run_id: str) -> None:
+def set_run_id(run_id: str | None) -> None:
     """Sets the run_id of this thread (thread-local; each QThread its own)."""
     _run_local.run_id = run_id or None
 

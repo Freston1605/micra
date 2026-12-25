@@ -227,7 +227,7 @@ def _commands(
         [
             [str(python), "-m", "ruff", "check", "src", "tests", "tools"],
             [str(python), "-m", "ruff", "format", "--check", "src", "tests", "tools"],
-            [str(python), "-m", "ty", "check", "src/polyx/core", "src/polyx/cli"],
+            [str(python), "-m", "ty", "check", "src/polyx"],
         ]
     )
     uv = shutil.which("uv")
