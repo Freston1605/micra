@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import cv2
 import numpy as np
@@ -118,7 +118,7 @@ def draw_measurement(bgr: np.ndarray, det, zoom: int = 4):
     try:
         measured = []
 
-        def annotate(overlay, mask, contours):
+        def annotate(overlay: np.ndarray, mask: np.ndarray, contours: Sequence[np.ndarray]) -> None:
             morphology = measure(mask)
             if morphology.ok:
                 if morphology.method == Method.GEODESIC:
