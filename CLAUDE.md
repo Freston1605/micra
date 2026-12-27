@@ -712,6 +712,12 @@ already retried at a smaller size, the status that stays on screen names the
 image, with sizes already converted to μm. Useful for reviewing the manual count
 over the full plate without going back to the Labeller.
 
+**Load predictions from a run.** Reopens the chosen canonical run folder
+through `load_run`; the Viewer matches the current photo by exact recorded
+path, or by a unique basename when the photo moved, and shows the chosen
+model's saved predictions. The model chooser uses `display_name`; run layout
+and manifest rules stay in `core/detection_run`.
+
 **Export** to `viewer_<image>_<ts>/`: `<image>_annotated.png`, `detections.csv`
 (one row per particle: `diam_px` is the box's equal-area diameter — a box
 descriptor; `diam_um`/`area_um2` are the measured values, with `size_source`

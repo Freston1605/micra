@@ -31,10 +31,14 @@ from PySide6.QtWidgets import (
 )
 
 from polyx.core import platform
-from polyx.core.annotate import parse_run_label_name
 from polyx.core.detect.tiling import TilingDecision, TilingMode
-from polyx.core.detection_run import is_canonical_run, validate_manifest_version
-from polyx.core.detection_run.schema import read_json_object
+from polyx.core.detection_run import (
+    ImageResult,
+    RunResult,
+    display_name,
+    is_canonical_run,
+    load_run,
+)
 from polyx.core.i18n import _, ngettext
 from polyx.core.measure import calibration as calib
 from polyx.core.measure.warnings import warning_sentence
@@ -53,27 +57,21 @@ from .state import (
 )
 
 
-def _canonical_run_labels(run_dir: Path, stem: str) -> list[Path]:
-    """Prediction labels of one photo from a canonical run's declared models.
+def _results_for_photo(run: RunResult, photo: Path) -> list[ImageResult]:
+    """The run's per-model results for ``photo``, in dense model order.
 
-    Only folders named in ``run.json`` are considered. An arbitrary tree of
-    ``labels/`` files is never searched: a pre-canonical GUI run has no
-    ``run.json`` and is refused before this helper is called.
+    An exact recorded path wins. If the photo moved, one unique basename match
+    is accepted; two same-named photos in the run stay ambiguous and return no
+    rows instead of borrowing another image's predictions.
     """
-    record = read_json_object(run_dir / "run.json")
-    paths: list[Path] = []
-    for model in record.get("models") or []:
-        alias = model.get("alias")
-        if not isinstance(alias, str) or not alias:
-            continue
-        labels_dir = run_dir / alias / "labels"
-        if not labels_dir.is_dir():
-            continue
-        for path in labels_dir.glob("*.txt"):
-            parsed = parse_run_label_name(path.name)
-            if parsed is not None and parsed[1] == stem:
-                paths.append(path)
-    return sorted(paths)
+    rows = [result for index in sorted(run.results) for result in run.results[index]]
+    exact = [result for result in rows if result.image_path == photo]
+    if exact:
+        return exact
+    named = [result for result in rows if result.image_path.name == photo.name]
+    if len({result.image_path for result in named}) == 1:
+        return named
+    return []
 
 
 #: The refusal tokens this window has copy for: every geometric failure the
@@ -886,14 +884,12 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
     def _run_load(self):
         """Loads into the Viewer the predictions a Detector run left behind.
 
-        It is needed because the Detector's `Revisar` button only works
-        while the run is still in memory: closing it loses the results. On
-        disk they do remain, in runs/detect_*/<modelo>/labels/, so a run from
-        last week can be reviewed again without repeating it.
-
-        The ORIGINAL PHOTO is opened, never the run's annotated PNG: it has
-        the boxes painted on top and measuring on it would put the rectangle
-        stroke inside the particle's mask.
+        The folder is reopened through ``load_run``, which owns the canonical
+        layout and manifest rules; the Viewer only renders the returned
+        ``RunResult`` for the current photo. The ORIGINAL PHOTO is already
+        open, never the run's annotated PNG: it has the boxes painted on top
+        and measuring on it would put the rectangle stroke inside the
+        particle's mask.
         """
 
         img = self.state.current_image
@@ -914,11 +910,8 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
         root_2 = Path(folder_2)
 
-        # is_canonical_run only sees that run.json is a file. The shared v2 gate
-        # also refuses a v1 manifest or unparseable JSON before any model alias
-        # is read, so compatible-looking labels cannot reopen an old run.
         try:
-            validate_manifest_version(root_2)
+            run = load_run(root_2)
         except (ValueError, OSError):
             QMessageBox.warning(
                 self,
@@ -931,30 +924,28 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
             )
             return
 
-        # The writer names each file NNNN_<photo name>.txt, with an index in
-        # front so that two homonymous photos from different folders do not
-        # collide. The naming owner parses it back, so the Viewer cannot desync.
+        results = _results_for_photo(run, img)
 
-        candidates = _canonical_run_labels(root_2, img.stem)
-
-        if not candidates:
+        if not results:
             QMessageBox.information(
                 self,
                 _("No predictions"),
-                _(
-                    "That run has no predictions for %(n)s.\n\nThe 'labels' subfolders were searched."
-                )
-                % {"n": img.name},
+                _("That run has no predictions for %(n)s.") % {"n": img.name},
             )
 
             return
 
-        if len(candidates) > 1:
+        if len(results) > 1:
             # Several models ran on the same photo; choose which one.
 
-            from PySide6.QtWidgets import QInputDialog
-
-            options = [c.parent.parent.name for c in candidates]
+            options = [
+                display_name(
+                    run.models[result.model_idx].alias,
+                    run.models[result.model_idx].alias_generated,
+                    result.model_idx,
+                )
+                for result in results
+            ]
 
             chosen, ok = QInputDialog.getItem(
                 self,
@@ -968,42 +959,16 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
             if not ok:
                 return
 
-            candidates = [c for c, o in zip(candidates, options) if o == chosen]  # noqa: B905
+            results = [results[options.index(chosen)]]
 
-        txt = candidates[0]
-
-        try:
-            from polyx.core.image_io import read_image
-            from polyx.core.labels import classes_dir_for, read_classes, read_label_file
-
-            bgr = read_image(img)
-
-            if bgr is None:
-                raise OSError(_("could not read the image"))
-
-            height, width_2 = bgr.shape[:2]
-
-            # Run predictions live in <run>/<alias>/labels/ and the writer
-            # puts classes.txt in <run>/<alias>/: resolve the governing
-            # folder, not the label folder.
-            names = dict(enumerate(read_classes(classes_dir_for(txt.parent))))
-
-            dets = read_label_file(txt, width_2, height, names)[0]
-
-        except Exception as e:  # noqa: BLE001
-            QMessageBox.warning(
-                self,
-                _("Error"),
-                _("Could not read the predictions: %(error)s") % {"error": e},
-            )
-
-            return
+        result = results[0]
+        dets = result.predictions
 
         if not dets:
             QMessageBox.information(
                 self,
                 _("No predictions"),
-                _("The file is empty: that photo had no detections."),
+                _("That photo had no detections in this run."),
             )
 
             return
@@ -1014,7 +979,7 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
 
         self._set_status(
             _("● %(n)s predictions loaded from %(c)s")
-            % {"n": len(dets), "c": txt.parent.parent.parent.name},
+            % {"n": len(dets), "c": run.run_dir.name},
             T.OK,
         )
 

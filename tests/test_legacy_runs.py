@@ -246,14 +246,40 @@ def test_the_old_gui_run_label_reader_is_removed():
     assert "find_run_labels" not in annotate.__all__
 
 
-def test_viewer_run_labels_use_the_shared_json_reader(tmp_path):
-    """A malformed manifest reads as no labels instead of crashing the import."""
-    from polyx.gui.viewer.window import _canonical_run_labels
+def test_viewer_refuses_a_malformed_manifest_through_load_run(
+    qapp, monkeypatch, selected_language, tmp_path
+):
+    """A malformed manifest is refused by load_run and keeps the old-run warning."""
+    selected_language("en")
+    pytest.importorskip("PySide6")
+    from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
+
+    from polyx.core.detection_run import load_run
+    from polyx.gui.viewer.window import ViewerWindow
 
     run_dir = tmp_path / "run"
     run_dir.mkdir()
     (run_dir / "run.json").write_text("{not json", encoding="utf-8")
-    assert _canonical_run_labels(run_dir, "plate1") == []
+
+    with pytest.raises(ValueError, match="invalid JSON"):
+        load_run(run_dir)
+
+    warnings: list[str] = []
+    monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: str(run_dir))
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: warnings.append(str(a[2])) or None)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+    monkeypatch.setattr(QInputDialog, "getItem", lambda *a, **k: pytest.fail("model chooser"))
+
+    window = ViewerWindow()
+    try:
+        window.state.images = [GUI_PHOTO]
+        window.state.current_idx = 0
+        window._run_load()
+    finally:
+        window.close()
+
+    assert any(OLD_RUN_MESSAGE in text for text in warnings)
+    assert window.state.detections == []
 
 
 def test_viewer_refuses_an_old_gui_run_folder(qapp, monkeypatch, selected_language):

@@ -8,12 +8,11 @@ photo. These tests pin the two consumers to the codec's folder contract.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
 
-from tests.conftest import split_dataset
+from tests.conftest import split_dataset, write_image
 
 
 def _split_dataset(root: Path, names: tuple[str, ...] = ("HDPE", "PS")) -> tuple[Path, Path]:
@@ -57,34 +56,48 @@ def test_viewer_load_labels_reads_the_split_label_and_dataset_classes(qapp, tmp_
     assert "plate.txt" in window.lbl_status.text()
 
 
-def test_viewer_run_load_reads_classes_from_the_model_folder(qapp, tmp_path, monkeypatch):
-    """Run labels live in <alias>/labels/; their classes.txt lives in <alias>/."""
+def test_viewer_run_load_reads_predictions_from_a_canonical_run(qapp, tmp_path, monkeypatch):
+    """A complete canonical run supplies predictions through its detections.csv."""
     pytest.importorskip("PySide6")
+    import numpy as np
     from PySide6.QtWidgets import QFileDialog, QMessageBox
 
+    from polyx.core.annotate import Triptych
+    from polyx.core.detect.protocol import Instance
+    from polyx.core.detection_run import ImageResult, ModelInfo, RunResult
+    from polyx.core.detection_run.writer import RunWriter
     from polyx.gui.viewer.window import ViewerWindow
 
-    photo = tmp_path / "photos" / "plate.png"
-    photo.parent.mkdir(parents=True)
-    # A real, decodable photo: the viewer sizes it before reading the run.
-    import cv2
-    import numpy as np
-
-    ok, buf = cv2.imencode(".png", np.zeros((100, 100, 3), dtype=np.uint8))
-    assert ok
-    photo.write_bytes(bytes(buf))
-
+    photo = write_image(tmp_path / "photos" / "plate.png", 100, 100)
     run = tmp_path / "runs" / "detect_20260101"
-    model = run / "alpha"
-    labels = model / "labels"
-    labels.mkdir(parents=True)
-    (run / "run.json").write_text(
-        json.dumps({"schema_version": 2, "models": [{"alias": "alpha"}]}), encoding="utf-8"
+    prediction = ImageResult(
+        image_path=photo,
+        model_idx=0,
+        predictions=[
+            Instance(class_id=0, class_name="HDPE", conf=0.9, x1=10, y1=10, x2=30, y2=30),
+            Instance(class_id=1, class_name="PS", conf=0.8, x1=40, y1=40, x2=60, y2=60),
+        ],
     )
-    (model / "classes.txt").write_text("HDPE\nPS\n", encoding="utf-8")
-    (labels / "0000_plate.txt").write_text(
-        "0 0.5 0.5 0.2 0.2\n1 0.25 0.25 0.1 0.1\n", encoding="utf-8"
+    result = RunResult(
+        run_dir=run,
+        images=[photo],
+        models=[ModelInfo(alias="alpha", names={0: "HDPE", 1: "PS"})],
+        results={0: [prediction]},
     )
+    writer = RunWriter(run, result)
+    view = np.zeros((100, 100, 3), dtype=np.uint8)
+    writer.record_result(
+        prediction,
+        None,
+        Triptych(pred=view, gt=None, combined=view),
+        0,
+        100,
+        100,
+    )
+    writer.finish()
+
+    assert (run / "run.json").is_file()
+    assert (run / "detections.csv").is_file()
 
     monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: str(run))
     monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: pytest.fail("warning dialog"))
