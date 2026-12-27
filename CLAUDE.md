@@ -1071,7 +1071,10 @@ box — which is why it was reported as a fragment.
 
 `src/polyx/core/measure/segmentation.py` (with `shape.py` and `drawing.py`) segments inside each box (Otsu on the highest-contrast
 channel, the central connected component, clipped to the box) and measures over the
-mask. **The length comes from two standard measures and the larger one is reported:**
+mask. The Viewer measurement view and the report's particle cards both get their
+side-by-side crop and green mask contour from `measure.drawing.draw_mask_overlay`,
+so `box_margin`, the crop origin and the contour stroke live in one place.
+**The length comes from two standard measures and the larger one is reported:**
 
 | Measure | What it is | Fails on |
 |---|---|---|
