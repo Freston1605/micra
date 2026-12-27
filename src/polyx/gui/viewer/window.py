@@ -978,8 +978,7 @@ class ViewerWindow(i18n_qt.RetranslateOnLanguageChange, QMainWindow):
         self.state.detections_changed.emit(dets)
 
         self._set_status(
-            _("● %(n)s predictions loaded from %(c)s")
-            % {"n": len(dets), "c": run.run_dir.name},
+            _("● %(n)s predictions loaded from %(c)s") % {"n": len(dets), "c": run.run_dir.name},
             T.OK,
         )
 

@@ -15,14 +15,14 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox  # noqa: E402
+from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 
-from polyx.core.annotate import Triptych  # noqa: E402
-from polyx.core.detect.protocol import Instance  # noqa: E402
-from polyx.core.detection_run import ImageResult, ModelInfo, RunResult  # noqa: E402
-from polyx.core.detection_run.writer import RunWriter  # noqa: E402
-from polyx.gui.viewer.window import ViewerWindow  # noqa: E402
-from tests.conftest import write_image  # noqa: E402
+from polyx.core.annotate import Triptych
+from polyx.core.detect.protocol import Instance
+from polyx.core.detection_run import ImageResult, ModelInfo, RunResult
+from polyx.core.detection_run.writer import RunWriter
+from polyx.gui.viewer.window import ViewerWindow
+from tests.conftest import write_image
 
 
 def _detection(name: str, x: float) -> Instance:
