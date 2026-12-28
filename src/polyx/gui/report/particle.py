@@ -1,17 +1,15 @@
-"""Particle card with mask overlay for the fichas section.
+"""Particle card with mask overlay for the report's card section.
 
-``_record_particle`` crops the particle, draws its measured contour in
-green on a side-by-side view, and appends the pixel→µm accounting with
-Feret/geodesic for comparison. It uses the SAME ``box_margin`` as
-``segment`` (must not drift: see the comment in the body and
-``tests/test_aligned_mask.py``), keeps heavy imports lazy (cv2,
-``polyx.core.measure.*``) and returns ``""`` on any failure so the
-report never crashes over a bad crop.
+``_record_particle`` asks the measurement drawing module for the shared
+particle-crop overlay, encodes it as PNG and appends the pixel→µm accounting
+with Feret/geodesic for comparison. The crop, margin and contour live in
+``polyx.core.measure.drawing`` so the report card and the Viewer measurement
+view cannot drift apart. It keeps heavy imports lazy (cv2,
+``polyx.core.measure.*``) and returns ``""`` on any failure so the report never
+crashes over a bad crop.
 """
 
 from __future__ import annotations
-
-import numpy as np
 
 from polyx.core.i18n import _
 
@@ -37,37 +35,24 @@ def _record_particle(det, image_path_2, um_por_px: float | None, title: str) -> 
         import cv2
 
         from polyx.core.measure.calibration import read_image
-        from polyx.core.measure.segmentation import box_margin, segment
+        from polyx.core.measure.drawing import draw_mask_overlay
 
         bgr = read_image(image_path_2)
         if bgr is None:
             return ""
-        # THE SAME MARGIN THAT segmentar() USES, not a similar one. The mask comes
-        # cropped with margen_de_caja(); if it is cropped here with another number, the
-        # contour is drawn from a different origin and ends up displaced over the
-        # photo. It already happened with a 0.35 copied by hand against the real 0.50, and it was seen
-        # by eye in the report: `la mascara quedo corrida`.
-        mg = box_margin(det.x2 - det.x1, det.y2 - det.y1)
-        x1 = max(0, int(det.x1) - mg)
-        y1 = max(0, int(det.y1) - mg)
-        x2 = min(bgr.shape[1], int(det.x2) + mg)
-        y2 = min(bgr.shape[0], int(det.y2) + mg)
-        sub = bgr[y1:y2, x1:x2].copy()
-        if sub.size == 0:
+        # Crop margin, origin, segmentation and contour are owned by
+        # draw_mask_overlay; the report only chooses its green stroke and the
+        # card's fit-to-width scale rule.
+        par = draw_mask_overlay(
+            bgr,
+            det,
+            contour_color=(0, 255, 0),
+            contour_thickness=None,
+            fit_width=620,
+            max_zoom=4.0,
+        )
+        if par is None:
             return ""
-        mask = segment(bgr, det.x1, det.y1, det.x2, det.y2)
-        ov = sub.copy()
-        if mask is not None:
-            h = min(ov.shape[0], mask.shape[0])
-            w = min(ov.shape[1], mask.shape[1])
-            # Contour and not fill: covering the particle in green prevents judging
-            # whether the mask really follows it, which is exactly what is shown.
-            cont, _unused = cv2.findContours(mask[:h, :w], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-            cv2.drawContours(ov[:h, :w], cont, -1, (0, 255, 0), max(1, min(ov.shape[:2]) // 90))
-        par = np.hstack([sub, ov])
-        scale = min(4.0, 620 / max(1, par.shape[1]))
-        if scale > 1:
-            par = cv2.resize(par, None, fx=scale, fy=scale, interpolation=cv2.INTER_NEAREST)
         ok, buf = cv2.imencode(".png", par)
         if not ok:
             return ""
