@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known false positives from full-history secret scan (2026-12-28 audit)"
+paths = [
+  '''docs/literature/microplastics_review_v1_citation_report\.json''',
+]
