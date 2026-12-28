@@ -300,8 +300,12 @@ python tools/i18n/cli.py pseudo    # generate the development pseudo-locale
 
 1. **Extract.** `extract` walks `src/polyx` for translation calls and rewrites
    the committed template `src/polyx/locales/messages.pot`. Run it after
-   adding, removing or moving a wrapped string: editing source shifts the line
-   references, so a template that was fine yesterday can be stale today.
+   adding, removing or moving a wrapped string — and after any edit to a module
+   that contains wrapped strings, including a pure code move or a formatter
+   rewrite that changes no string. Every edit shifts the `#:` line references
+   in the template and catalogs, so a template that was fine yesterday can be
+   stale today. Run `extract` before `update`; if a formatter runs after the
+   catalog sync, sync the catalogs again.
 2. **Update.** `update` merges the template into every shipped catalog under
    `src/polyx/locales/<tag>/LC_MESSAGES/messages.po`. Existing translations are
    kept; new entries arrive empty or fuzzy.
