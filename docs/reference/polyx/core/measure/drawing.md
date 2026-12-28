@@ -11,9 +11,38 @@ tags:
 
 Draws the measurement overlay: mask contour, Feret line or geodesic path.
 
-Coverage: 1 of 1 public symbols documented.
+Coverage: 2 of 2 public symbols documented.
 
 ## Functions
+
+### `draw_mask_overlay`
+
+```python
+def draw_mask_overlay(bgr: np.ndarray, det, *, contour_color: tuple[int, int, int] = (0, 220, 0), contour_thickness: int | None = 1, zoom: float = 1, fit_width: int | None = None, max_zoom: float = 4.0, annotate: Callable[..., None] | None = None) -> np.ndarray | None
+```
+
+Side-by-side particle crop with the measured mask contour on the right.
+
+The left half is the photo crop; the right half is the same crop with the
+contour of ``segment`` drawn on it, so the outline can be judged against
+the particle instead of trusted. It returns ``None`` when the particle
+cannot be segmented or the crop is empty.
+
+The crop margin, its origin and the segmentation are owned here, using the
+same ``box_margin`` as ``segment``. Every consumer (the Viewer measurement
+view and the report card) goes through this function, so a change to the
+margin or crop origin cannot realign one without the other: the mask was
+computed on one crop, and the background shown beneath it must be read
+from the same origin.
+
+``zoom`` upscales both halves by that factor with nearest-neighbour
+interpolation. When ``fit_width`` is given, the scale instead goes toward
+that pixel width, capped at ``max_zoom`` and never shrinking the crop.
+``contour_thickness=None`` picks the report's proportional stroke,
+``max(1, min(crop height, crop width) // 90)``. ``annotate``, when given,
+is called with ``(overlay, mask, contours)`` after the contour is drawn
+and before the halves are joined and scaled, so callers can draw
+measurement marks on top.
 
 ### `draw_measurement`
 
@@ -23,7 +52,9 @@ def draw_measurement(bgr: np.ndarray, det, zoom: int = 4)
 
 Crop of the particle with the measurement applied to it, drawn on top.
 
-Returns (imagen, Morfologia) or (None, None). The image carries the mask
+Returns (image, Morphology) or (None, None). The image carries the mask
 contour and, on top, the Feret line or the geodesic path depending on
 which of the two decided the size, so it is visible EXACTLY what that
-particle was measured on and nobody has to take it on faith.
+particle was measured on and nobody has to take it on faith. The crop and
+mask contour come from ``draw_mask_overlay``; this function only adds the
+measurement-specific marks.

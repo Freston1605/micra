@@ -10,6 +10,7 @@ from .calibration import (
 )
 from .drawing import (
     _draw_feret,
+    draw_mask_overlay,
     draw_measurement,
 )
 from .geodesic import (
@@ -77,6 +78,7 @@ __all__ = [
     "apply_to_detection",
     "box_margin",
     "calibrate_from_plate",
+    "draw_mask_overlay",
     "draw_measurement",
     "extremes_feret",
     "feret_maximum",

@@ -3227,27 +3227,27 @@ msgctxt "table header"
 msgid "model"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:117
+#: src/polyx/gui/report/particle.py:102
 msgid "<p>On the left the particle; on the right, in green, the outline that was measured on it.</p>"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:96
+#: src/polyx/gui/report/particle.py:81
 msgid "Maximum Feret (chord)"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:100
+#: src/polyx/gui/report/particle.py:85
 msgid "Geodesic (follows the curve)"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:104
+#: src/polyx/gui/report/particle.py:89
 msgid "<th>Measure</th><th>µm</th>"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:106
+#: src/polyx/gui/report/particle.py:91
 msgid "The larger of the first two is reported"
 msgstr ""
 
-#: src/polyx/gui/report/particle.py:108
+#: src/polyx/gui/report/particle.py:93
 #, python-format
 msgid ", here by <strong>%(method)s</strong>"
 msgstr ""
