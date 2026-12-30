@@ -81,10 +81,10 @@ detector first and use ``segment_from_boxes``.
 
 Property of the class.
 
-Returns an empty class map: SAM2 does not assign classes.
+Returns the single-entry class map, ``{0: "particle"}``.
 
-Every instance it emits is labelled ``particle`` with class id 0, and
-the map stays empty because the backend has no trained label set.
+SAM2 does not classify, so every instance it emits is labelled
+``particle`` with class id 0 and the map mirrors that label.
 
 #### `last_imgsz`
 

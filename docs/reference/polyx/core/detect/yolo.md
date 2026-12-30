@@ -136,9 +136,10 @@ Returns detections that carry a boolean mask alongside the box.
 
 It runs the same single pass as :meth:`YoloModel.predict` but asks
 Ultralytics for the segmentation task, and binarises each returned
-mask at 0.5 to fill ``mask``; ``mask_source`` is ``yolo-seg`` when a
-mask was attached and ``None`` when the result carried none. The box
-stays the model's box, not the mask's bounding box.
+mask at 0.5 to fill ``mask``. ``mask_source`` is always ``yolo-seg``
+so the detection keeps its backend identity even when the result
+carried no mask. The box stays the model's box, not the mask's
+bounding box.
 
 ## Constants
 

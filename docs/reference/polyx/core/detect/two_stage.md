@@ -54,11 +54,12 @@ def predict(self, image_path, conf = 0.25, iou = 0.45, imgsz = 640, device = '0'
 Returns detector instances with the segmenter's masks attached.
 
 Stage one proposes the boxes on the full image; stage two segments
-each box and the result is merged positionally, so the segmenter must
-return one instance per box in the same order. The detector keeps its
-class and confidence, while the box is narrowed to the mask bounds
-when the segmenter reports a non-empty box. An instance whose
-segmentation produced no mask is dropped, unless
+each box and every returned instance is paired with the detection
+whose box it overlaps most, so a segmenter that omits empty masks
+does not shift the remaining masks onto the wrong detections. The
+detector keeps its class and confidence, while the box is narrowed
+to the mask bounds when the segmenter reports a non-empty box. An
+instance whose segmentation produced no mask is dropped, unless
 ``fallback_on_failure`` is set, in which case it survives with its
 box geometry and ``mask_source`` marked ``detector-box``. A detector
 that finds nothing returns immediately and the segmenter is never

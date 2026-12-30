@@ -26,7 +26,7 @@ class Sam2Segmenter(SinglePassDetectionSource, DetectionSource):
         self.model_cfg = model_cfg
         self.device = device
         self._predictor = None
-        self._names: dict[int, str] = {}
+        self._names: dict[int, str] = {0: "particle"}
         self._last_imgsz: int = 0
 
     def load(self) -> Sam2Segmenter:
@@ -139,10 +139,10 @@ class Sam2Segmenter(SinglePassDetectionSource, DetectionSource):
 
     @property
     def names(self) -> dict[int, str]:
-        """Returns an empty class map: SAM2 does not assign classes.
+        """Returns the single-entry class map, ``{0: "particle"}``.
 
-        Every instance it emits is labelled ``particle`` with class id 0, and
-        the map stays empty because the backend has no trained label set.
+        SAM2 does not classify, so every instance it emits is labelled
+        ``particle`` with class id 0 and the map mirrors that label.
         """
         return self._names
 
