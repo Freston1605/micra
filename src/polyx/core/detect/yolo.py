@@ -454,9 +454,10 @@ class YoloSegModel(YoloModel):
 
         It runs the same single pass as :meth:`YoloModel.predict` but asks
         Ultralytics for the segmentation task, and binarises each returned
-        mask at 0.5 to fill ``mask``; ``mask_source`` is ``yolo-seg`` when a
-        mask was attached and ``None`` when the result carried none. The box
-        stays the model's box, not the mask's bounding box.
+        mask at 0.5 to fill ``mask``. ``mask_source`` is always ``yolo-seg``
+        so the detection keeps its backend identity even when the result
+        carried no mask. The box stays the model's box, not the mask's
+        bounding box.
         """
         res = self._predict_with_fallback(
             image_path, conf, iou, imgsz, device, auto_fallback, task="segment"
@@ -478,7 +479,6 @@ class YoloSegModel(YoloModel):
                 masks = None
         for idx, ((x1, y1, x2, y2), c, cls) in enumerate(zip(xyxy, confs, clss)):  # noqa: B905
             mask = None
-            mask_source = "yolo-seg"
             if masks is not None and idx < len(masks):
                 m = masks[idx]
                 mask = m > 0.5
@@ -492,7 +492,7 @@ class YoloSegModel(YoloModel):
                     x2=float(x2),
                     y2=float(y2),
                     mask=mask,
-                    mask_source=mask_source if mask is not None else None,
+                    mask_source="yolo-seg",
                 )
             )
         return out
