@@ -7246,6 +7246,16 @@ msgstr "a la cohorte de prueba de %(path)s le falta %(image)s"
 msgid "NOT EVALUATED: %(reason)s"
 msgstr "NO EVALUADO: %(reason)s"
 
+#: src/polyx/pipeline/execution.py:204
+#, python-format
+msgid ""
+"cannot resume %(path)s: the completion record carries no verifiable checkpoint digest; it is "
+"left untouched, so start a new output directory instead of resuming over it"
+msgstr ""
+"no se puede reanudar %(path)s: el registro de finalización no contiene un digest de checkpoint "
+"verificable; se deja intacto, así que inicie un directorio de salida nuevo en lugar de reanudar "
+"sobre él"
+
 #: src/polyx/pipeline/identity.py:159
 #, python-format
 msgid ""

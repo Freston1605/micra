@@ -218,7 +218,7 @@ def run_execution(
                         "start a new output directory instead of resuming over it"
                     ),
                     path=str(layout.root),
-                    field="selected checkpoint",
+                    field="checkpoint_sha256",
                 )
             metrics = _read_json(layout.metrics)
             return {
