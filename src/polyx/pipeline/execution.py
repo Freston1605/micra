@@ -183,7 +183,9 @@ def run_execution(
                 else:
                     raise PipelineError(
                         "resume.checkpoint_missing",
-                        N_("the best checkpoint named by the committed state is missing: %(checkpoint)s"),
+                        N_(
+                            "the best checkpoint named by the committed state is missing: %(checkpoint)s"
+                        ),
                         checkpoint=str(recorded),
                     )
             if not checkpoint.resolve().is_relative_to(layout.checkpoints.resolve()):
