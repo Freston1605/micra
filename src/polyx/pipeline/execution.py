@@ -200,7 +200,17 @@ def run_execution(
                     directory=str(layout.checkpoints),
                 )
             recorded_digest = str(completion.get("checkpoint_sha256") or "")
-            if recorded_digest and sha256_file(checkpoint) != recorded_digest:
+            if not recorded_digest:
+                raise PipelineError(
+                    "execution.checkpoint_unverifiable",
+                    N_(
+                        "cannot resume %(path)s: the completion record carries no verifiable "
+                        "checkpoint digest; it is left untouched, so start a new output "
+                        "directory instead of resuming over it"
+                    ),
+                    path=str(layout.root),
+                )
+            if sha256_file(checkpoint) != recorded_digest:
                 raise PipelineError(
                     "execution.identity_changed",
                     N_(

@@ -9,6 +9,7 @@ sibling resume suites make them; only the model wrapper is a double.
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 from pathlib import Path
 
@@ -637,3 +638,36 @@ def test_a_structurally_similar_external_checkpoint_is_refused(
     assert _command(*_overrides(output, data_yaml, epochs=2), "resume=true") == 1
     assert "outside this execution's checkpoint directory" in capsys.readouterr().err
     assert _FakeYOLO.validation_calls == 0
+
+
+def test_a_completed_execution_without_a_checkpoint_digest_is_refused_untouched(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An unverifiable completion record is preserved but never trusted."""
+    data_yaml = build_tiny_dataset(tmp_path / "dataset")
+    output = tmp_path / "executions" / "missing-digest"
+    _install_fakes(monkeypatch, [_boxes_prediction(), _boxes_prediction()])
+    assert _command(*_overrides(output, data_yaml, epochs=1)) == 0
+
+    completion = _read(output / "completion.json")
+    completion.pop("checkpoint_sha256", None)
+    (output / "completion.json").write_text(json.dumps(completion), encoding="utf-8")
+    metrics_before = _read(output / "metrics.json")
+    training_state_before = _read(output / "training_state.json")
+    checkpoint = Path(completion["checkpoint"])
+    digest_before = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+
+    from polyx.pipeline.config import load_config
+    from polyx.pipeline.execution import run_execution
+
+    config = load_config([*_overrides(output, data_yaml, epochs=1), "resume=true"])
+    with pytest.raises(PipelineError) as raised:
+        run_execution(config)
+
+    assert raised.value.code == "execution.checkpoint_unverifiable"
+    assert "no verifiable checkpoint digest" in str(raised.value)
+    assert "left untouched" in str(raised.value)
+    assert _read(output / "completion.json") == completion
+    assert _read(output / "metrics.json") == metrics_before
+    assert _read(output / "training_state.json") == training_state_before
+    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == digest_before
