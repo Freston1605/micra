@@ -255,15 +255,16 @@ def _best_checkpoint(
     recorded_root: Path | None,
     checkpoint: Path,
 ) -> Path:
-    """Resolve a recorded winner inside this execution, or refuse.
+    """Resolve a recorded winner inside this execution's checkpoint directory.
 
     Lightning records an absolute path at save time. The reference is accepted
-    only when the file it names belongs to this execution: either it is already
-    inside this execution's root, or the checkpoint records the execution root
-    it was written in and the same relative position resolves inside this one.
-    That is how a moved execution keeps working without trusting a path that
-    merely looks similar. A name that happens to exist here is never used to
-    rescue a reference from somewhere else.
+    only when the file it names belongs to this execution's checkpoint
+    directory: either it is already inside that directory, or the checkpoint
+    records the execution root it was written in and the same relative position
+    resolves inside this execution's checkpoint directory. That is how a moved
+    execution keeps working without trusting a path that merely looks similar.
+    A name that happens to exist here is never used to rescue a reference from
+    somewhere else.
     """
     recorded = Path(named)
     if not recorded.is_absolute():
@@ -278,17 +279,18 @@ def _best_checkpoint(
             state=str(checkpoint),
             checkpoint=str(recorded),
         )
-    if _inside(recorded, root) and recorded.is_file():
+    if _inside(recorded, directory) and recorded.is_file():
         return recorded.resolve()
     if recorded_root is not None and _inside(recorded, recorded_root):
         candidate = root / recorded.relative_to(recorded_root)
-        if _inside(candidate, root) and candidate.is_file():
+        if _inside(candidate, directory) and candidate.is_file():
             return candidate.resolve()
-        raise PipelineError(
-            "resume.checkpoint_missing",
-            N_("the best checkpoint named by the committed state is missing: %(checkpoint)s"),
-            checkpoint=str(candidate),
-        )
+        if _inside(candidate, directory):
+            raise PipelineError(
+                "resume.checkpoint_missing",
+                N_("the best checkpoint named by the committed state is missing: %(checkpoint)s"),
+                checkpoint=str(candidate),
+            )
     if recorded.parent == directory and (directory / recorded.name).is_file():
         return (directory / recorded.name).resolve()
     raise PipelineError(

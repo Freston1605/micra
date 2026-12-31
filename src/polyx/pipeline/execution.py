@@ -171,10 +171,59 @@ def run_execution(
         if layout.completion.is_file():
             # A completed execution is never rebuilt; the completion record is
             # the one authority, and its identity has just been verified.
+            completion = _read_json(layout.completion)
+            recorded = Path(str(completion.get("checkpoint") or ""))
+            checkpoint = recorded
+            if not checkpoint.is_file():
+                # A moved execution keeps its artifacts under the new root; the
+                # published best checkpoint lives at the canonical layout path.
+                candidate = layout.best_checkpoint
+                if recorded.name == candidate.name and candidate.is_file():
+                    checkpoint = candidate
+                else:
+                    raise PipelineError(
+                        "resume.checkpoint_missing",
+                        N_(
+                            "the best checkpoint named by the committed state is missing: %(checkpoint)s"
+                        ),
+                        checkpoint=str(recorded),
+                    )
+            if not checkpoint.resolve().is_relative_to(layout.checkpoints.resolve()):
+                raise PipelineError(
+                    "resume.checkpoint_outside",
+                    N_(
+                        "the checkpoint %(checkpoint)s named by %(state)s is outside this "
+                        "execution's checkpoint directory %(directory)s"
+                    ),
+                    checkpoint=str(checkpoint),
+                    state=str(layout.completion),
+                    directory=str(layout.checkpoints),
+                )
+            recorded_digest = str(completion.get("checkpoint_sha256") or "")
+            if not recorded_digest:
+                raise PipelineError(
+                    "execution.checkpoint_unverifiable",
+                    N_(
+                        "cannot resume %(path)s: the completion record carries no verifiable "
+                        "checkpoint digest; it is left untouched, so start a new output "
+                        "directory instead of resuming over it"
+                    ),
+                    path=str(layout.root),
+                )
+            if sha256_file(checkpoint) != recorded_digest:
+                raise PipelineError(
+                    "execution.identity_changed",
+                    N_(
+                        "cannot resume %(path)s: %(field)s changed since its checkpoint was written; "
+                        "start a new output directory instead of resuming over it"
+                    ),
+                    path=str(layout.root),
+                    field="checkpoint_sha256",
+                )
             metrics = _read_json(layout.metrics)
             return {
                 "output_dir": layout.root,
-                "checkpoint": Path(str(_read_json(layout.completion)["checkpoint"])),
+                "checkpoint": checkpoint,
                 "selection": metrics["selection"],
                 "metrics": metrics,
                 "training_state": _read_json(layout.training_state),
