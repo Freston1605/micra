@@ -224,9 +224,7 @@ def test_check_command_reports_installed_versions_and_backend() -> None:
         ("torchvision", "0.22.1+cu126", "0.28.0"),
     ],
 )
-def test_unpatched_versions_fail_the_smoke_check(
-    package: str, installed: str, floor: str
-) -> None:
+def test_unpatched_versions_fail_the_smoke_check(package: str, installed: str, floor: str) -> None:
     versions = {**PATCHED_VERSIONS, package: installed}
 
     report = environment.probe(_fake_torch(), versions=versions)
@@ -852,9 +850,7 @@ def test_container_definitions_install_the_project_wheel_offline() -> None:
 def test_stack_verification_evidence_links_the_cluster_checks() -> None:
     """Installed-version evidence stays separate from the baseline note."""
     evidence = (ROOT / "docs" / "stack-verification-evidence.md").read_text(encoding="utf-8")
-    disposition = (ROOT / "docs" / "dependabot-baseline-disposition.md").read_text(
-        encoding="utf-8"
-    )
+    disposition = (ROOT / "docs" / "dependabot-baseline-disposition.md").read_text(encoding="utf-8")
 
     for issue in ("#231", "#244"):
         assert issue in evidence
