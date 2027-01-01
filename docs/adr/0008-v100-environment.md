@@ -62,13 +62,17 @@ path) may be committed.
    digest. `polyx.hpc.weights.fetch_weights` re-verifies cached files, deletes
    rejected files and refuses an empty manifest. Digests come from the release,
    never from the downloaded bytes.
-5. `python -m polyx.hpc.check_env` reports CUDA availability, the CUDA version,
-   the architecture list from `torch.cuda.get_arch_list()`, the wheel's
-   compiled architecture flags, and the result of a real FP16 autocast matmul.
-   It exits non-zero when any check fails. With no GPU it reports the AMP pass
-   as *not run*; the compiled flags are diagnostic only and never stand in for
-   a device check. The hardware portion is a smoke job on OCEANO and is
-   verified by ticket #199.
+5. `python -m polyx.hpc.check_env` reports the installed versions of MICRA,
+   Pillow, torch and torchvision, the usable backend, CUDA availability, the
+   CUDA version, the architecture list from `torch.cuda.get_arch_list()`, the
+   wheel's compiled architecture flags, and the result of a real FP16 autocast
+   matmul. It exits non-zero when any check fails, including a package below
+   its security-patched floor. With no GPU it reports the AMP pass as *not run*;
+   the compiled flags are diagnostic only and never stand in for a device
+   check. The `--stack` mode keeps the version/backend report and floors
+   without requiring a GPU. The hardware portion is a smoke job on OCEANO
+   (tickets #231 for smoke and #244 for fit, fresh-process resume and
+   re-score), not claimed from the local check.
 6. A conda environment plus the same pinned `uv` and wheelhouse is the
    documented fallback for clusters without a container runtime. Cluster
    values live in environment variables or a gitignored file backed by the
@@ -109,8 +113,9 @@ the cu126 build guarantees and what the default build may not.
 - Weight downloads fail closed on a missing or wrong digest; a rejected file
   is removed so it cannot be reused accidentally.
 - The local environment check has two honest outcomes on a GPU-less machine:
-  CUDA absent and AMP not run. A PASS can only come from a real GPU, which is
-  why the hardware criterion is delegated to #199.
+  CUDA absent and AMP not run in the default mode; a V100 PASS can only come
+  from a real GPU, which is why the hardware criterion is delegated to #231
+  and the fit/resume/re-score follow-up to #244.
 - No cluster-specific secret, username or absolute personal path is tracked;
   contributors copy the committed placeholder into a gitignored local file.
 - Documentation, the example configuration and this decision ship with the

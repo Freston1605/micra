@@ -2,7 +2,8 @@
 
 This note records the disposition of the Dependabot baseline reviewed for
 issue [#203](https://github.com/Freston1605/micra/issues/203). It is separate
-from installation and accelerator smoke evidence.
+from installation and accelerator smoke evidence, which is recorded in
+[stack-verification-evidence.md](stack-verification-evidence.md).
 
 ## Reviewed baseline
 
@@ -25,13 +26,14 @@ from installation and accelerator smoke evidence.
   ZIP and auto-updater. Supported delivery channels are the locked source
   checkout and the Apptainer image; PyPI publication is deferred.
 
-## Evidence still pending
+## Installed-version and smoke-check evidence
 
 - Supported-path installed-version and smoke-check evidence is tracked in
-  [#231](https://github.com/Freston1605/micra/issues/231) (OCÉANO V100 smoke)
-  and [#244](https://github.com/Freston1605/micra/issues/244) (fit, fresh-process
-  resume, and re-score on the pinned V100 image). This note does not duplicate
-  or claim that evidence.
+  [stack-verification-evidence.md](stack-verification-evidence.md) and linked
+  to [#231](https://github.com/Freston1605/micra/issues/231) (OCÉANO V100
+  smoke) and [#244](https://github.com/Freston1605/micra/issues/244) (fit,
+  fresh-process resume, and re-score on the pinned V100 image). This note does
+  not duplicate or claim that evidence.
 - No published release or completed accelerator rollout is claimed from merged
   pins alone.
 

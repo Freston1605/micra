@@ -77,7 +77,9 @@ apptainer exec --nv polyx-v100.sif python -m polyx.hpc.check_env
 Podman is available in the local development environment; Docker, Apptainer
 and Singularity are not. The OCI build is the one verified locally. **No
 Apptainer build has been run locally**, and the cluster build is a smoke job
-for ticket #199, not a claim made here.
+for ticket #231 (with fit, fresh-process resume and re-score in #244), not a
+claim made here. The recorded status lives in
+[stack-verification-evidence.md](stack-verification-evidence.md).
 
 ## Offline wheelhouse
 
@@ -200,12 +202,18 @@ untrained detector (`family.weights=none`) carry no weights to verify.
 
 ```sh
 python -m polyx.hpc.check_env
+python -m polyx.hpc.check_env --stack   # portable installed-stack check
 ```
 
-The command prints what it observed: CUDA availability, the CUDA version, the
-architecture list reported by PyTorch, the compiled architecture list of the
-wheel (visible even without a GPU), the device name, and the result of a real
-FP16 matmul under `torch.autocast`. It exits zero only when all of these hold:
+The command prints what it observed: the installed versions of MICRA, Pillow,
+torch and torchvision, the usable accelerator backend, CUDA availability, the
+CUDA version, the architecture list reported by PyTorch, the compiled
+architecture list of the wheel (visible even without a GPU), the device name,
+and the result of a real FP16 matmul under `torch.autocast`. Both modes fail
+when Pillow is below 13.0.0, torch below 2.13.0 or torchvision below 0.28.0,
+so an unpatched environment cannot pass the smoke check.
+
+The default mode exits zero only when all of these hold:
 
 - CUDA is available;
 - `sm_70` is in the reported architecture list;
@@ -218,10 +226,18 @@ observe and never substitutes the compiled architecture list for a real device
 check. The compiled list is diagnostic only: `torch.cuda.get_arch_list()`
 returns an empty list when no device is visible, which is exactly why the
 hardware part of this criterion is verified as a smoke job on OCEANO by ticket
-**#199**, not on the local development machine.
+**#231**, not on the local development machine.
 
-The offline test suite exercises both paths with a torch-shaped test double;
-`tests/test_hpc_environment.py` is the named proof.
+The `--stack` mode keeps the version and backend report but does not require a
+GPU; on a GPU-less machine it prints `Result: PASS` when the installed stack
+meets the floors, which is the portable check for the locked source checkout.
+It never claims the V100 smoke passed. The recorded evidence and issue links
+are in [stack-verification-evidence.md](stack-verification-evidence.md); fit,
+fresh-process resume and re-score on the pinned image are tracked by ticket
+**#244**.
+
+The offline test suite exercises both paths with a torch-shaped test double
+and injected versions; `tests/test_hpc_environment.py` is the named proof.
 
 ## Fallback: conda plus uv
 

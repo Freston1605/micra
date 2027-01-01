@@ -82,17 +82,24 @@ and quotas, data-origin declaration requirements, sponsor letter, and the long q
 
 There is no OCÉANO access and no GPU in the local development environment, so
 this acceptance criterion cannot be executed here. It is **Pending** cluster
-verification; the procedure below is exact and no smoke result is claimed.
+verification: the on-cluster smoke is tracked by ticket
+[#231](https://github.com/Freston1605/micra/issues/231) and the follow-up fit,
+fresh-process resume and re-score verification by ticket
+[#244](https://github.com/Freston1605/micra/issues/244). The procedure below is
+exact and no smoke result is claimed; see
+[stack-verification-evidence.md](stack-verification-evidence.md) for the
+recorded installed-version evidence and links.
 
 1. Prepare the wheelhouse and the hash-pinned weights on a node with internet
    access, then transfer them to work (see
    [hpc-environment.md](hpc-environment.md)).
 2. Export the variables from `.env.hpc` and submit: `bash cluster/submit_smoke.sh`.
-3. In the job, `python -m polyx.hpc.check_env` proves GPU visibility, prints the
-   reported architecture list and the compiled architecture list, and runs a
-   real FP16 AMP pass. It exits zero only when CUDA is available, `sm_70` (the
-   V100 architecture) is reported, the runtime is CUDA 12.6 and the AMP pass
-   produced a finite FP16 result.
+3. In the job, `python -m polyx.hpc.check_env` prints the installed versions of
+   MICRA, Pillow, torch and torchvision plus the backend, proves GPU visibility,
+   prints the reported architecture list and the compiled architecture list,
+   and runs a real FP16 AMP pass. It exits zero only when the package floors
+   hold, CUDA is available, `sm_70` (the V100 architecture) is reported, the
+   runtime is CUDA 12.6 and the AMP pass produced a finite FP16 result.
 4. The same job runs one short training execution:
    `python -m polyx.pipeline.command data_yaml=... output_dir=... backend=slurm protocol.epochs=1`.
    Confirm `training_state.json` reports `amp_active: true`, `device: cuda` and

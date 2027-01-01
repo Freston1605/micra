@@ -14,9 +14,15 @@ resume and the small-artifact sync-back. The companion pages go deeper:
 
 The cluster campaign and the smoke job are **Pending** cluster verification:
 there is no OCÉANO access or GPU in the development environment, so no cluster
-result is claimed here. The local multirun is implemented and exercised by the
-project gate. See [README](../README.md) and [GLOSSARY](../GLOSSARY.md) for the
-vocabulary (*run*, *protocol*, *campaign*).
+result is claimed here. On-cluster smoke is tracked by
+[#231](https://github.com/Freston1605/micra/issues/231) and fit, fresh-process
+resume and re-score on the pinned image by
+[#244](https://github.com/Freston1605/micra/issues/244); the recorded
+installed-version evidence is in
+[stack-verification-evidence.md](stack-verification-evidence.md). The local
+multirun is implemented and exercised by the project gate. See
+[README](../README.md) and [GLOSSARY](../GLOSSARY.md) for the vocabulary
+(*run*, *protocol*, *campaign*).
 
 ## What a campaign is
 
@@ -206,7 +212,8 @@ pre-activated conda plus uv environment on the node — the documented fallback.
 | Local real Ultralytics one-epoch training | Verified by `tests/test_pipeline_real_framework.py` |
 | Local real-Lightning resume for YOLO and Mask R-CNN | Verified by `tests/test_pipeline_resume_lightning.py` |
 | Local campaign sync-back of every family | Verified by `tests/test_hpc_slurm_backend.py` |
-| OCÉANO smoke job (GPU visibility, `sm_70`, AMP, one epoch) | **Pending** cluster verification |
+| OCÉANO smoke job (versions, GPU visibility, `sm_70`, AMP, one epoch) | **Pending** cluster verification (#231) |
+| OCÉANO fit, fresh-process resume and re-score on the pinned image | **Pending** cluster verification (#244) |
 | OCÉANO campaign (three families, 150 epochs) | **Pending** cluster verification |
 
 The exact smoke procedure is in

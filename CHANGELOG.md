@@ -66,6 +66,16 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and `gh attestation verify` — with the pre-release rule stated once.
 
 ### Changed
+- **Patched-stack verification records installed versions and backend (#203).**
+  `python -m polyx.hpc.check_env` now prints the installed MICRA, Pillow, torch
+  and torchvision versions and the usable accelerator backend, and fails below
+  the security-patched floors (Pillow 13.0.0, torch 2.13.0, torchvision 0.28.0).
+  Its `--stack` mode keeps those checks without requiring a GPU for the locked
+  source checkout, while the default mode remains the V100 CUDA/AMP smoke check.
+  The evidence status is recorded in `docs/stack-verification-evidence.md`,
+  separate from the Dependabot baseline disposition; the on-cluster smoke and
+  fit/resume/re-score outcomes stay pending in #231 and #244 and no accelerator
+  rollout or published release is claimed from the pins alone.
 - **Detector review survives preflight failures (#258).** If model loading or
   run folder creation fails, the previous results, run record, model snapshot,
   folder and review verdicts stay available. Starting execution replaces the
