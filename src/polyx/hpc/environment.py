@@ -111,10 +111,11 @@ def _micra_version() -> str | None:
     if installed:
         return installed
     try:
-        from polyx import __version__
+        import polyx
     except Exception:  # noqa: BLE001
         return None
-    return str(__version__) if __version__ else None
+    declared = getattr(polyx, "__version__", None)
+    return str(declared) if declared else None
 
 
 def _torch_version(torch: Any | None) -> str | None:
