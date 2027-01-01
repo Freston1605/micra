@@ -4,7 +4,7 @@ These tests drive the public reporting surface, not the private probe helpers.
 A fake torch module stands in for the GPU: it lets the "hardware present" path
 be exercised offline, while the default fake has no CUDA so the honest
 "absent" path is the one a GPU-less machine actually takes. The real hardware
-smoke check is ticket #199 on OCEANO, not this suite.
+smoke check is ticket #231 on OCEANO, not this suite.
 """
 
 from __future__ import annotations
@@ -27,6 +27,13 @@ from polyx.hpc import check_env, environment, hashing, weights
 ROOT = Path(__file__).resolve().parents[1]
 
 FLOAT16 = object()
+
+PATCHED_VERSIONS = {
+    "micra": "2.0.0",
+    "Pillow": "13.0.0",
+    "torch": "2.13.0+cu126",
+    "torchvision": "0.28.0+cu126",
+}
 
 
 class _Tensor:
@@ -78,6 +85,7 @@ def _fake_torch(
 
     internal = SimpleNamespace(_cuda_getArchFlags=lambda: compiled_flags)
     return SimpleNamespace(
+        __version__="2.13.0+cu126",
         cuda=cuda,
         version=SimpleNamespace(cuda=cuda_version),
         float16=FLOAT16,
@@ -92,7 +100,7 @@ def _fake_torch(
 
 
 def test_no_gpu_reports_absence_and_does_not_fake_an_amp_pass() -> None:
-    report = environment.probe(_fake_torch(available=False))
+    report = environment.probe(_fake_torch(available=False), versions=PATCHED_VERSIONS)
 
     assert report.cuda_available is False
     assert report.amp_status == environment.AMP_NOT_RUN
@@ -108,7 +116,7 @@ def test_no_gpu_reports_absence_and_does_not_fake_an_amp_pass() -> None:
 
 
 def test_gpu_with_v100_architecture_and_amp_passes() -> None:
-    report = environment.probe(_fake_torch())
+    report = environment.probe(_fake_torch(), versions=PATCHED_VERSIONS)
 
     assert report.cuda_available is True
     assert "sm_70" in report.architectures
@@ -126,7 +134,10 @@ def test_gpu_with_v100_architecture_and_amp_passes() -> None:
 
 
 def test_gpu_without_v100_architecture_is_rejected() -> None:
-    report = environment.probe(_fake_torch(architectures=("sm_80", "sm_90")))
+    report = environment.probe(
+        _fake_torch(architectures=("sm_80", "sm_90")),
+        versions=PATCHED_VERSIONS,
+    )
 
     assert report.cuda_available is True
     assert report.ok is False
@@ -135,14 +146,14 @@ def test_gpu_without_v100_architecture_is_rejected() -> None:
 
 
 def test_wrong_cuda_build_is_rejected() -> None:
-    report = environment.probe(_fake_torch(cuda_version="12.8"))
+    report = environment.probe(_fake_torch(cuda_version="12.8"), versions=PATCHED_VERSIONS)
 
     assert report.ok is False
     assert any("12.6" in problem for problem in report.problems)
 
 
 def test_failed_amp_probe_is_reported_as_a_failure() -> None:
-    report = environment.probe(_fake_torch(finite=False))
+    report = environment.probe(_fake_torch(finite=False), versions=PATCHED_VERSIONS)
 
     assert report.amp_status == environment.AMP_FAIL
     assert report.ok is False
@@ -153,7 +164,7 @@ def test_missing_torch_is_reported_without_crashing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(environment, "_import_torch", lambda: None)
-    report = environment.probe(None)
+    report = environment.probe(None, versions=PATCHED_VERSIONS)
 
     assert report.cuda_available is False
     assert report.amp_status == environment.AMP_NOT_RUN
@@ -164,21 +175,104 @@ def test_missing_torch_is_reported_without_crashing(
 def test_check_command_exits_nonzero_and_prints_clear_report_without_gpu(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert check_env.main([], torch_module=_fake_torch(available=False)) == 1
+    assert (
+        check_env.main(
+            [],
+            torch_module=_fake_torch(available=False),
+            versions=PATCHED_VERSIONS,
+        )
+        == 1
+    )
 
     output = capsys.readouterr().out
     assert "CUDA available: no" in output
     assert "AMP pass: not run" in output
-    assert "GPU smoke check: ticket #199 on OCEANO" in output
+    assert "GPU smoke check: ticket #231 on OCEANO" in output
 
 
 def test_check_command_exits_zero_with_a_valid_gpu(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert check_env.main([], torch_module=_fake_torch()) == 0
+    assert check_env.main([], torch_module=_fake_torch(), versions=PATCHED_VERSIONS) == 0
 
     output = capsys.readouterr().out
     assert "CUDA available: yes" in output
+    assert "Result: PASS" in output
+
+
+# ── Installed versions and the patched-stack floors ──
+
+
+def test_check_command_reports_installed_versions_and_backend() -> None:
+    report = environment.probe(_fake_torch(), versions=PATCHED_VERSIONS)
+
+    assert report.ok is True
+    assert report.versions == PATCHED_VERSIONS
+    assert report.backend == "cuda"
+
+    lines = "\n".join(report.lines())
+    for name, version in PATCHED_VERSIONS.items():
+        assert f"{name} version: {version}" in lines
+    assert "Accelerator backend: cuda" in lines
+
+
+@pytest.mark.parametrize(
+    ("package", "installed", "floor"),
+    [
+        ("Pillow", "12.3.0", "13.0.0"),
+        ("torch", "2.7.1+cu126", "2.13.0"),
+        ("torchvision", "0.22.1+cu126", "0.28.0"),
+    ],
+)
+def test_unpatched_versions_fail_the_smoke_check(
+    package: str, installed: str, floor: str
+) -> None:
+    versions = {**PATCHED_VERSIONS, package: installed}
+
+    report = environment.probe(_fake_torch(), versions=versions)
+
+    assert report.ok is False
+    assert any(
+        package in problem and installed in problem and floor in problem
+        for problem in report.problems
+    )
+
+
+def test_a_missing_patched_package_is_reported() -> None:
+    versions = {**PATCHED_VERSIONS, "Pillow": None}
+
+    report = environment.probe(_fake_torch(), versions=versions)
+
+    assert report.ok is False
+    assert any("Pillow" in problem and "not installed" in problem for problem in report.problems)
+
+
+def test_stack_check_reports_a_cpu_checkout_without_requiring_a_gpu(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    report = environment.probe(
+        _fake_torch(available=False),
+        require_cuda=False,
+        versions=PATCHED_VERSIONS,
+    )
+
+    assert report.cuda_available is False
+    assert report.amp_status == environment.AMP_NOT_RUN
+    assert report.ok is True
+    assert "CUDA available: no" in report.lines()
+    assert "Result: PASS" in report.lines()
+
+    assert (
+        check_env.main(
+            ["--stack"],
+            torch_module=_fake_torch(available=False),
+            versions=PATCHED_VERSIONS,
+        )
+        == 0
+    )
+    output = capsys.readouterr().out
+    assert "Pillow version: 13.0.0" in output
+    assert "Accelerator backend: cpu" in output
     assert "Result: PASS" in output
 
 
@@ -753,3 +847,20 @@ def test_container_definitions_install_the_project_wheel_offline() -> None:
     post = definition.split("%post", 1)[1].split("%environment", 1)[0]
     assert post.index("export VIRTUAL_ENV=/opt/venv") < post.index("uv pip install")
     assert post.index("uv venv /opt/venv") < post.index("uv pip install")
+
+
+def test_stack_verification_evidence_links_the_cluster_checks() -> None:
+    """Installed-version evidence stays separate from the baseline note."""
+    evidence = (ROOT / "docs" / "stack-verification-evidence.md").read_text(encoding="utf-8")
+    disposition = (ROOT / "docs" / "dependabot-baseline-disposition.md").read_text(
+        encoding="utf-8"
+    )
+
+    for issue in ("#231", "#244"):
+        assert issue in evidence
+    assert "dependabot-baseline-disposition.md" in evidence
+    assert "stack-verification-evidence.md" in disposition
+    assert "Pillow 13.0.0" in evidence
+    assert "torch 2.13.0" in evidence
+    assert "torchvision 0.28.0" in evidence
+    assert "not claimed" in evidence.lower() or "pending" in evidence.lower()
